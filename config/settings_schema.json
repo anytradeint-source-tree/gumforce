@@ -609,6 +609,13 @@
         "info": "Remplace le texte ci-dessus dans la bande des landings (case « Bande concours Bali au-dessus du bouton » sur le bouton de l'offre)."
       },
       {
+        "type": "text",
+        "id": "gf_bf_last_badge",
+        "label": "Badge du dernier jour",
+        "default": "Dernier jour du concours",
+        "info": "Petite pastille noire posée sur le bord de la bande verte (page produit, landings, pages GTA). Elle s'affiche seulement le « Dernier jour » du mode, à l'heure de Paris, puis disparaît toute seule. Vide = pas de pastille. Aperçu un autre jour : ?gf_bf=1&gf_last=1."
+      },
+      {
         "type": "header",
         "content": "Bande verte : commandes x2"
       },

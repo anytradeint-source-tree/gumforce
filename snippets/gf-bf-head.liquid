@@ -3,6 +3,7 @@
   les éléments marqués gf-bf-only ne s'affichent qu'avec la classe html.gf-bf, ceux marqués gf-nobf
   seulement sans elle. La classe est calculée ici à l'heure de Paris (pages en cache comprises).
   Aperçu : ?gf_bf=1 (gardé pendant la visite), ?gf_bf=0 pour l'arrêter.
+  Dernier jour : pose html.gf-bf-last le jour « Dernier jour » (heure de Paris) ; la pastille gfp-bflast de la bande verte n'apparaît qu'avec elle. Aperçu : ?gf_last=1.
   Commandes x2 : pose html[data-gf-x2] = numéro du créneau en cours (heure de Paris, à la minute, revérifié chaque minute), 0 hors créneau ;
   la bande verte du bloc d'offre ne montre que sa version gfp-bfv-N. Aperçu : ?gf_x2=2, ?gf_x2=off pour revenir.
 {%- endcomment -%}
@@ -21,6 +22,13 @@
   {%- for i in (0..4) %}
   html[data-gf-x2="{{ i }}"] .gfp-bfv:not(.gfp-bfv-{{ i }}) { display: none !important; }
   {%- endfor %}
+  .gfp-bfstrip { position: relative; }
+  .gfp-bflast { display: none; }
+  html.gf-bf-last .gfp-bfstrip:has(> .gfp-bflast) { margin-top: 20px !important; }
+  html.gf-bf-last .gfp-bflast { display: inline-flex; align-items: center; gap: 6px; position: absolute; top: -10px; left: 14px; z-index: 2; padding: 3px 10px; border-radius: 100px; background: var(--gf-bf-dark); color: var(--gf-bf-lime); font-size: 11px; font-weight: 800; line-height: 1.3; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,.25); }
+  html.gf-bf-last .gfp-bflast::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gf-bf-lime); animation: gfBfLast 1.4s ease-in-out infinite; }
+  @keyframes gfBfLast { 50% { opacity: .25; } }
+  @media (prefers-reduced-motion: reduce) { html.gf-bf-last .gfp-bflast::before { animation: none; } }
   :root { --gf-bf-dark: {{ settings.gf_bf_dark | default: '#111111' }}; --gf-bf-lime: {{ settings.gf_bf_lime | default: '#C5FE89' }}; }
 </style>
 <script>
@@ -40,6 +48,7 @@
     } catch (e) { var n = new Date(); t = n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate(); }
     var on = {{ gf_bf_ed | json }} || p || ((!FROM || t >= FROM) && (!TO || t <= TO));
     d.classList.toggle('gf-bf', on);
+    d.classList.toggle('gf-bf-last', on && ((TO && t === TO) || /[?&]gf_last=1(&|$)/.test(location.search)));
     var X2 = [
       {%- for i in (1..4) -%}
         {%- liquid
