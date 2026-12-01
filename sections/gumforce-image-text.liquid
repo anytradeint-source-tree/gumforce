@@ -270,6 +270,7 @@
 
   #gfit-{{ sid }} .gfit-body p {
     margin: 0 0 0 0;
+    text-wrap: pretty;
   }
 
   #gfit-{{ sid }} .gfit-body p + p {
@@ -316,7 +317,13 @@
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     width: auto;
     text-align: center;
+    text-wrap: balance;
     box-sizing: border-box;
+  }
+
+  /* Tablette : colonne de texte étroite, marges du bouton réduites pour garder « ACHETER MAINTENANT → » sur une ligne */
+  @media (min-width: 750px) and (max-width: 1199px) {
+    #gfit-{{ sid }} .gfit-cta { padding-inline: 24px; }
   }
 
   #gfit-{{ sid }} .gfit-cta--filled {
