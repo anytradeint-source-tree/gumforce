@@ -122,6 +122,7 @@
     --gfit-cta-text: {{ cta_text_color }};
     --gfit-cta-radius: {{ cta_radius }}px;
     --gfit-heading-color: {{ s.heading_color | default: '#111111' }};
+    --gfit-heading-accent: {{ s.heading_accent | default: '#2ab5b4' }};
     --gfit-body-color: {{ s.text_color | default: '#262626' }};
     --gfit-muted-color: {{ s.text_muted | default: '#6b6b6b' }};
     --gfit-guarantee-icon: {{ guarantee_icon_size }}px;
@@ -185,11 +186,20 @@
     background: #111;
     border-radius: var(--gfit-img-radius);
   }
-  #gfit-{{ sid }} .gfit-badge {
+  #gfit-{{ sid }} .gfit-badges {
     position: absolute;
     top: 12px;
     left: 12px;
+    right: 12px;
     z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    pointer-events: none;
+  }
+  #gfit-{{ sid }} .gfit-badge {
+    max-width: 100%;
     padding: 6px 12px;
     border-radius: 100px;
     background: #C5FE89;
@@ -201,6 +211,10 @@
     text-transform: uppercase;
     white-space: nowrap;
     box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
+  }
+  #gfit-{{ sid }} .gfit-badge--2 {
+    background: #111;
+    color: #C5FE89;
   }
 
   #gfit-{{ sid }} .gfit-image-empty {
@@ -239,6 +253,13 @@
 
   #gfit-{{ sid }} .gfit-heading p {
     margin: 0;
+    text-wrap: balance;
+  }
+
+  /* Mot en italique dans le titre = mot mis en avant, en couleur d'accent (ex. « mini ») */
+  #gfit-{{ sid }} .gfit-heading em {
+    font-style: normal;
+    color: var(--gfit-heading-accent);
   }
 
   #gfit-{{ sid }} .gfit-body {
@@ -500,7 +521,12 @@
       {%- else -%}
         <div class="gfit-image-empty"></div>
       {%- endif -%}
-      {%- if s.media_badge != blank -%}<span class="gfit-badge">{{ s.media_badge }}</span>{%- endif -%}
+      {%- if s.media_badge != blank or s.media_badge_2 != blank -%}
+        <div class="gfit-badges">
+          {%- if s.media_badge != blank -%}<span class="gfit-badge">{{ s.media_badge }}</span>{%- endif -%}
+          {%- if s.media_badge_2 != blank -%}<span class="gfit-badge gfit-badge--2">{{ s.media_badge_2 }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
     </div>
 
     <!-- Content -->
@@ -675,7 +701,13 @@
       "type": "text",
       "id": "media_badge",
       "label": "Pastille sur l'image ou la vidéo",
-      "info": "Ex. « Édition mini ». Vide = pas de pastille."
+      "info": "Ex. « GUMFORCE édition mini ». Vide = pas de pastille."
+    },
+    {
+      "type": "text",
+      "id": "media_badge_2",
+      "label": "Deuxième pastille (en dessous, en noir)",
+      "info": "Ex. « En magasin ». Vide = pas de deuxième pastille."
     },
     {
       "type": "select",
@@ -716,7 +748,14 @@
       "type": "richtext",
       "id": "heading",
       "label": "Heading",
-      "default": "<p>Built for your jaw. Backed by science.</p>"
+      "default": "<p>Built for your jaw. Backed by science.</p>",
+      "info": "Un paragraphe par ligne. Un mot en italique s'affiche en couleur d'accent."
+    },
+    {
+      "type": "color",
+      "id": "heading_accent",
+      "label": "Couleur d'accent du titre",
+      "default": "#2ab5b4"
     },
     {
       "type": "select",
