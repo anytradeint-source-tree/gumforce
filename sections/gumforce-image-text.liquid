@@ -16,6 +16,8 @@
   assign s   = section.settings
 
   assign image         = s.image
+  assign video         = s.video
+  assign video_ar     = video.aspect_ratio | default: 0.5625
   assign image_ratio   = s.image_ratio | default: '1:1'
   assign image_radius  = s.image_radius | default: 0
   assign image_side    = s.image_side | default: 'left'
@@ -165,6 +167,40 @@
     {%- if ar_css != 'auto' %}
     aspect-ratio: {{ ar_css }};
     {%- endif %}
+  }
+
+  /* Vidéo à la place de l'image : format d'origine (vertical), hauteur plafonnée et centrée dans sa colonne */
+  #gfit-{{ sid }} .gfit-image--video {
+    max-width: calc(min(78vh, 680px) * {{ video_ar }});
+    max-width: calc(min(78svh, 680px) * {{ video_ar }});
+    margin-inline: auto;
+    background: #111;
+  }
+  #gfit-{{ sid }} .gfit-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: {{ video_ar }};
+    object-fit: cover;
+    background: #111;
+    border-radius: var(--gfit-img-radius);
+  }
+  #gfit-{{ sid }} .gfit-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 100px;
+    background: #C5FE89;
+    color: #111;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
   }
 
   #gfit-{{ sid }} .gfit-image-empty {
@@ -411,8 +447,42 @@
   <div class="gfit-inner">
 
     <!-- Image -->
-    <div class="gfit-image {% if enable_animations %}gfit-anim gfit-anim-d1{% endif %}">
-      {%- if image != blank -%}
+    <div class="gfit-image{% if video != blank %} gfit-image--video{% endif %} {% if enable_animations %}gfit-anim gfit-anim-d1{% endif %}">
+      {%- if video != blank -%}
+        {%- liquid
+          # HLS (Safari/iOS, débit adaptatif), puis MP4 720p, puis le MP4 exposé par Liquid (1080p).
+          # Le 720p n'est pas exposé à Liquid mais Shopify le génère sous le même nom (HD-1080p-7.2Mbps → HD-720p-4.5Mbps) ;
+          # s'il n'existe pas, le navigateur passe à la source suivante.
+          assign gv_hls = ''
+          assign gv_mp4 = ''
+          for gv_src in video.sources
+            if gv_src.format == 'm3u8'
+              assign gv_hls = gv_src.url
+            elsif gv_src.mime_type == 'video/mp4' and gv_mp4 == ''
+              assign gv_mp4 = gv_src.url
+            endif
+          endfor
+          assign gv_720 = ''
+          if gv_mp4 contains '.HD-1080p-7.2Mbps-'
+            assign gv_720 = gv_mp4 | replace: '.HD-1080p-7.2Mbps-', '.HD-720p-4.5Mbps-'
+          endif
+          assign gv_label = video.alt | default: heading | strip_html | escape
+        -%}
+        <video
+          class="gfit-video"
+          muted
+          loop
+          playsinline
+          preload="none"
+          {% if video.preview_image %}poster="{{ video.preview_image | image_url: width: 720 }}"{% endif %}
+          aria-label="{{ gv_label }}"
+          data-gfit-video
+        >
+          {%- if gv_hls != blank %}<source src="{{ gv_hls }}" type="application/x-mpegURL">{% endif -%}
+          {%- if gv_720 != blank %}<source src="{{ gv_720 }}" type="video/mp4">{% endif -%}
+          {%- if gv_mp4 != blank %}<source src="{{ gv_mp4 }}" type="video/mp4">{% endif -%}
+        </video>
+      {%- elsif image != blank -%}
         <img
           src="{{ image | image_url: width: 1200 }}"
           srcset="
@@ -430,6 +500,7 @@
       {%- else -%}
         <div class="gfit-image-empty"></div>
       {%- endif -%}
+      {%- if s.media_badge != blank -%}<span class="gfit-badge">{{ s.media_badge }}</span>{%- endif -%}
     </div>
 
     <!-- Content -->
@@ -498,6 +569,26 @@
       }, { rootMargin: '2000px 0px' });
       io.observe(root);
     } else { warmAll(); }
+  })();
+  /* ── Vidéo : rien n'est chargé avant d'approcher de la section ; lecture muette en boucle
+     quand elle est visible, pause hors écran. Mouvement réduit : pas de lecture auto, commandes affichées. ── */
+  (function () {
+    var v = root.querySelector('[data-gfit-video]');
+    if (!v) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.controls = true; v.preload = 'metadata'; return;
+    }
+    v.muted = true;
+    function play() {
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { v.controls = true; });
+    }
+    if (!('IntersectionObserver' in window)) { play(); return; }
+    new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) {
+        if (es[i].isIntersecting) play(); else if (!v.paused) v.pause();
+      }
+    }, { rootMargin: '200px 0px' }).observe(v);
   })();
 })();
 </script>
@@ -573,6 +664,18 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Vidéo (remplace l'image)",
+      "info": "Lue en boucle, sans le son, quand la section est à l'écran. Garde son format d'origine (ex. 9:16) : le ratio d'image ne s'applique pas."
+    },
+    {
+      "type": "text",
+      "id": "media_badge",
+      "label": "Pastille sur l'image ou la vidéo",
+      "info": "Ex. « Édition mini ». Vide = pas de pastille."
     },
     {
       "type": "select",
