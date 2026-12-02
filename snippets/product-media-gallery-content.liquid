@@ -187,6 +187,50 @@
   assign sorted_media = gf_visible_media
 
   comment
+    GUMFORCE : GALERIE DÉDIÉE D'UNE PAGE (ex. template product.gumforce-masculin).
+    Réglage du bloc galerie « Galerie dédiée : clé du métachamp » (gf_media_list), ex. gf_masculin.
+    2 métachamps produit (texte, identifiants de médias séparés par des virgules) :
+      custom.<clé>      : médias de la galerie dédiée, dans l'ordre d'affichage (peut reprendre des médias communs)
+      custom.gf_lp_seul : médias réservés aux galeries dédiées, masqués dans toutes les autres galeries
+    Réglage vide, métachamp vide ou aucun identifiant reconnu = galerie normale.
+    Le filtre concours et les médias traduits s'appliquent ensuite, comme partout.
+  endcomment
+  assign gf_lp_media = '' | split: ','
+  assign gf_lp_key = block_settings.gf_media_list | strip
+  if gf_lp_key != blank
+    assign gf_lp_list = selected_product.metafields.custom[gf_lp_key].value | default: '' | remove: ' ' | split: ','
+    for gf_lid in gf_lp_list
+      for media in sorted_media
+        assign gf_mid = media.id | append: ''
+        if gf_mid == gf_lid
+          assign gf_found = sorted_media | where: 'id', media.id
+          assign gf_lp_media = gf_lp_media | concat: gf_found
+          break
+        endif
+      endfor
+    endfor
+  endif
+  assign gf_is_lp = false
+  if gf_lp_media.size > 0
+    assign gf_is_lp = true
+    assign sorted_media = gf_lp_media
+  else
+    assign gf_lp_seul = selected_product.metafields.custom.gf_lp_seul.value | default: '' | remove: ' ' | split: ','
+    if gf_lp_seul.size > 0
+      assign gf_lp_media = '' | split: ','
+      for media in sorted_media
+        assign gf_mid = media.id | append: ''
+        if gf_lp_seul contains gf_mid
+          continue
+        endif
+        assign gf_found = sorted_media | where: 'id', media.id
+        assign gf_lp_media = gf_lp_media | concat: gf_found
+      endfor
+      assign sorted_media = gf_lp_media
+    endif
+  endif
+
+  comment
     GUMFORCE : GALERIE FEMMES (template product.gumforce-femme, réglage « Test A/B photos : version » = femme).
     2 métachamps produit (texte, identifiants de médias séparés par des virgules) :
       custom.gf_femme      : médias de la galerie femmes, dans l'ordre d'affichage (peut reprendre des médias communs)
@@ -196,7 +240,9 @@
   assign gf_femme = selected_product.metafields.custom.gf_femme.value | default: '' | remove: ' ' | split: ','
   assign gf_femme_seul = selected_product.metafields.custom.gf_femme_seul.value | default: '' | remove: ' ' | split: ','
   assign gf_is_femme = false
-  if block_settings.gf_photos_version == 'femme' and gf_femme.size > 0
+  if gf_is_lp
+    # galerie dédiée déjà construite : rien à faire ici
+  elsif block_settings.gf_photos_version == 'femme' and gf_femme.size > 0
     assign gf_is_femme = true
     assign gf_fem_media = '' | split: ','
     for gf_fid in gf_femme
@@ -238,7 +284,7 @@
   assign gf_ab_a = selected_product.metafields.custom.gf_ab_a.value | default: '' | remove: ' ' | split: ','
   assign gf_ab_b = selected_product.metafields.custom.gf_ab_b.value | default: '' | remove: ' ' | split: ','
   assign gf_ab_commun = selected_product.metafields.custom.gf_ab_commun.value | default: '' | remove: ' ' | split: ','
-  if gf_is_femme
+  if gf_is_femme or gf_is_lp
     assign gf_ab_a = '' | split: ','
     assign gf_ab_b = '' | split: ','
   endif
