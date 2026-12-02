@@ -1,0 +1,555 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "layout": "theme.blank",
+  "sections": {
+    "main": {
+      "type": "gumforce-landing",
+      "blocks": {
+        "h1": {
+          "type": "heading",
+          "settings": {
+            "text": "<em>Mâchoire d'enfant, on te dit adieu</em> : 3 raisons pour lesquelles +15 000 hommes mâchent GUMFORCE 💪",
+            "number": "",
+            "tag": "h1",
+            "align": "center"
+          }
+        },
+        "intro": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Compare une photo de ton grand-père à 25 ans avec un mec de 25 ans aujourd'hui. <strong>Aujourd'hui, plein de mecs gardent une mâchoire d'enfant à vie.</strong></p><p>C'est pas la génétique. <strong>C'est l'assiette :</strong> tout est devenu mou, et le muscle de la mâchoire ne travaille presque plus.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "h2-visible": {
+          "type": "heading",
+          "settings": {
+            "text": "GUMFORCE entraîne le muscle avec le plus gros impact",
+            "number": "1",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-visible": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Mets deux doigts sur ta mâchoire et serre les dents. La boule dure qui ressort, c'est le masséter. <strong>Et d'après les études, c'est la mâchoire qui pèse le plus dans l'image qu'un visage renvoie.</strong></p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "img-visible": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gf-lp2-homme-r1-masseter-v2.jpg",
+            "size": "full",
+            "caption": ""
+          }
+        },
+        "h2-ecrase": {
+          "type": "heading",
+          "settings": {
+            "text": "Un chewing-gum qui ne s'écrase pas au bout de 30 secondes",
+            "number": "2",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-ecrase": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Un chewing-gum de supermarché s'écrase en une minute. GUMFORCE est 10x plus dur et tient toute la séance. <strong>C'est un haltère pour la mâchoire.</strong></p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "img-ecrase": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/hf_20260831_111709_f50e57ee-220c-4def-8ee7-ee521e702006.jpg",
+            "size": "full",
+            "caption": ""
+          }
+        },
+        "h2-charge": {
+          "type": "heading",
+          "settings": {
+            "text": "C'est comme ça que nos grands-pères ont construit leur visage",
+            "number": "3",
+            "tag": "h2",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "t-charge": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Un muscle se développe quand on lui remet de la charge, encore et encore.</p><p>Nos grands-pères mâchaient dur à chaque repas. Avec GUMFORCE, chaque coup de dent est une répétition. 15 minutes, ça fait des centaines de répétitions sous résistance.</p><p>Le même principe qu'une série à la salle. <strong>Sauf que là, c'est ton visage qui change.</strong></p>",
+            "style": "normal",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "img-charge": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gf-lp2-homme-r3-assiettes.jpg",
+            "size": "full",
+            "caption": ""
+          },
+          "disabled": true
+        },
+        "h2-courbatures": {
+          "type": "heading",
+          "settings": {
+            "text": "Tu sens que ça travaille dès les premiers jours",
+            "number": "3",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-courbatures": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Les premières séances, tu as des courbatures à la mâchoire, comme après une séance de jambes. <strong>C'est la preuve que le muscle a bossé.</strong></p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "img-courbatures": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gf-avis-trustpilot-natrasta.png",
+            "size": "full",
+            "caption": ""
+          }
+        },
+        "h2-creatine": {
+          "type": "heading",
+          "settings": {
+            "text": "500 mg de créatine monohydrate dans chaque chewing-gum",
+            "number": "5",
+            "tag": "h2",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "t-creatine": {
+          "type": "text",
+          "settings": {
+            "text": "<p>La molécule la plus étudiée de la nutrition sportive depuis 30 ans. Et ce n'est pas un produit de labo : ton corps en fabrique tous les jours, et tu en manges déjà dans la viande et le poisson.</p><p><strong>500 mg par chewing-gum, c'est à peu près ce que contient un steak.</strong></p>",
+            "style": "normal",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "img-creatine": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/hf_20260831_114724_da3629b5-c7f6-4fe6-8287-14353c221eea.jpg",
+            "size": "full",
+            "caption": ""
+          },
+          "disabled": true
+        },
+        "h2-quinze": {
+          "type": "heading",
+          "settings": {
+            "text": "Pas d'aiguille, pas de chirurgien, zéro matériel",
+            "number": "6",
+            "tag": "h2",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "t-quinze": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Au rythme conseillé, c'est 3 chewing-gums par jour, 15 minutes chacun.</p><p>Pas d'injections, pas d'implant de mâchoire, pas de salle. Le sachet tient dans ta poche.</p><p><strong>C'est très probablement la séance la plus facile de ta vie.</strong></p>",
+            "style": "normal",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "img-quinze": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/hf_20260831_112729_29bce1fb-7c63-48a0-8568-f2c0e576eee1.jpg",
+            "size": "full",
+            "caption": ""
+          },
+          "disabled": true
+        },
+        "h2-tempsmorts": {
+          "type": "heading",
+          "settings": {
+            "text": "Ça se mâche pendant les temps morts",
+            "number": "7",
+            "tag": "h2",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "t-tempsmorts": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En cours. Au bureau. Dans les transports. Devant un film.</p><p>Tu ne rajoutes rien à ta journée, tu remplis juste des moments où tu ne faisais rien.</p>",
+            "style": "normal",
+            "align": "left"
+          },
+          "disabled": true
+        },
+        "img-tempsmorts": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/hf_20260831_110820_3b1a70f2-6a04-42af-90d3-7ccbb029460b.jpg",
+            "size": "full",
+            "caption": ""
+          },
+          "disabled": true
+        },
+        "spacer_hBBf9E": {
+          "type": "spacer",
+          "settings": {
+            "size": "l"
+          }
+        },
+        "h2-changer": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "text": "Ce qui va changer",
+            "number": "",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-changer": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<p>La mâchoire, c'est la première chose qu'on voit d'un visage. Avant les fringues, avant la salle, avant tout le reste. Tu ne peux ni la cacher ni la couvrir.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "t-photo": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Prends une photo de profil aujourd'hui et reprends exactement la même dans 90 jours.</p>",
+            "style": "punch",
+            "align": "center"
+          },
+          "disabled": true
+        },
+        "img-changer": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1_5c5f7bd8-e26c-4dd7-ad45-efbf905c8400.jpg",
+            "size": "full",
+            "caption": ""
+          },
+          "disabled": true
+        },
+        "t-rejoins": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Rejoins les 15 000 mâchoires déjà entraînées avec GUMFORCE.</p>",
+            "style": "punch",
+            "align": "center"
+          }
+        },
+        "rating-top": {
+          "type": "rating",
+          "settings": {
+            "stars": "shopify://shop_images/trust5_1.svg",
+            "text": "[note]/5 Excellent · [avis] avis Trustpilot",
+            "align": "center",
+            "bf_only": false
+          }
+        },
+        "img-hero": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gf-lp2-hero-avis-clients.jpg",
+            "image_mobile": "",
+            "size": "full",
+            "caption": "",
+            "bf_only": false
+          }
+        },
+        "t-photo-suite": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Un visage qui change, tu ne le vois pas dans le miroir : tu te regardes tous les jours. <strong>Sur la photo, la différence saute aux yeux.</strong></p>",
+            "style": "normal",
+            "align": "center"
+          },
+          "disabled": true
+        }
+      },
+      "block_order": [
+        "h1",
+        "rating-top",
+        "img-hero",
+        "intro",
+        "h2-visible",
+        "t-visible",
+        "img-visible",
+        "h2-ecrase",
+        "t-ecrase",
+        "img-ecrase",
+        "h2-charge",
+        "t-charge",
+        "img-charge",
+        "h2-courbatures",
+        "t-courbatures",
+        "img-courbatures",
+        "h2-creatine",
+        "t-creatine",
+        "img-creatine",
+        "h2-quinze",
+        "t-quinze",
+        "img-quinze",
+        "h2-tempsmorts",
+        "t-tempsmorts",
+        "img-tempsmorts",
+        "spacer_hBBf9E",
+        "h2-changer",
+        "t-changer",
+        "t-photo",
+        "t-photo-suite",
+        "img-changer",
+        "t-rejoins"
+      ],
+      "settings": {
+        "h1_size": 40,
+        "h2_size": 28,
+        "transparent_bg": false,
+        "color_bg": "#ffffff",
+        "color_heading": "#0e0e0e",
+        "color_text": "#1c1c1e",
+        "color_muted": "#6b6b6b",
+        "accent_color": "#2ab5b4",
+        "cta_bg": "#111111",
+        "cta_text_color": "#ffffff",
+        "img_radius": 16,
+        "enable_animation": true,
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "sticky_text": "Offre [période] : tu en paies 2, tu en reçois 4",
+        "sticky_cta": "J'en profite"
+      }
+    },
+    "avis-offre": {
+      "type": "gumforce-landing",
+      "blocks": {
+        "h2-avis": {
+          "type": "heading",
+          "settings": {
+            "text": "Ils en parlent mieux que nous",
+            "number": "",
+            "tag": "h2",
+            "align": "center",
+            "bf_only": false
+          },
+          "disabled": true
+        },
+        "rating-avis": {
+          "type": "rating",
+          "settings": {
+            "stars": "shopify://shop_images/trust5_1.svg",
+            "text": "[note]/5 Excellent · [avis] avis Trustpilot",
+            "align": "center",
+            "bf_only": false
+          },
+          "disabled": true
+        },
+        "avis-defilent": {
+          "type": "marquee",
+          "settings": {
+            "rows": "2",
+            "speed": "8"
+          },
+          "disabled": true
+        },
+        "avis-r06": {
+          "type": "quote",
+          "settings": {
+            "text": "J'ai des résultats de fou après un mois, ma mâchoire est plus marquée et j’ai un visage plus attirant et masculin",
+            "highlight": "ma mâchoire est plus marquée",
+            "name": "Quentin B.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r01": {
+          "type": "quote",
+          "settings": {
+            "text": "Ca fonctionne vraiment de ouf. J'en mâche 4 par jour, depuis 5 mois et ma mâchoire s'est complètement transformé. Mes joues sont hyper creuses et mon visage s'est affiné. Et à chaque commande je suis livré en moins de 24h.",
+            "highlight": "ma mâchoire s'est complètement transformé",
+            "name": "Alex M.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r26": {
+          "type": "quote",
+          "settings": {
+            "text": "J’utilise Gumforce depuis plusieurs semaines et j’ai retrouvé une mâchoire plus dessinée et mes contours sont aussi plus définis. Je ne connaissais pas du tout ce produit, mais je trouve que c'est innovant.",
+            "highlight": "j’ai retrouvé une mâchoire plus dessinée",
+            "name": "Yannick P.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r04": {
+          "type": "quote",
+          "settings": {
+            "text": "Produit dingue, au bout de 3 semaines seulement je me trouve déjà plus beau en photo et sur les vidéos franchement allez y les yeux fermés",
+            "highlight": "au bout de 3 semaines seulement je me trouve déjà plus beau en photo",
+            "name": "Elio P.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r15": {
+          "type": "quote",
+          "settings": {
+            "text": "Y'a personne qui entraîne sa mâchoire et à la salle un pote m’a parlé de Gumforce, j’ai passé 2 commandes, je comprends pas pourquoi on oublie tous de muscler sa mâchoire pourtant c’est la première chose que les autres regarde chez nous",
+            "highlight": "c’est la première chose que les autres regarde chez nous",
+            "name": "Yann Y.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r50": {
+          "type": "quote",
+          "settings": {
+            "text": "On m'a toujours dit que j'avais un visage d'enfant donc j'ai commandé sur le site et en plus de la livraison hyper rapide les chewing-gums marchent vraiment, les résultats arrivent hyper rapidement je suis trop content",
+            "highlight": "les chewing-gums marchent vraiment",
+            "name": "Louis I.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r41": {
+          "type": "quote",
+          "settings": {
+            "text": "Honnêtement rien à redire, Gumforce c’est de la frappe, les résultats sont visibles rapidement 😉 La livraison et vraiment rapide en plus!",
+            "highlight": "les résultats sont visibles rapidement",
+            "name": "Gaël W.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r19": {
+          "type": "quote",
+          "settings": {
+            "text": "Je viens de commencer mon 2ème paquet et je vois déjà des résultats, perso j’ai plus confiance en moi donc c’est hyper motivant. Je recommande à 100%",
+            "highlight": "je vois déjà des résultats",
+            "name": "Antoine A.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "avis-r29": {
+          "type": "quote",
+          "settings": {
+            "text": "J'ai testé ces gums après avoir testé d'autres marques et c'est de loin la meilleure, j'ai jamais aimé mes joues mais là je vois une différence en quelques semaines d'utilisation",
+            "highlight": "c'est de loin la meilleure",
+            "name": "Myron U.",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          },
+          "disabled": true
+        },
+        "h2-offre": {
+          "type": "heading",
+          "settings": {
+            "text": "Offre [période] : tu en paies 2, tu en reçois 4",
+            "number": "",
+            "tag": "h2",
+            "align": "center"
+          }
+        },
+        "t-offre": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Livraison offerte en 48 h. On a tellement confiance en GUMFORCE qu'on te <strong>rembourse à 100 % si tu ne vois rien au bout de 90 jours.</strong></p>",
+            "style": "normal",
+            "align": "center"
+          }
+        },
+        "cta-fin": {
+          "type": "cta",
+          "settings": {
+            "bf_strip": true,
+            "text": "Offre [période]",
+            "link": "shopify://products/gumforce",
+            "note": "Livraison offerte en 48 h · Remboursé 90 jours"
+          }
+        }
+      },
+      "block_order": [
+        "h2-avis",
+        "rating-avis",
+        "avis-defilent",
+        "avis-r50",
+        "avis-r06",
+        "avis-r01",
+        "avis-r29",
+        "avis-r04",
+        "avis-r26",
+        "avis-r19",
+        "avis-r15",
+        "avis-r41",
+        "h2-offre",
+        "t-offre",
+        "cta-fin"
+      ],
+      "settings": {
+        "h1_size": 40,
+        "h2_size": 28,
+        "transparent_bg": false,
+        "color_bg": "#ffffff",
+        "color_heading": "#0e0e0e",
+        "color_text": "#1c1c1e",
+        "color_muted": "#6b6b6b",
+        "accent_color": "#2ab5b4",
+        "cta_bg": "#111111",
+        "cta_text_color": "#ffffff",
+        "img_radius": 16,
+        "enable_animation": true,
+        "padding_top": 0,
+        "padding_bottom": 64,
+        "sticky_text": "Offre [période] : tu en paies 2, tu en reçois 4",
+        "sticky_cta": "J'en profite",
+        "eager_first_img": false,
+        "sticky_enabled": true,
+        "sticky_mode": "always"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "avis-offre"
+  ]
+}
