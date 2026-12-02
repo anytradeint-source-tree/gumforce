@@ -16,7 +16,7 @@
         "h1": {
           "type": "heading",
           "settings": {
-            "text": "<em>Mâchoire d'enfant, on te dit adieu</em> : 3 raisons pour lesquelles +15 000 hommes mâchent GUMFORCE 💪",
+            "text": "<em>Mâchoire d'enfant, on te dit adieu</em> : 5 raisons pour lesquelles +15 000 hommes mâchent GUMFORCE 💪",
             "number": "",
             "tag": "h1",
             "align": "center"
@@ -137,20 +137,18 @@
           "type": "heading",
           "settings": {
             "text": "500 mg de créatine monohydrate dans chaque chewing-gum",
-            "number": "5",
+            "number": "4",
             "tag": "h2",
             "align": "left"
-          },
-          "disabled": true
+          }
         },
         "t-creatine": {
           "type": "text",
           "settings": {
-            "text": "<p>La molécule la plus étudiée de la nutrition sportive depuis 30 ans. Et ce n'est pas un produit de labo : ton corps en fabrique tous les jours, et tu en manges déjà dans la viande et le poisson.</p><p><strong>500 mg par chewing-gum, c'est à peu près ce que contient un steak.</strong></p>",
+            "text": "<p>La molécule la plus étudiée de la nutrition sportive. Ton corps en fabrique déjà tous les jours. <strong>500 mg par chewing-gum, c'est à peu près ce que contient un steak.</strong></p>",
             "style": "normal",
             "align": "left"
-          },
-          "disabled": true
+          }
         },
         "img-creatine": {
           "type": "image",
@@ -158,27 +156,24 @@
             "image": "shopify://shop_images/hf_20260831_114724_da3629b5-c7f6-4fe6-8287-14353c221eea.jpg",
             "size": "full",
             "caption": ""
-          },
-          "disabled": true
+          }
         },
         "h2-quinze": {
           "type": "heading",
           "settings": {
             "text": "Pas d'aiguille, pas de chirurgien, zéro matériel",
-            "number": "6",
+            "number": "5",
             "tag": "h2",
             "align": "left"
-          },
-          "disabled": true
+          }
         },
         "t-quinze": {
           "type": "text",
           "settings": {
-            "text": "<p>Au rythme conseillé, c'est 3 chewing-gums par jour, 15 minutes chacun.</p><p>Pas d'injections, pas d'implant de mâchoire, pas de salle. Le sachet tient dans ta poche.</p><p><strong>C'est très probablement la séance la plus facile de ta vie.</strong></p>",
+            "text": "<p>3 chewing-gums par jour, 15 minutes chacun. En cours, au bureau, devant un film : <strong>tu remplis juste tes temps morts.</strong></p>",
             "style": "normal",
             "align": "left"
-          },
-          "disabled": true
+          }
         },
         "img-quinze": {
           "type": "image",
@@ -186,8 +181,7 @@
             "image": "shopify://shop_images/hf_20260831_112729_29bce1fb-7c63-48a0-8568-f2c0e576eee1.jpg",
             "size": "full",
             "caption": ""
-          },
-          "disabled": true
+          }
         },
         "h2-tempsmorts": {
           "type": "heading",
