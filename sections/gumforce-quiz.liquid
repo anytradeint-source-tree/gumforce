@@ -44,9 +44,18 @@
   assign qcount = section.blocks.size
   assign cta_link_final = s.cta_link | default: '/products/gumforce'
   assign skip_link_final = s.skip_link | default: cta_link_final
-  assign review1_pos = s.review1_position | default: 'top'
-  assign cards_mode = s.cards_mode | default: 'classic'
-  assign result_flow = s.result_flow | default: 'two_screens'
+  assign review1_pos = 'top'
+  if s.review1_below
+    assign review1_pos = 'below'
+  endif
+  assign cards_mode = 'classic'
+  if s.cards_per_question
+    assign cards_mode = 'questions'
+  endif
+  assign result_flow = 'two_screens'
+  if s.result_one_screen
+    assign result_flow = 'one_screen'
+  endif
   assign tlw = s.tl_label_w | default: 88
 -%}
 
@@ -292,8 +301,6 @@
           {%- else -%}
             <div class="gfq-av">{{ s.review1_text | slice: 2, 1 | upcase | default: 'K' }}.</div>
           {%- endif -%}
-{%- endcapture -%}
-      {%- if review1_pos != 'below' -%}{{ gfq_review1 }}{%- endif -%}
           <div>
             {%- if r1_tp -%}<div class="gfq-tpstars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>{%- endif -%}
             <p class="gfq-rt">{{ s.review1_text }}</p>
@@ -301,6 +308,8 @@
           </div>
         </div>
       {%- endif -%}
+{%- endcapture -%}
+      {%- if review1_pos != 'below' -%}{{ gfq_review1 }}{%- endif -%}
       {%- if qcount > 1 -%}
         <div class="gfq-qhead"><span>QUESTION 1 / {{ qcount }}</span><span>{{ s.quiz_label | default: 'LE TEST DU MASSÉTER' }}</span></div>
         <div class="gfq-bar"><i style="width: {{ 100 | divided_by: qcount }}%"></i></div>
@@ -644,7 +653,7 @@
     { "type": "url", "id": "skip_link", "label": "Destination du lien « ignorer »" },
     { "type": "text", "id": "review1_text", "label": "Avis accueil (vide = masqué)", "default": "« Dès que j'ai vu le produit, j'ai voulu commander sans hésiter. »" },
     { "type": "text", "id": "review1_author", "label": "Auteur avis accueil", "default": "KEVIN · Avis Trustpilot vérifié" },
-    { "type": "select", "id": "review1_position", "label": "Place de l'avis accueil", "options": [ {"value":"top","label":"Au-dessus de la question"}, {"value":"below","label":"Sous la question"} ], "default": "top" },
+    { "type": "checkbox", "id": "review1_below", "label": "Avis accueil sous la question", "default": false },
     { "type": "checkbox", "id": "review1_trustpilot", "label": "Étoiles Trustpilot sur cet avis", "default": true },
     { "type": "image_picker", "id": "review1_avatar", "label": "Photo du client (optionnel)", "info": "Carrée de préférence. Vide = initiale." },
     { "type": "text", "id": "q1_hint", "label": "Aide sous la question 1", "default": "👆 Fais-le maintenant, ça prend 5 secondes." },
@@ -676,8 +685,8 @@
     { "type": "text", "id": "gauge_low", "label": "Jauge — gauche", "default": "Faible" },
     { "type": "text", "id": "gauge_mid", "label": "Jauge — centre", "default": "Sous-utilisation" },
     { "type": "text", "id": "gauge_high", "label": "Jauge — droite", "default": "Élevée" },
-    { "type": "select", "id": "cards_mode", "label": "Cartes du diagnostic", "options": [ {"value":"classic","label":"4 cartes fixes (corps, masséter, assiette, constat)"}, {"value":"questions","label":"Une carte par question qui a un « Label de carte »"} ], "default": "classic" },
-    { "type": "select", "id": "result_flow", "label": "Résultat", "options": [ {"value":"two_screens","label":"Diagnostic, puis bouton vers « Ce qui t'attend »"}, {"value":"one_screen","label":"Diagnostic et « Ce qui t'attend » sur le même écran"} ], "default": "two_screens" },
+    { "type": "checkbox", "id": "cards_per_question", "label": "Cartes du diagnostic : une carte par question qui a un label de carte", "default": false },
+    { "type": "checkbox", "id": "result_one_screen", "label": "Diagnostic et suite sur le même écran (sans bouton intermédiaire)", "default": false },
     { "type": "text", "id": "k1_label", "label": "Carte 1 — label (rempli par la question « sport »)", "default": "Ton corps" },
     { "type": "text", "id": "k2_label", "label": "Carte 2 — label", "default": "Ton masséter" },
     { "type": "text", "id": "k2_value", "label": "Carte 2 — valeur fixe", "default": "Zéro série, depuis toujours" },
