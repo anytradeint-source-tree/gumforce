@@ -183,6 +183,8 @@
     display: flex; align-items: center; justify-content: center; color: #c2c2cc;
   }
   #gfl-{{ sid }} .gfl-imgph svg { width: 34px; height: 34px; }
+  #gfl-{{ sid }} .gfl-imgph--note { flex-direction: column; gap: 10px; padding: 18px; text-align: center; border: 2px dashed #b8c4c8; }
+  #gfl-{{ sid }} .gfl-imgph--note span { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; line-height: 1.45; color: #4b5563; max-width: 34em; }
 
   /* ── Avant/Après ×3 ── */
   #gfl-{{ sid }} .gfl-row { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 22px 0 8px; }
@@ -434,7 +436,7 @@
 
         {%- when 'image' -%}
           {%- comment -%} vide + hors éditeur → rien (pas de cadre gris en live) {%- endcomment -%}
-          {%- if b.image != blank or request.design_mode -%}
+          {%- if b.image != blank or request.design_mode or b.ph_note != blank -%}
           <figure class="gfl-img{% if b.size == 'medium' %} gfl-img--medium{% elsif b.size == 'small' %} gfl-img--small{% endif %}{{ gfl_bfc }}" {{ block.shopify_attributes }}>
             {%- if b.image != blank -%}
               <picture>
@@ -457,7 +459,7 @@
                      width="{{ b.image.width }}" height="{{ b.image.height }}">
               </picture>
             {%- else -%}
-              <div class="gfl-imgph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+              <div class="gfl-imgph{% if b.ph_note != blank %} gfl-imgph--note{% endif %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>{%- if b.ph_note != blank -%}<span>Visuel à fournir : {{ b.ph_note }}</span>{%- endif -%}</div>
             {%- endif -%}
             {%- if b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}
           </figure>
@@ -784,6 +786,7 @@
         { "type": "image_picker", "id": "image_mobile", "label": "Image mobile (optionnel)", "info": "Vide = l'image principale s'affiche partout. Le navigateur ne télécharge que la bonne version." },
         { "type": "select", "id": "size", "label": "Largeur", "options": [ {"value":"full","label":"Pleine largeur"}, {"value":"medium","label":"Moyenne (75%)"}, {"value":"small","label":"Petite (55%)"} ], "default": "full" },
         { "type": "text", "id": "caption", "label": "Légende (optionnel)" },
+        { "type": "text", "id": "ph_note", "label": "Note « visuel à fournir » (optionnel)", "info": "Tant que l'image est vide, un cadre avec cette note s'affiche aussi sur le site. Vide = rien ne s'affiche sans image." },
         { "type": "checkbox", "id": "bf_only", "label": "Seulement pendant le mode Black Friday", "default": false, "info": "Visible seulement pendant le mode Black Friday (Réglages du thème), puis disparaît tout seul. Pratique pour le concours Bali." }
       ]
     },

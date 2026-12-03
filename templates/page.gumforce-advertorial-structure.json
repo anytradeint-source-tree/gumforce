@@ -1,0 +1,592 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "enquete": {
+      "type": "gumforce-landing",
+      "blocks": {
+        "rubrique": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Santé homme · Enquête</p>",
+            "style": "small",
+            "align": "left"
+          }
+        },
+        "titre": {
+          "type": "heading",
+          "settings": {
+            "text": "Visage gonflé : ce que la nourriture molle fait au bas du visage des hommes",
+            "tag": "h1",
+            "align": "left"
+          }
+        },
+        "chapo": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Quand un visage gonfle, on accuse tout de suite le gras et le sucre. Pourtant, deux hommes qui mangent la même chose peuvent avoir deux visages complètement différents. La différence tient à un muscle dont personne parle, et à un effort que l'industrie a fait disparaître de nos assiettes.</p>",
+            "style": "lead",
+            "align": "left"
+          }
+        },
+        "signature": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Par la rédaction · 5 min de lecture</p>",
+            "style": "small",
+            "align": "left"
+          }
+        },
+        "intro": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Le réflexe, tout le monde l'a. Une photo tombe dans la conversation de groupe, le visage a l'air plus rond que d'habitude, et on se dit direct qu'on a trop mangé gras, trop mangé sucré, qu'il faudrait faire attention.</p><p>L'assiette est bien coupable. Mais pas pour la raison qu'on croit.</p><p>Le problème, c'est pas la quantité, c'est la texture. Pain de mie, purée, steak haché, plats préparés : tout ce qu'on mange aujourd'hui s'avale sans effort. Et quand plus rien demande d'effort, il y a un muscle du visage qui s'arrête de travailler.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "img-assiette": {
+          "type": "image",
+          "settings": {
+            "image": "",
+            "size": "full",
+            "caption": "",
+            "ph_note": "une assiette vue de dessus, purée, pain de mie, plat préparé"
+          }
+        },
+        "h-deux-visages": {
+          "type": "heading",
+          "settings": {
+            "text": "Même assiette, deux visages",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-deux-visages": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Prends deux mecs du même âge, qui mangent pareil et qui font le même poids. L'un a un visage net, avec une ligne de mâchoire qu'on voit de loin. L'autre a le visage plus rond, plus mou, qui gonfle au moindre écart.</p><p>Du gras, ils en ont autant l'un que l'autre. Ce qui change, c'est ce qu'il y a en dessous : un muscle qui tient le bas du visage, ou un muscle qui dort.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "h-avant": {
+          "type": "heading",
+          "settings": {
+            "text": "Ce qu'on mâchait avant, ce qu'on avale aujourd'hui",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-avant": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Nos grands-parents mangeaient du pain avec une vraie croûte, de la viande à découper, des pommes entières. Chaque repas faisait travailler la mâchoire, sans qu'ils y pensent.</p><p>Aujourd'hui, l'industrie a tout ramolli pour que ça se mange vite : pain de mie, nuggets, purée, pâtes, plats tout prêts. Ça se mâche à peine, alors la mâchoire bosse à peine.</p><p>À Stanford, le biologiste Paul Ehrlich et l'orthodontiste Sandra Kahn ont écrit tout un livre sur ce qu'ils appellent une « épidémie cachée » : la mâchoire de l'homme moderne rétrécit. Pour eux, c'est pas une question de génétique, c'est notre mode de vie, et la nourriture molle en fait partie. [1]</p><p>En 2011, une anthropologue de l'université de Kent a comparé les crânes de 11 populations du monde entier. Chez les peuples qui mangeaient plus mou, la mâchoire était plus courte. [2]</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "img-assiettes-epoques": {
+          "type": "image",
+          "settings": {
+            "image": "",
+            "size": "full",
+            "caption": "",
+            "ph_note": "deux assiettes côte à côte, années 60 et aujourd'hui"
+          }
+        },
+        "h-masseter": {
+          "type": "heading",
+          "settings": {
+            "text": "Le masséter, le muscle qui tient le bas du visage",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-masseter": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Serre les dents et pose deux doigts juste devant l'oreille. La boule qui durcit sous tes doigts, c'est le masséter.</p><p>C'est lui qui dessine l'angle de la mâchoire et qui tient tout le bas du visage. Et c'est un muscle comme les autres : quand il travaille, il se renforce, quand il travaille pas, il s'endort.</p><p>Les orthodontistes le mesurent à l'échographie depuis plus de 30 ans, et leurs études se rejoignent : plus le masséter est épais, plus le visage est court et plus l'angle de la mâchoire est net. [3]</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "img-masseter": {
+          "type": "image",
+          "settings": {
+            "image": "",
+            "size": "full",
+            "caption": "",
+            "ph_note": "homme de profil, masséter en surimpression façon radio"
+          }
+        },
+        "h-dort": {
+          "type": "heading",
+          "settings": {
+            "text": "Un muscle qui dort, ça se voit",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-dort": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Quand le masséter a plus rien à faire, le bas du visage perd sa tenue. Tout a l'air plus rond, plus mou, et ça se voit surtout sur les photos qu'on a pas choisies, celles qui prennent le visage au repos.</p><p>Le gras joue sur le volume. La forme, c'est le muscle qui la donne.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "h-regime": {
+          "type": "heading",
+          "settings": {
+            "text": "Pourquoi le régime et la salle y changent rien",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-regime": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Perdre du poids enlève du gras. Ça construit pas de structure.</p><p>La salle, elle, muscle tout le corps sauf ce muscle-là, parce qu'aucune machine fait travailler la mâchoire. C'est pour ça qu'on croise autant de mecs avec un corps sec et un visage qui reste rond.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "h-durete": {
+          "type": "heading",
+          "settings": {
+            "text": "Le détail qui change tout : la dureté",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-durete": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Un muscle progresse quand on lui donne une charge plus lourde que d'habitude. Un chewing-gum normal, lui, s'écrase en 30 secondes : après, la mâchoire bouge, mais le muscle force plus.</p><p>En 2024, des chercheurs ont fait mâcher trois chewing-gums de duretés différentes à 11 hommes. Plus le chewing-gum était dur, plus le masséter travaillait et plus vite il se fatiguait, exactement comme un muscle sous une charge plus lourde. [4]</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "h-entraine": {
+          "type": "heading",
+          "settings": {
+            "text": "Ce qui se passe quand on entraîne ce muscle",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-entraine": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Dans une étude publiée par une revue d'orthodontie américaine, 17 adultes ont mâché un chewing-gum très dur une heure par jour pendant 4 semaines. [5]</p><p>Leur force de morsure a nettement augmenté, elle était encore haute 2 semaines après la fin, et ce sont ceux qui partaient avec le muscle le plus faible qui ont le plus progressé.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "h-gumforce": {
+          "type": "heading",
+          "settings": {
+            "text": "Un chewing-gum 10 fois plus dur",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-gumforce": {
+          "type": "text",
+          "settings": {
+            "text": "<p>C'est de là qu'est parti GUMFORCE : un chewing-gum 10 fois plus dur qu'un chewing-gum normal, pensé pour résister pendant toute la séance.</p><p>Chaque mastication devient une répétition sous résistance, et 15 minutes par chewing-gum, ça fait des centaines de répétitions.</p><p>Dans chaque chewing-gum, il y a aussi 500 mg de créatine monohydrate. Sans sucre, vegan, et déjà plus de 15 000 hommes l'utilisent.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "img-sachet": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gf-adv-sachet.jpg",
+            "size": "full",
+            "caption": "",
+            "ph_note": "packshot du sachet"
+          }
+        },
+        "cta-milieu": {
+          "type": "cta",
+          "settings": {
+            "text": "VOIR L'OFFRE [PÉRIODE]",
+            "link": "/products/gumforce",
+            "note": "",
+            "bf_strip": false
+          }
+        },
+        "h-fait": {
+          "type": "heading",
+          "settings": {
+            "text": "Ce qu'il fait, ce qu'il fait pas",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-fait": {
+          "type": "text",
+          "settings": {
+            "text": "<p>GUMFORCE fait pas fondre le gras, et on te dira jamais le contraire.</p><p>Ce qu'il fait, c'est redonner au bas du visage ce qui lui manque : un muscle qui travaille. Et ça, tu vas le sentir dès les premiers jours.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "h-kine": {
+          "type": "heading",
+          "settings": {
+            "text": "L'avis d'un kiné du sport : « un muscle comme les autres »",
+            "tag": "h2",
+            "align": "left",
+            "bf_only": false
+          }
+        },
+        "img-kine": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/gf-adv-kine.jpg",
+            "size": "full",
+            "caption": "",
+            "bf_only": false
+          }
+        },
+        "t-kine": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pour comprendre, on a posé la question à Guillaume Petit, kinésithérapeute du sport à Lyon.</p><p>« Le masséter, c'est un muscle comme les autres. Il suit la même règle que tes pecs ou tes cuisses : pour progresser, il lui faut une charge plus forte que ce dont il a l'habitude, et de la régularité. C'est la base de toute préparation physique. »</p><p>Pour lui, tout se joue sur la résistance. « Un chewing-gum classique, au bout de 30 secondes, il ne résiste plus. C'est comme faire des curls avec une bouteille vide. Le geste est là, mais le muscle ne bosse pas. »</p><p>Sur les courbatures des premiers jours : « C'est le signe classique d'un muscle qui force plus que d'habitude. Comme les jambes après une reprise du sport. Ça passe en quelques jours, ensuite le muscle s'adapte. »</p><p>Sur l'articulation de la mâchoire, qui inquiète certains : « Tout est une question de dose. Quinze minutes, c'est raisonnable. Une courbature dans la joue, c'est le muscle qui travaille. Une douleur dans l'articulation, un claquement qui fait mal, une mâchoire qui bloque : là, on arrête et on consulte. Comme pour n'importe quel entraînement. »</p><p>Et sur l'âge : « Un muscle répond à l'entraînement à 20 ans comme à 50 ans. Il faut juste lui donner de quoi travailler. »</p>",
+            "style": "normal",
+            "align": "left",
+            "bf_only": false
+          }
+        }
+      },
+      "block_order": [
+        "rubrique",
+        "titre",
+        "chapo",
+        "signature",
+        "intro",
+        "img-assiette",
+        "h-deux-visages",
+        "t-deux-visages",
+        "h-avant",
+        "t-avant",
+        "img-assiettes-epoques",
+        "h-masseter",
+        "t-masseter",
+        "img-masseter",
+        "h-dort",
+        "t-dort",
+        "h-regime",
+        "t-regime",
+        "h-durete",
+        "t-durete",
+        "h-entraine",
+        "t-entraine",
+        "h-gumforce",
+        "t-gumforce",
+        "img-sachet",
+        "cta-milieu",
+        "h-fait",
+        "t-fait",
+        "h-kine",
+        "img-kine",
+        "t-kine"
+      ],
+      "settings": {
+        "h1_size": 40,
+        "h2_size": 28,
+        "transparent_bg": false,
+        "color_bg": "#ffffff",
+        "color_heading": "#0e0e0e",
+        "color_text": "#1c1c1e",
+        "color_muted": "#6b6b6b",
+        "accent_color": "#2ab5b4",
+        "cta_bg": "#111111",
+        "cta_text_color": "#ffffff",
+        "img_radius": 16,
+        "sticky_enabled": false,
+        "enable_animation": true,
+        "typo": "presse",
+        "press_font_heading": "pt_serif_n7",
+        "press_font_body": "pt_serif_n4",
+        "hide_header": true,
+        "hide_announcement": true,
+        "hide_footer": true,
+        "eager_first_img": true,
+        "padding_top": 40,
+        "padding_bottom": 0,
+        "sticky_text": "Offre [période] : tu en paies 2, tu en reçois 4",
+        "sticky_cta": "J'en profite"
+      }
+    },
+    "offre": {
+      "type": "gumforce-landing",
+      "blocks": {
+        "h-attendre": {
+          "type": "heading",
+          "settings": {
+            "text": "À quoi t'attendre",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-attendre": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Les premiers jours : des courbatures à la mâchoire. C'est le muscle qui bosse, c'est bon signe.</li><li>Après 1 à 2 semaines : les courbatures passent et le muscle devient plus ferme.</li><li>Après 3 à 4 semaines : la ligne de la mâchoire commence à se dessiner.</li></ul><p>Au rythme conseillé de 3 chewing-gums par jour, 15 minutes chacun, au boulot, en cours ou en voiture.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "trio-clients": {
+          "type": "trio",
+          "settings": {
+            "image1": "shopify://shop_images/4_e877a757-c4b9-4e86-907f-05335684f8e4.jpg",
+            "image2": "shopify://shop_images/5_005fbd85-56a5-4bd6-9e8d-a490f939dcfb.jpg",
+            "image3": "shopify://shop_images/6_bfddd004-9a25-48c0-9904-b39a18392503.jpg",
+            "caption": "Photos envoyées par des clients GUMFORCE."
+          },
+          "disabled": true
+        },
+        "h-avis": {
+          "type": "heading",
+          "settings": {
+            "text": "Ce qu'en disent ceux qui l'utilisent",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-avis": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Sur Trustpilot, GUMFORCE affiche une note de [note]/5. Les avis vont dans le même sens.</p>",
+            "style": "normal",
+            "align": "left",
+            "bf_only": false
+          }
+        },
+        "avis-1": {
+          "type": "quote",
+          "settings": {
+            "text": "J'en ai essayé plusieurs mais c'est de loin de meilleur. La texture est top, comparé à d'autres. On sent vraiment des courbatures à la mâchoire le lendemain.",
+            "highlight": "On sent vraiment des courbatures à la mâchoire le lendemain.",
+            "name": "Alexis",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          }
+        },
+        "avis-2": {
+          "type": "quote",
+          "settings": {
+            "text": "Top chewing gum rien à dire ! J'étais un peu sceptique avant utilisation mais il n'y a que les c**** qui ne changent pas d'avis.",
+            "highlight": "J'étais un peu sceptique avant utilisation",
+            "name": "Alexandre",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          }
+        },
+        "avis-3": {
+          "type": "quote",
+          "settings": {
+            "text": "Pas trop dur pas trop mou fait bien travailler les muscles de la mâchoire. Au top.",
+            "highlight": "fait bien travailler les muscles de la mâchoire",
+            "name": "jerome",
+            "meta": "Avis Trustpilot",
+            "stars": "shopify://shop_images/trust5_1.svg"
+          }
+        },
+        "h-offre": {
+          "type": "heading",
+          "settings": {
+            "text": "L'offre du moment",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-offre": {
+          "type": "text",
+          "settings": {
+            "text": "<p>En ce moment, GUMFORCE propose son offre [période] : <strong>tu en paies 2, tu en reçois 4.</strong></p><p>Pourquoi 4 sachets ? Parce qu'un sachet seul, c'est 35 chewing-gums, soit moins de 2 semaines au rythme conseillé. Tu t'arrêterais pile après les courbatures, juste avant que ça commence à se voir. Avec 4 sachets, tu as 140 chewing-gums, soit plus de 6 semaines d'entraînement. Assez pour passer le cap.</p>",
+            "style": "normal",
+            "align": "left",
+            "bf_only": false
+          }
+        },
+        "img-offre": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/1_6c796416-5fa9-45da-9bbd-4c02d9525f0c.png",
+            "size": "small",
+            "caption": "",
+            "bf_only": false
+          }
+        },
+        "t-recois": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Ce que tu reçois :</strong></p>",
+            "style": "normal",
+            "align": "center",
+            "bf_only": false
+          }
+        },
+        "recois": {
+          "type": "chips",
+          "settings": {
+            "chip1": "4 sachets GUMFORCE, soit 140 chewing-gums",
+            "chip2": "La livraison offerte, chez toi en 48h",
+            "chip3": "Des e-mails de suivi : le mode d'emploi de ta première séance à la livraison, puis des conseils pour tenir les premières semaines",
+            "chip4": "La garantie 90 jours : aucun résultat, remboursé à 100 %"
+          }
+        },
+        "t-confiance": {
+          "type": "text",
+          "settings": {
+            "text": "<p>« On a tellement confiance en GUMFORCE qu'on rembourse tout », explique la marque. Le risque, c'est elle qui le prend.</p>",
+            "style": "normal",
+            "align": "left",
+            "bf_only": false
+          }
+        },
+        "h-faq": {
+          "type": "heading",
+          "settings": {
+            "text": "Questions fréquentes",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "faq-mal": {
+          "type": "faq",
+          "settings": {
+            "question": "Ça fait mal à la mâchoire ?",
+            "answer": "<p>Les premiers jours, t'auras des courbatures, comme après une séance : c'est normal. Une douleur dans l'articulation, c'est autre chose : là, tu arrêtes et tu demandes l'avis d'un professionnel de santé.</p>",
+            "open_default": false
+          }
+        },
+        "faq-voit": {
+          "type": "faq",
+          "settings": {
+            "question": "Ça se voit quand je mâche ?",
+            "answer": "<p>Non. Ça se mâche comme un chewing-gum normal, bouche fermée. Personne sait que tu t'entraînes.</p>",
+            "open_default": false
+          }
+        },
+        "faq-age": {
+          "type": "faq",
+          "settings": {
+            "question": "Ça marche à mon âge ?",
+            "answer": "<p>Oui. Un muscle répond à l'entraînement à tout âge, comme l'explique le kiné plus haut. GUMFORCE est réservé aux adultes.</p>",
+            "open_default": false
+          }
+        },
+        "faq-rien": {
+          "type": "faq",
+          "settings": {
+            "question": "Et si je vois rien ?",
+            "answer": "<p>T'as 90 jours. Si tu vois aucun résultat, on te rembourse à 100 % : on a tellement confiance en GUMFORCE qu'on prend le risque à ta place.</p>",
+            "open_default": false
+          }
+        },
+        "h-fin": {
+          "type": "heading",
+          "settings": {
+            "text": "Le mot de la fin",
+            "tag": "h2",
+            "align": "left"
+          }
+        },
+        "t-fin": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Nos grands-parents mâchaient à chaque repas sans y penser. Nous, on mange mou, et le bas du visage le paye.</p><p>Prends une photo de profil aujourd'hui. Reprends la même dans 90 jours, même lumière, même angle.</p>",
+            "style": "normal",
+            "align": "left"
+          }
+        },
+        "cta-fin": {
+          "type": "cta",
+          "settings": {
+            "text": "VOIR L'OFFRE [PÉRIODE]",
+            "link": "/products/gumforce",
+            "bf_strip": true,
+            "note": "Livraison offerte en 48h · Remboursé à 100 % si aucun résultat en 90 jours"
+          }
+        },
+        "sources": {
+          "type": "text",
+          "settings": {
+            "text": "<p><strong>Sources</strong></p><p>[1] Kahn S., Ehrlich P., Jaws: The Story of a Hidden Epidemic, Stanford University Press, 2018 ; Kahn S. et al., BioScience, 2020.</p><p>[2] von Cramon-Taubadel N., Proceedings of the National Academy of Sciences (PNAS), 2011.</p><p>[3] Kiliaridis S., Kälebo P., Journal of Dental Research, 1991, et les études qui ont suivi sur l'épaisseur du masséter.</p><p>[4] Effects of Different Gum Hardness on Masseter Muscle Activity During Gum Chewing, Advances in Experimental Medicine and Biology, 2024.</p><p>[5] Kiliaridis S., Tzakis M.G., Carlsson G.E., American Journal of Orthodontics and Dentofacial Orthopedics, 1995.</p>",
+            "style": "small",
+            "align": "left"
+          }
+        }
+      },
+      "block_order": [
+        "h-attendre",
+        "t-attendre",
+        "trio-clients",
+        "h-avis",
+        "t-avis",
+        "avis-1",
+        "avis-2",
+        "avis-3",
+        "h-offre",
+        "t-offre",
+        "img-offre",
+        "t-recois",
+        "recois",
+        "t-confiance",
+        "h-faq",
+        "faq-mal",
+        "faq-voit",
+        "faq-age",
+        "faq-rien",
+        "h-fin",
+        "t-fin",
+        "cta-fin",
+        "sources"
+      ],
+      "settings": {
+        "h1_size": 40,
+        "h2_size": 28,
+        "transparent_bg": false,
+        "color_bg": "#ffffff",
+        "color_heading": "#0e0e0e",
+        "color_text": "#1c1c1e",
+        "color_muted": "#6b6b6b",
+        "accent_color": "#2ab5b4",
+        "cta_bg": "#111111",
+        "cta_text_color": "#ffffff",
+        "img_radius": 16,
+        "sticky_enabled": false,
+        "enable_animation": true,
+        "typo": "presse",
+        "press_font_heading": "pt_serif_n7",
+        "press_font_body": "pt_serif_n4",
+        "hide_header": true,
+        "hide_announcement": true,
+        "hide_footer": true,
+        "eager_first_img": false,
+        "padding_top": 0,
+        "padding_bottom": 64,
+        "sticky_text": "Offre [période] : tu en paies 2, tu en reçois 4",
+        "sticky_cta": "J'en profite"
+      }
+    }
+  },
+  "order": [
+    "enquete",
+    "offre"
+  ]
+}

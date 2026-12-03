@@ -44,6 +44,10 @@
   assign qcount = section.blocks.size
   assign cta_link_final = s.cta_link | default: '/products/gumforce'
   assign skip_link_final = s.skip_link | default: cta_link_final
+  assign review1_pos = s.review1_position | default: 'top'
+  assign cards_mode = s.cards_mode | default: 'classic'
+  assign result_flow = s.result_flow | default: 'two_screens'
+  assign tlw = s.tl_label_w | default: 88
 -%}
 
 <style>
@@ -248,25 +252,39 @@
     border-bottom: 1px dashed var(--gfq-line); align-items: baseline;
   }
   #gfq-{{ sid }} .gfq-tl li:last-child { border-bottom: 0; }
-  #gfq-{{ sid }} .gfq-tl .gfq-tw { flex: 0 0 88px; font-family: var(--gfq-font-head); font-weight: 600; color: var(--gfq-accent); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+  #gfq-{{ sid }} .gfq-tl .gfq-tw { flex: 0 0 {{ tlw }}px; font-family: var(--gfq-font-head); font-weight: 600; color: var(--gfq-accent); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
 
   #gfq-{{ sid }} .gfq-reassure { text-align: center; font-size: 12.5px; color: var(--gfq-mut); margin-top: 10px; }
   #gfq-{{ sid }} .gfq-foot { margin-top: 22px; text-align: center; font-size: 11.5px; color: var(--gfq-mut); opacity: .8; }
+
+  #gfq-{{ sid }} .gfq-sub { color: var(--gfq-hd); font-size: 16.5px; line-height: 1.5; margin: -4px 0 14px; }
+  #gfq-{{ sid }} .gfq-review--below { margin: 18px 0 4px; }
+  #gfq-{{ sid }} .gfq-review--below .gfq-review { margin: 0; }
+  #gfq-{{ sid }} .gfq-kcards--q { grid-template-columns: 1fr; }
+  #gfq-{{ sid }} .gfq-kcards--q .gfq-kv { font-family: var(--gfq-font); font-weight: 500; font-size: 15px; line-height: 1.5; color: var(--gfq-ink); }
+  #gfq-{{ sid }} .gfq-gpill:empty { display: none; }
+  #gfq-{{ sid }} .gfq-kine { margin: 0 0 14px; }
+  #gfq-{{ sid }} .gfq-kine h3 { font-family: var(--gfq-font-head); font-weight: 600; font-size: 21px; line-height: 1.25; color: var(--gfq-hd); margin: 0 0 12px; }
+  #gfq-{{ sid }} .gfq-kine img { display: block; width: 100%; height: auto; border-radius: 14px; margin: 0 0 12px; }
+  #gfq-{{ sid }} .gfq-kine .gfq-kine-t p { font-size: 15.5px; line-height: 1.6; margin: 0 0 10px; }
+  #gfq-{{ sid }} .gfq-flow-one [data-gfq-screen="r2"] { padding-top: 6px; }
 
   @media (prefers-reduced-motion: reduce) {
     #gfq-{{ sid }} .gfq-screen, #gfq-{{ sid }} .gfq-an, #gfq-{{ sid }} .gfq-opt { animation: none !important; opacity: 1 !important; }
   }
 </style>
 
-<section id="gfq-{{ sid }}">
+<section id="gfq-{{ sid }}"{% if result_flow == 'one_screen' %} class="gfq-flow-one"{% endif %}>
   <div class="gfq-w">
 
     <div class="gfq-screen gfq-on" data-gfq-screen="landing">
       <h1 class="gfq-hero">{{ s.hero }}</h1>
+      {%- if s.sub_text != blank -%}<p class="gfq-sub">{{ s.sub_text }}</p>{%- endif -%}
       <div class="gfq-check">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         <p>{{ s.check_text }}</p>
       </div>
+{%- capture gfq_review1 -%}
       {%- if s.review1_text != blank -%}
         <div class="gfq-review">
           {%- if s.review1_avatar != blank -%}
@@ -274,6 +292,8 @@
           {%- else -%}
             <div class="gfq-av">{{ s.review1_text | slice: 2, 1 | upcase | default: 'K' }}.</div>
           {%- endif -%}
+{%- endcapture -%}
+      {%- if review1_pos != 'below' -%}{{ gfq_review1 }}{%- endif -%}
           <div>
             {%- if r1_tp -%}<div class="gfq-tpstars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>{%- endif -%}
             <p class="gfq-rt">{{ s.review1_text }}</p>
@@ -288,6 +308,7 @@
       <h2 class="gfq-qtitle" data-gfq-q1title></h2>
       {%- if s.q1_hint != blank -%}<p class="gfq-hint">{{ s.q1_hint }}</p>{%- endif -%}
       <div data-gfq-q1opts></div>
+      {%- if review1_pos == 'below' -%}<div class="gfq-review-wrap gfq-review--below">{{ gfq_review1 }}</div>{%- endif -%}
       {%- if s.skip_text != blank -%}
         <a class="gfq-skip{% if skip_style == 'link' %} gfq-skip--link{% endif %}" href="{{ skip_link_final }}">{{ s.skip_text }}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -326,23 +347,39 @@
         <div class="gfq-gbar"><div class="gfq-gdot" data-gfq-dot></div></div>
         <div class="gfq-glabels"><span>{{ s.gauge_low | default: 'Faible' }}</span><span>{{ s.gauge_mid | default: 'Sous-utilisation' }}</span><span>{{ s.gauge_high | default: 'Élevée' }}</span></div>
       </div>
+      {%- if cards_mode == 'questions' -%}
+      <div class="gfq-kcards gfq-kcards--q" data-gfq-qcards></div>
+      {%- else -%}
       <div class="gfq-kcards">
         <div class="gfq-k"><div class="gfq-kl">{{ s.k1_label | default: 'Ton corps' }}</div><div class="gfq-kv" data-gfq-k1></div></div>
         <div class="gfq-k gfq-k--mint"><div class="gfq-kl">{{ s.k2_label | default: 'Ton masséter' }}</div><div class="gfq-kv">{{ s.k2_value | default: 'Zéro série, depuis toujours' }}</div></div>
         <div class="gfq-k"><div class="gfq-kl">{{ s.k3_label | default: 'Ton assiette' }}</div><div class="gfq-kv" data-gfq-k3></div></div>
         <div class="gfq-k gfq-k--mint"><div class="gfq-kl">{{ s.k4_label | default: 'Ton constat' }}</div><div class="gfq-kv" data-gfq-k4></div></div>
       </div>
+      {%- endif -%}
+      {%- if result_flow != 'one_screen' -%}
       <button type="button" class="gfq-btn" data-gfq-tor2>{{ s.r1_cta | default: 'Montre-moi ce qui est possible' }}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
+      {%- endif -%}
     </div>
 
     <div class="gfq-screen" data-gfq-screen="r2">
+      {%- if s.kine_text != blank -%}
+      <div class="gfq-card gfq-card--badged gfq-kine">
+        <span class="gfq-badge">{{ s.r2_badge | default: "CE QUI T'ATTEND" }}</span>
+        {%- if s.kine_title != blank -%}<h3>{{ s.kine_title }}</h3>{%- endif -%}
+        {%- if s.kine_image != blank -%}<img src="{{ s.kine_image | image_url: width: 960 }}" alt="{{ s.kine_image.alt | default: s.kine_title | escape }}" width="{{ s.kine_image.width }}" height="{{ s.kine_image.height }}" loading="lazy">{%- endif -%}
+        <div class="gfq-kine-t">{{ s.kine_text }}</div>
+      </div>
+      {%- endif -%}
+      {%- if s.b1_title != blank or s.b1_text != blank -%}
       <div class="gfq-card gfq-card--badged">
         <span class="gfq-badge">{{ s.r2_badge | default: "CE QUI T'ATTEND" }}</span>
         <p class="gfq-btitle">{{ s.b1_title }}</p>
         <p class="gfq-body">{{ s.b1_text }}</p>
       </div>
+      {%- endif -%}
       {%- if s.review2_text != blank -%}
         <div class="gfq-review" style="margin:4px 0 10px">
           {%- if s.review2_avatar != blank -%}
@@ -359,7 +396,7 @@
         </div>
       {%- endif -%}
       <div class="gfq-card">
-        <p class="gfq-btitle" data-gfq-r2title></p>
+        {%- unless s.r2_title_hide -%}<p class="gfq-btitle" data-gfq-r2title></p>{%- endunless -%}
         <ul class="gfq-tl">
           {%- if s.tl1_text != blank -%}<li><span class="gfq-tw">{{ s.tl1_label }}</span><span>{{ s.tl1_text }}</span></li>{%- endif -%}
           {%- if s.tl2_text != blank -%}<li><span class="gfq-tw">{{ s.tl2_label }}</span><span>{{ s.tl2_text }}</span></li>{%- endif -%}
@@ -387,6 +424,7 @@
     {%- for block in section.blocks -%}
       {
         key: {{ block.settings.qkey | json }},
+        card: {{ block.settings.card_label | json }},
         title: {{ block.settings.title | json }},
         opts: [
           { t: {{ block.settings.opt1 | json }}, v: {{ block.settings.val1 | default: 0 }}, m: {{ block.settings.meta1 | json }} },
@@ -409,6 +447,9 @@
     { t: {{ s.v2_title | default: 'SOUS-ENTRAÎNÉ' | json }}, l: {{ s.level2 | default: 'MODÉRÉ' | json }}, s: {{ s.v2_sub | default: "Il est là, tu l'as senti sous tes doigts. Mais avec ce que tu manges, il ne travaille presque jamais." | json }} },
     { t: {{ s.v3_title | default: 'ENDORMI' | json }}, l: {{ s.level3 | default: 'ÉLEVÉ' | json }}, s: {{ s.v3_sub | default: "Il est là, mais il n'a jamais eu une vraie charge. Tout ce que tu mâches est déjà mou avant d'arriver dans ta bouche." | json }} }
   ];
+  var ONE_SCREEN = {{ result_flow | json }} === 'one_screen';
+  var POS = [{{ s.v1_pos | default: 0 }}, {{ s.v2_pos | default: 0 }}, {{ s.v3_pos | default: 0 }}];
+  var HIDE_LEVEL = {{ s.hide_level | default: false | json }};
   var R2TPL = {{ s.r2_title | default: "D'ici le [date], ton masséter aura fait 90 jours de travail." | json }};
 
   var state = { i: 0, answers: [] };
@@ -533,23 +574,39 @@
       maxScore += mx;
     });
     var pct = maxScore ? Math.min(88, Math.max(18, Math.round(score / maxScore * 100))) : 50;
-    var vd = score <= TH1 ? V[0] : (score <= TH2 ? V[1] : V[2]);
+    var vi = score <= TH1 ? 0 : (score <= TH2 ? 1 : 2);
+    var vd = V[vi];
+    if (POS[vi] > 0) pct = POS[vi];
 
     q('[data-gfq-verdict]').textContent = vd.t;
     q('[data-gfq-verdictsub]').textContent = vd.s;
-    q('[data-gfq-level]').textContent = vd.l;
+    q('[data-gfq-level]').textContent = HIDE_LEVEL ? '' : vd.l;
     q('[data-gfq-dot]').style.left = pct + '%';
 
-    var aS = ans('sport'), aA = ans('assiette'), aC = ans('constat'), aG = ans('age');
-    q('[data-gfq-k1]').textContent = aS && aS.m ? aS.m : '—';
-    q('[data-gfq-k3]').textContent = aA && aA.m ? aA.m : '—';
-    q('[data-gfq-k4]').textContent = (aC && aC.m ? aC.m : '—') + (aG && aG.m ? ', ' + aG.m : '');
+    var qcards = q('[data-gfq-qcards]');
+    if (qcards) {
+      /* une carte par question qui a un label de carte : le texte = la méta de la réponse choisie */
+      qcards.innerHTML = '';
+      QUESTIONS.forEach(function (qq, k) {
+        var a = qq.opts[state.answers[k]];
+        if (!qq.card || !a || !a.m) return;
+        var c = document.createElement('div'); c.className = 'gfq-k' + (qcards.children.length % 2 ? ' gfq-k--mint' : '');
+        var l = document.createElement('div'); l.className = 'gfq-kl'; l.textContent = qq.card;
+        var v = document.createElement('div'); v.className = 'gfq-kv'; v.textContent = a.m;
+        c.appendChild(l); c.appendChild(v); qcards.appendChild(c);
+      });
+    } else {
+      var aS = ans('sport'), aA = ans('assiette'), aC = ans('constat'), aG = ans('age');
+      q('[data-gfq-k1]').textContent = aS && aS.m ? aS.m : '—';
+      q('[data-gfq-k3]').textContent = aA && aA.m ? aA.m : '—';
+      q('[data-gfq-k4]').textContent = (aC && aC.m ? aC.m : '—') + (aG && aG.m ? ', ' + aG.m : '');
+    }
 
     var d = new Date(); d.setDate(d.getDate() + DAYS);
     var dateStr;
     try { dateStr = new Intl.DateTimeFormat({{ request.locale.iso_code | json }}, { day: 'numeric', month: 'long' }).format(d); }
     catch (e) { dateStr = d.getDate() + '/' + (d.getMonth() + 1); }
-    q('[data-gfq-r2title]').textContent = R2TPL.replace('[date]', dateStr);
+    if (q('[data-gfq-r2title]')) q('[data-gfq-r2title]').textContent = R2TPL.replace('[date]', dateStr);
 
     track('QuizComplete', { verdict: vd.t, score: score, max: maxScore, pct: pct });
     /* verdict dans l'URL du bouton final → attribution par diagnostic dans les analytics */
@@ -562,9 +619,10 @@
     }
 
     show('r1');
+    if (ONE_SCREEN) q('[data-gfq-screen="r2"]').classList.add('gfq-on');
   }
 
-  q('[data-gfq-tor2]').addEventListener('click', function () { show('r2'); });
+  if (q('[data-gfq-tor2]')) q('[data-gfq-tor2]').addEventListener('click', function () { show('r2'); });
 })();
 </script>
 
@@ -579,12 +637,14 @@
 
     { "type": "header", "content": "── Accueil ──" },
     { "type": "inline_richtext", "id": "hero", "label": "Titre héro", "info": "Mets un mot en italique → il s'affiche en teal.", "default": "Ton visage a un muscle que t'as <em>jamais</em> entraîné" },
+    { "type": "text", "id": "sub_text", "label": "Sous-titre (vide = masqué)" },
     { "type": "text", "id": "check_text", "label": "Texte sous le titre", "default": "Test de 45 secondes : où en est ton masséter, et combien de temps pour le réveiller." },
     { "type": "text", "id": "skip_text", "label": "Lien « ignorer » (vide = masqué)", "default": "Ignorer le test, découvrir GUMFORCE" },
     { "type": "select", "id": "skip_style", "label": "Style du lien « ignorer »", "options": [ {"value":"link","label":"Lien discret (sous les options)"}, {"value":"pill","label":"Pilule"} ], "default": "link" },
     { "type": "url", "id": "skip_link", "label": "Destination du lien « ignorer »" },
     { "type": "text", "id": "review1_text", "label": "Avis accueil (vide = masqué)", "default": "« Dès que j'ai vu le produit, j'ai voulu commander sans hésiter. »" },
     { "type": "text", "id": "review1_author", "label": "Auteur avis accueil", "default": "KEVIN · Avis Trustpilot vérifié" },
+    { "type": "select", "id": "review1_position", "label": "Place de l'avis accueil", "options": [ {"value":"top","label":"Au-dessus de la question"}, {"value":"below","label":"Sous la question"} ], "default": "top" },
     { "type": "checkbox", "id": "review1_trustpilot", "label": "Étoiles Trustpilot sur cet avis", "default": true },
     { "type": "image_picker", "id": "review1_avatar", "label": "Photo du client (optionnel)", "info": "Carrée de préférence. Vide = initiale." },
     { "type": "text", "id": "q1_hint", "label": "Aide sous la question 1", "default": "👆 Fais-le maintenant, ça prend 5 secondes." },
@@ -609,9 +669,15 @@
     { "type": "text", "id": "v3_title", "label": "Verdict 3 — titre", "default": "ENDORMI" },
     { "type": "text", "id": "v3_sub", "label": "Verdict 3 — texte", "default": "Il est là, mais il n'a jamais eu une vraie charge. Tout ce que tu mâches est déjà mou avant d'arriver dans ta bouche." },
     { "type": "text", "id": "level3", "label": "Verdict 3 — niveau jauge", "default": "ÉLEVÉ" },
+    { "type": "range", "id": "v1_pos", "label": "Verdict 1 — position de la jauge (0 = selon le score)", "min": 0, "max": 95, "step": 5, "unit": "%", "default": 0 },
+    { "type": "range", "id": "v2_pos", "label": "Verdict 2 — position de la jauge (0 = selon le score)", "min": 0, "max": 95, "step": 5, "unit": "%", "default": 0 },
+    { "type": "range", "id": "v3_pos", "label": "Verdict 3 — position de la jauge (0 = selon le score)", "min": 0, "max": 95, "step": 5, "unit": "%", "default": 0 },
+    { "type": "checkbox", "id": "hide_level", "label": "Masquer la pastille de niveau au-dessus de la jauge", "default": false },
     { "type": "text", "id": "gauge_low", "label": "Jauge — gauche", "default": "Faible" },
     { "type": "text", "id": "gauge_mid", "label": "Jauge — centre", "default": "Sous-utilisation" },
     { "type": "text", "id": "gauge_high", "label": "Jauge — droite", "default": "Élevée" },
+    { "type": "select", "id": "cards_mode", "label": "Cartes du diagnostic", "options": [ {"value":"classic","label":"4 cartes fixes (corps, masséter, assiette, constat)"}, {"value":"questions","label":"Une carte par question qui a un « Label de carte »"} ], "default": "classic" },
+    { "type": "select", "id": "result_flow", "label": "Résultat", "options": [ {"value":"two_screens","label":"Diagnostic, puis bouton vers « Ce qui t'attend »"}, {"value":"one_screen","label":"Diagnostic et « Ce qui t'attend » sur le même écran"} ], "default": "two_screens" },
     { "type": "text", "id": "k1_label", "label": "Carte 1 — label (rempli par la question « sport »)", "default": "Ton corps" },
     { "type": "text", "id": "k2_label", "label": "Carte 2 — label", "default": "Ton masséter" },
     { "type": "text", "id": "k2_value", "label": "Carte 2 — valeur fixe", "default": "Zéro série, depuis toujours" },
@@ -621,6 +687,9 @@
 
     { "type": "header", "content": "── Ce qui t'attend ──" },
     { "type": "text", "id": "r2_badge", "label": "Badge", "default": "CE QUI T'ATTEND" },
+    { "type": "text", "id": "kine_title", "label": "Bloc expert — titre (optionnel)" },
+    { "type": "image_picker", "id": "kine_image", "label": "Bloc expert — photo" },
+    { "type": "richtext", "id": "kine_text", "label": "Bloc expert — texte (vide = bloc masqué)" },
     { "type": "inline_richtext", "id": "b1_title", "label": "Carte 1 — titre", "info": "Italique = teal.", "default": "Tu sauras si ça marche au bout de <em>3 jours</em>, pas de 3 mois." },
     { "type": "text", "id": "b1_text", "label": "Carte 1 — texte", "default": "Le premier signal, c'est pas ton visage. C'est la courbature. Tu vas la sentir sous les pommettes au bout de 48 à 72 heures, comme après une première séance de jambes." },
     { "type": "text", "id": "review2_text", "label": "Avis (vide = masqué)", "default": "« J'ai eu des courbatures à la mâchoire et j'ai pu mâcher pendant plus d'une heure sans m'en lasser. »" },
@@ -628,6 +697,8 @@
     { "type": "checkbox", "id": "review2_trustpilot", "label": "Étoiles Trustpilot sur cet avis", "default": true },
     { "type": "image_picker", "id": "review2_avatar", "label": "Photo du client (optionnel)", "info": "Carrée de préférence. Vide = initiale." },
     { "type": "text", "id": "r2_title", "label": "Carte timeline — titre", "info": "[date] = aujourd'hui + le nombre de jours ci-dessous.", "default": "D'ici le [date], ton masséter aura fait 90 jours de travail." },
+    { "type": "checkbox", "id": "r2_title_hide", "label": "Masquer le titre de la timeline", "default": false },
+    { "type": "range", "id": "tl_label_w", "label": "Timeline — largeur de la colonne « quand »", "min": 60, "max": 160, "step": 4, "unit": "px", "default": 88 },
     { "type": "range", "id": "days_ahead", "label": "Jours de projection", "min": 30, "max": 120, "step": 10, "default": 90 },
     { "type": "text", "id": "tl1_label", "label": "Étape 1 — quand", "default": "JOUR 3" },
     { "type": "text", "id": "tl1_text", "label": "Étape 1 — quoi", "default": "Premières courbatures. Le muscle découvre la résistance." },
@@ -666,6 +737,7 @@
       "settings": [
         { "type": "select", "id": "qkey", "label": "Rôle de la question", "info": "Sert au remplissage des cartes du diagnostic : « sport » → Ton corps · « assiette » → Ton assiette · « constat » + « age » → Ton constat.", "options": [ {"value":"test","label":"test (Q1)"}, {"value":"sport","label":"sport"}, {"value":"assiette","label":"assiette"}, {"value":"constat","label":"constat"}, {"value":"age","label":"age"}, {"value":"temps","label":"temps / autre"} ], "default": "temps" },
         { "type": "text", "id": "title", "label": "Question", "default": "Ta question ?" },
+        { "type": "text", "id": "card_label", "label": "Label de carte au résultat (optionnel)", "info": "Si « Cartes du diagnostic » = une carte par question : rempli = la méta de la réponse choisie s'affiche dans une carte avec ce label." },
         { "type": "text", "id": "opt1", "label": "Option 1", "default": "Réponse 1" },
         { "type": "range", "id": "val1", "label": "Points option 1", "min": 0, "max": 3, "step": 1, "default": 0 },
         { "type": "text", "id": "meta1", "label": "Méta option 1 (texte carte diagnostic)" },
