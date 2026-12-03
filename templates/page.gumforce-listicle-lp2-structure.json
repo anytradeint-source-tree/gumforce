@@ -16,7 +16,7 @@
         "h1": {
           "type": "heading",
           "settings": {
-            "text": "Visage gonflé, joues rondes : 7 raisons pour lesquelles plus de 15 000 hommes ont <em>remis leur mâchoire au travail</em>",
+            "text": "Visage gonflé, joues rondes, double menton : 7 raisons pour lesquelles plus de 15 000 hommes ont <em>sculpté une mâchoire carrée et dessinée</em>",
             "number": "",
             "tag": "h1",
             "align": "center"
@@ -132,7 +132,7 @@
           "type": "cta",
           "settings": {
             "text": "J'en profite",
-            "link": "/products/gumforce",
+            "link": "/products/gumforce?view=gumforce-structure",
             "note": "",
             "bf_strip": false
           }
@@ -235,8 +235,8 @@
         "img-r7": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/1_6c796416-5fa9-45da-9bbd-4c02d9525f0c.png",
-            "size": "medium",
+            "image": "shopify://shop_images/gf-structure-r7-podium.jpg",
+            "size": "full",
             "caption": "",
             "ph_note": "la garantie 90 jours (sachet + mention satisfait ou remboursé)"
           }
@@ -321,7 +321,8 @@
         "padding_top": 40,
         "padding_bottom": 0,
         "sticky_text": "Offre [période] : tu en paies 2, tu en reçois 4",
-        "sticky_cta": "J'en profite"
+        "sticky_cta": "J'en profite",
+        "sticky_link": "/products/gumforce?view=gumforce-structure"
       }
     },
     "avis-offre": {
@@ -642,7 +643,7 @@
           "settings": {
             "bf_strip": true,
             "text": "J'en profite",
-            "link": "/products/gumforce",
+            "link": "/products/gumforce?view=gumforce-structure",
             "note": "Livraison offerte en 48 h · Remboursé 90 jours"
           }
         }
@@ -698,7 +699,8 @@
         "sticky_cta": "J'en profite",
         "eager_first_img": false,
         "sticky_enabled": true,
-        "sticky_mode": "always"
+        "sticky_mode": "always",
+        "sticky_link": "/products/gumforce?view=gumforce-structure"
       }
     }
   },

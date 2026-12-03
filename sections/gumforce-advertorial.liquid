@@ -104,8 +104,10 @@
   /* images */
   #gfa-{{ sid }} .gfa-fig { margin: 26px 0 28px; }
   #gfa-{{ sid }} .gfa-fig img, #gfa-{{ sid }} .gfa-ph { width: 100%; border-radius: {{ s.img_radius | default: 6 }}px; }
+  #gfa-{{ sid }} .gfa-fig img { aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% var(--gfa-fy, 40%); }
+  #gfa-{{ sid }} .gfa-fig--natural img { aspect-ratio: auto; }
   #gfa-{{ sid }} .gfa-fig--hero { margin: 0 0 30px; }
-  #gfa-{{ sid }} .gfa-fig--small { max-width: 440px; margin-left: auto; margin-right: auto; }
+  #gfa-{{ sid }} .gfa-fig--small { max-width: 560px; margin-left: auto; margin-right: auto; }
   #gfa-{{ sid }} .gfa-fig figcaption { font: 500 13px/1.5 var(--gfa-ui); color: var(--gfa-mut); margin-top: 9px; padding-left: 10px; border-left: 2px solid var(--gfa-accent); }
   #gfa-{{ sid }} .gfa-ph { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; text-align: center; background: var(--gfa-tint); border: 2px dashed #cfcac0; color: #6b6b70; font: 500 13.5px/1.45 var(--gfa-ui); }
   #gfa-{{ sid }} .gfa-ph svg { width: 30px; height: 30px; opacity: .6; }
@@ -157,7 +159,7 @@
 
   /* expert */
   #gfa-{{ sid }} .gfa-exp { border: 1px solid var(--gfa-line); border-radius: 18px; overflow: hidden; background: var(--gfa-paper); box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 12px 30px -18px rgba(0,0,0,.18); }
-  #gfa-{{ sid }} .gfa-exp-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  #gfa-{{ sid }} .gfa-exp-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 35%; }
   #gfa-{{ sid }} .gfa-exp-in { padding: 20px 20px 22px; }
   #gfa-{{ sid }} .gfa-exp-badge { display: inline-block; font: 700 11px/1 var(--gfa-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gfa-accent); background: var(--gfa-soft); padding: 7px 10px; border-radius: 999px; margin-bottom: 12px; }
   #gfa-{{ sid }} .gfa-exp h3 { font-family: var(--gfa-serif-h); font-weight: 700; font-size: clamp(22px, 5.4vw, 26px); line-height: 1.22; color: var(--gfa-hd); margin: 0 0 12px; text-wrap: balance; }
@@ -197,6 +199,8 @@
   #gfa-{{ sid }} .gfa-prod-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
   #gfa-{{ sid }} .gfa-prod-in { padding: 20px; }
   #gfa-{{ sid }} .gfa-prod-k { font: 700 11.5px/1 var(--gfa-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--gfa-accent); margin-bottom: 8px; }
+  #gfa-{{ sid }} .gfa-prod-logo { width: auto; height: 26px; margin: 0 0 14px; }
+  #gfa-{{ sid }} .gfa-prod .gfa-cta { white-space: nowrap; font-size: clamp(13px, 3.7vw, 15px); padding: 16px 18px; }
   #gfa-{{ sid }} .gfa-prod h3 { font-family: var(--gfa-serif-h); font-weight: 700; font-size: 25px; line-height: 1.2; margin: 0 0 12px; color: #fff; }
   #gfa-{{ sid }} .gfa-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
   #gfa-{{ sid }} .gfa-pills span { font: 600 12.5px/1 var(--gfa-ui); padding: 8px 11px; border-radius: 999px; background: rgba(255,255,255,.09); color: #e9f6f5; border: 1px solid rgba(255,255,255,.12); }
@@ -268,8 +272,7 @@
     #gfa-{{ sid }} .gfa-prod { grid-template-columns: 1fr 1fr; align-items: center; }
     #gfa-{{ sid }} .gfa-prod-img img { height: 100%; aspect-ratio: auto; min-height: 320px; }
     #gfa-{{ sid }} .gfa-prod-in { padding: 28px; }
-    #gfa-{{ sid }} .gfa-exp { display: grid; grid-template-columns: 300px 1fr; }
-    #gfa-{{ sid }} .gfa-exp-img img { height: 100%; aspect-ratio: auto; }
+    #gfa-{{ sid }} .gfa-exp-in { padding: 26px 30px 28px; }
     #gfa-{{ sid }} .gfa-off { padding: 34px 34px 26px; }
     #gfa-{{ sid }} .gfa-stk { left: 50%; right: auto; bottom: 18px; width: 560px; transform: translate(-50%, 140%); border: 1px solid var(--gfa-line); border-radius: 999px; padding: 8px 8px 8px 10px; }
     #gfa-{{ sid }} .gfa-stk.is-on { transform: translate(-50%, 0); }
@@ -318,7 +321,7 @@
           </div>
         </div>
         {%- if b.image != blank or b.ph_note != blank -%}
-        <figure class="gfa-fig gfa-fig--hero gfa-fig--wide">
+        <figure class="gfa-fig gfa-fig--hero gfa-fig--wide" style="--gfa-fy: {{ b.focus | default: 45 }}%">
           {%- if b.image != blank -%}
             <img src="{{ b.image | image_url: width: 1400 }}" srcset="{{ b.image | image_url: width: 600 }} 600w, {{ b.image | image_url: width: 900 }} 900w, {{ b.image | image_url: width: 1400 }} 1400w" sizes="(max-width: 749px) 92vw, 860px" alt="{{ b.image.alt | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" loading="eager" fetchpriority="high">
             {%- assign gfa_first_img = false -%}
@@ -336,7 +339,7 @@
 
       {%- when 'image' -%}
       {%- if b.image != blank or b.ph_note != blank -%}
-      <figure class="gfa-blk gfa-fig{% if b.small %} gfa-fig--small{% elsif b.wide %} gfa-fig--wide{% endif %}" {{ block.shopify_attributes }}>
+      <figure class="gfa-blk gfa-fig{% if b.small %} gfa-fig--small{% elsif b.wide %} gfa-fig--wide{% endif %}{% if b.natural %} gfa-fig--natural{% endif %}" style="--gfa-fy: {{ b.focus | default: 40 }}%" {{ block.shopify_attributes }}>
         {%- if b.image != blank -%}
           <img src="{{ b.image | image_url: width: 1400 }}" srcset="{{ b.image | image_url: width: 600 }} 600w, {{ b.image | image_url: width: 900 }} 900w, {{ b.image | image_url: width: 1400 }} 1400w" sizes="(max-width: 749px) 92vw, 860px" alt="{{ b.image.alt | default: b.caption | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" {% if gfa_first_img %}loading="eager"{% assign gfa_first_img = false %}{% else %}loading="lazy" decoding="async"{% endif %}>
         {%- else -%}<div class="gfa-ph">{{ gfa_ico_img }}<span>Visuel à fournir : {{ b.ph_note }}</span></div>{%- endif -%}
@@ -414,7 +417,7 @@
       <div class="gfa-blk gfa-prod" {{ block.shopify_attributes }}>
         {%- if b.image != blank -%}<div class="gfa-prod-img"><img src="{{ b.image | image_url: width: 1000 }}" alt="{{ b.image.alt | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" loading="lazy" decoding="async"></div>{%- endif -%}
         <div class="gfa-prod-in">
-          {%- if b.eyebrow != blank -%}<div class="gfa-prod-k">{{ b.eyebrow }}</div>{%- endif -%}
+          {%- if b.logo != blank -%}<img class="gfa-prod-logo" src="{{ b.logo | image_url: width: 480 }}" alt="GUMFORCE" width="{{ b.logo.width }}" height="{{ b.logo.height }}" loading="lazy">{%- elsif b.eyebrow != blank -%}<div class="gfa-prod-k">{{ b.eyebrow }}</div>{%- endif -%}
           {%- if b.title != blank -%}<h3>{{ b.title }}</h3>{%- endif -%}
           <div class="gfa-pills">{%- if b.p1 != blank -%}<span>{{ b.p1 }}</span>{%- endif -%}{%- if b.p2 != blank -%}<span>{{ b.p2 }}</span>{%- endif -%}{%- if b.p3 != blank -%}<span>{{ b.p3 }}</span>{%- endif -%}{%- if b.p4 != blank -%}<span>{{ b.p4 }}</span>{%- endif -%}</div>
           <a class="gfa-cta gfa-cta--accent" href="{{ gfa_link }}">{% render 'gf-landing-ph', text: b.cta, period: gfa_period, bf: gf_bf_on %}{{ gfa_ico_arrow }}</a>
@@ -575,6 +578,7 @@
       { "type": "image_picker", "id": "author_image", "label": "Photo de l'auteur" },
       { "type": "text", "id": "read_time", "label": "Temps de lecture", "default": "5 min de lecture" },
       { "type": "image_picker", "id": "image", "label": "Image principale" },
+      { "type": "range", "id": "focus", "label": "Cadrage vertical (0 = haut, 100 = bas)", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 45 },
       { "type": "text", "id": "caption", "label": "Légende" },
       { "type": "text", "id": "ph_note", "label": "Note « visuel à fournir »" }
     ]},
@@ -591,6 +595,8 @@
       { "type": "text", "id": "caption", "label": "Légende" },
       { "type": "checkbox", "id": "small", "label": "Format réduit (photo verticale)", "default": false },
       { "type": "checkbox", "id": "wide", "label": "Plus large que le texte (ordinateur)", "default": false },
+      { "type": "checkbox", "id": "natural", "label": "Garder le format d'origine (sinon 4:3)", "default": false },
+      { "type": "range", "id": "focus", "label": "Cadrage vertical (0 = haut, 100 = bas)", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 40 },
       { "type": "text", "id": "ph_note", "label": "Note « visuel à fournir »" }
     ]},
     { "type": "study", "name": "Étude", "settings": [
@@ -642,6 +648,7 @@
     ]},
     { "type": "product", "name": "Encart produit", "settings": [
       { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "image_picker", "id": "logo", "label": "Logo (remplace le surtitre)" },
       { "type": "text", "id": "eyebrow", "label": "Surtitre" },
       { "type": "text", "id": "title", "label": "Titre" },
       { "type": "text", "id": "p1", "label": "Pastille 1" }, { "type": "text", "id": "p2", "label": "Pastille 2" },

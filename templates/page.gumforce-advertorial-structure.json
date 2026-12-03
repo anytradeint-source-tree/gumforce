@@ -22,9 +22,10 @@
             "author_role": "Journaliste santé",
             "author_image": "shopify://shop_images/gf-adva-autrice.jpg",
             "read_time": "5 min de lecture",
-            "image": "shopify://shop_images/gf-adva-hero-soiree.jpg",
+            "image": "shopify://shop_images/gf-adva-hero-deux-visages.jpg",
             "caption": "",
-            "ph_note": ""
+            "ph_note": "",
+            "focus": 30
           }
         },
         "text-1": {
@@ -116,7 +117,8 @@
             "caption": "Le test des deux doigts : serre les dents, le masséter durcit.",
             "small": true,
             "wide": false,
-            "ph_note": ""
+            "ph_note": "",
+            "focus": 35
           }
         },
         "text-5": {
@@ -255,16 +257,17 @@
         "product-1": {
           "type": "product",
           "settings": {
-            "image": "shopify://shop_images/gf-lp2-choix-evident-r2-cafe.jpg",
-            "eyebrow": "GUMFORCE",
+            "image": "shopify://shop_images/gf-adva-produit-studio.jpg",
+            "eyebrow": "",
             "title": "Le chewing-gum qui fait travailler le masséter",
             "p1": "10 fois plus dur",
             "p2": "500 mg de créatine",
             "p3": "Sans sucre",
             "p4": "Vegan",
             "cta": "Voir l'offre [période]",
-            "link": "/products/gumforce",
-            "note": "Livraison 48h · Garantie 90 jours"
+            "link": "/products/gumforce?view=gumforce-structure",
+            "note": "Livraison 48h · Garantie 90 jours",
+            "logo": "shopify://shop_images/logo_no_bg_cut.svg"
           }
         },
         "h2-9": {
@@ -406,7 +409,7 @@
             "c4": "La garantie 90 jours : aucun résultat, remboursé à 100 %",
             "bf_strip": true,
             "cta": "Voir l'offre [période]",
-            "link": "/products/gumforce",
+            "link": "/products/gumforce?view=gumforce-structure",
             "note": "Livraison offerte en 48h · Remboursé à 100 % si aucun résultat en 90 jours",
             "guar_title": "Garantie 90 jours",
             "guar_text": "« On a tellement confiance en GUMFORCE qu'on rembourse tout », explique la marque. Le risque, c'est elle qui le prend."
@@ -465,14 +468,15 @@
             "caption": "",
             "small": true,
             "wide": false,
-            "ph_note": ""
+            "ph_note": "",
+            "focus": 35
           }
         },
         "cta-1": {
           "type": "cta",
           "settings": {
             "text": "Voir l'offre [période]",
-            "link": "/products/gumforce",
+            "link": "/products/gumforce?view=gumforce-structure",
             "note": "Livraison offerte en 48h · Remboursé à 100 % si aucun résultat en 90 jours",
             "accent": false,
             "last": true,
@@ -566,7 +570,7 @@
         "sticky_text": "Offre [période] : tu en paies 2, tu en reçois 4",
         "sticky_sub": "Livraison 48h · Garantie 90 jours",
         "sticky_cta": "J'en profite",
-        "sticky_link": "/products/gumforce",
+        "sticky_link": "/products/gumforce?view=gumforce-structure",
         "hide_header": true,
         "hide_announcement": true,
         "hide_footer": true,

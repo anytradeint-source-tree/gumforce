@@ -58,6 +58,7 @@
   endif
   assign tlw = s.tl_label_w | default: 88
 -%}
+{%- capture gf_bf_on -%}{%- render 'gf-bf-on' -%}{%- endcapture -%}
 
 <style>
   #gfq-{{ sid }},
@@ -279,6 +280,13 @@
   #gfq-{{ sid }} .gfq-kine .gfq-kine-t p { font-size: 15.5px; line-height: 1.6; margin: 0 0 10px; }
   #gfq-{{ sid }} .gfq-flow-one [data-gfq-screen="r2"] { padding-top: 6px; }
 
+  #gfq-{{ sid }} .gfq-offer { margin-top: 6px; }
+  #gfq-{{ sid }} .gfq-stk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid var(--gfq-line); box-shadow: 0 -8px 24px -14px rgba(0,0,0,.25); transform: translateY(110%); transition: transform .28s ease; }
+  #gfq-{{ sid }} .gfq-stk.is-on { transform: none; }
+  #gfq-{{ sid }} .gfq-stk-t { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--gfq-hd); }
+  #gfq-{{ sid }} .gfq-stk a { flex-shrink: 0; padding: 13px 18px; border-radius: 999px; background: var(--gfq-accent); color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none; text-transform: uppercase; }
+  @media (min-width: 750px) { #gfq-{{ sid }} .gfq-stk { left: 50%; right: auto; bottom: 18px; width: 520px; border-radius: 999px; border: 1px solid var(--gfq-line); transform: translate(-50%, 140%); } #gfq-{{ sid }} .gfq-stk.is-on { transform: translate(-50%, 0); } }
+
   @media (prefers-reduced-motion: reduce) {
     #gfq-{{ sid }} .gfq-screen, #gfq-{{ sid }} .gfq-an, #gfq-{{ sid }} .gfq-opt { animation: none !important; opacity: 1 !important; }
   }
@@ -367,6 +375,12 @@
         <div class="gfq-k gfq-k--mint"><div class="gfq-kl">{{ s.k4_label | default: 'Ton constat' }}</div><div class="gfq-kv" data-gfq-k4></div></div>
       </div>
       {%- endif -%}
+      {%- if s.r1_offer_cta -%}
+      <a class="gfq-btn gfq-offer" href="{{ cta_link_final }}">{% render 'gf-landing-ph', text: s.cta_text, period: '', bf: gf_bf_on %}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+      {%- if s.reassure_text != blank -%}<p class="gfq-reassure">{% render 'gf-landing-ph', text: s.reassure_text, period: '', bf: gf_bf_on %}</p>{%- endif -%}
+      {%- endif -%}
       {%- if result_flow != 'one_screen' -%}
       <button type="button" class="gfq-btn" data-gfq-tor2>{{ s.r1_cta | default: 'Montre-moi ce qui est possible' }}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -414,14 +428,20 @@
           {%- if s.tl4_text != blank -%}<li><span class="gfq-tw">{{ s.tl4_label }}</span><span>{{ s.tl4_text }}</span></li>{%- endif -%}
         </ul>
       </div>
-      <a class="gfq-btn" href="{{ cta_link_final }}">{{ s.cta_text | default: "Voir l'offre 2+2 offerts" }}
+      <a class="gfq-btn gfq-offer" href="{{ cta_link_final }}">{%- if s.cta_text contains '[' -%}{% render 'gf-landing-ph', text: s.cta_text, period: '', bf: gf_bf_on %}{%- else -%}{{ s.cta_text | default: "Voir l'offre 2+2 offerts" }}{%- endif -%}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
-      {%- if s.reassure_text != blank -%}<p class="gfq-reassure">{{ s.reassure_text }}</p>{%- endif -%}
+      {%- if s.reassure_text != blank -%}<p class="gfq-reassure">{% render 'gf-landing-ph', text: s.reassure_text, period: '', bf: gf_bf_on %}</p>{%- endif -%}
       {%- if s.footer_note != blank -%}<p class="gfq-foot">{{ s.footer_note }}</p>{%- endif -%}
     </div>
 
   </div>
+  {%- if s.result_sticky -%}
+  <div class="gfq-stk" aria-hidden="true">
+    <div class="gfq-stk-t">{% render 'gf-landing-ph', text: s.sticky_text, period: '', bf: gf_bf_on %}</div>
+    <a class="gfq-offer" href="{{ cta_link_final }}" tabindex="-1">{% render 'gf-landing-ph', text: s.sticky_cta, period: '', bf: gf_bf_on %}</a>
+  </div>
+  {%- endif -%}
 </section>
 
 <script>
@@ -620,12 +640,26 @@
 
     track('QuizComplete', { verdict: vd.t, score: score, max: maxScore, pct: pct });
     /* verdict dans l'URL du bouton final → attribution par diagnostic dans les analytics */
-    var cta = root.querySelector('[data-gfq-screen="r2"] a.gfq-btn');
-    if (cta) {
+    root.querySelectorAll('a.gfq-offer').forEach(function (cta) {
       var href = cta.getAttribute('href') || '';
       var sep = href.indexOf('?') === -1 ? '?' : '&';
       cta.setAttribute('href', href + sep + 'utm_source=quiz&utm_content=' + encodeURIComponent(vd.t.toLowerCase()));
       cta.addEventListener('click', function () { track('QuizCTA', { verdict: vd.t }); });
+    });
+    var stk = root.querySelector('.gfq-stk');
+    if (stk) {
+      var inline = root.querySelectorAll('[data-gfq-screen] a.gfq-offer');
+      var tk = false;
+      var upd = function () {
+        tk = false;
+        var vis = false;
+        inline.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.width && r.top < window.innerHeight && r.bottom > 0) vis = true; });
+        stk.classList.toggle('is-on', !vis);
+        stk.setAttribute('aria-hidden', vis ? 'true' : 'false');
+        var a = stk.querySelector('a'); if (a) a.tabIndex = vis ? -1 : 0;
+      };
+      window.addEventListener('scroll', function () { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+      setTimeout(upd, 400);
     }
 
     show('r1');
@@ -719,7 +753,11 @@
     { "type": "text", "id": "tl3_text", "label": "Étape 3 — quoi", "default": "La contraction se voit sans forcer." },
     { "type": "text", "id": "tl4_label", "label": "Étape 4 — quand", "default": "SEMAINE 12" },
     { "type": "text", "id": "tl4_text", "label": "Étape 4 — quoi", "default": "Photo de contrôle. Compare avec le jour 1." },
-    { "type": "text", "id": "cta_text", "label": "Bouton final", "default": "Voir l'offre 2+2 offerts" },
+    { "type": "text", "id": "cta_text", "label": "Bouton final", "default": "Voir l'offre 2+2 offerts", "info": "[période] = nom de l'offre en cours (calendrier des offres)." },
+    { "type": "checkbox", "id": "r1_offer_cta", "label": "Bouton d'offre juste sous le diagnostic", "default": false },
+    { "type": "checkbox", "id": "result_sticky", "label": "Barre d'offre fixe en bas d'écran au résultat", "default": false },
+    { "type": "text", "id": "sticky_text", "label": "Barre d'offre : texte", "default": "Offre [période] : tu en paies 2, tu en reçois 4" },
+    { "type": "text", "id": "sticky_cta", "label": "Barre d'offre : bouton", "default": "J'en profite" },
     { "type": "url", "id": "cta_link", "label": "Destination du bouton final" },
     { "type": "text", "id": "reassure_text", "label": "Ligne sous le bouton", "default": "2 sachets achetés = 2 offerts · Livraison 48 h gratuite · Garantie 90 jours" },
     { "type": "text", "id": "footer_note", "label": "Note de bas de page", "default": "Ton résultat vient de tes réponses, pas d'un scanner. On préfère te le dire." },

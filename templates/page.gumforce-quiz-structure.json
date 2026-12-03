@@ -133,11 +133,11 @@
         "q-temps"
       ],
       "settings": {
-        "hero": "Visage gonflé, double menton, joues rondes : qui est le <em>vrai</em> coupable ?",
+        "hero": "Visage gonflé, double menton, joues rondes : qui est le <em>vrai coupable</em> ?",
         "check_text": "Ce test regarde ce que tu manges, ce qui fait travailler le bas de ton visage et ce qui lui manque.",
         "skip_text": "",
         "skip_style": "link",
-        "skip_link": "/products/gumforce",
+        "skip_link": "/products/gumforce?view=gumforce-structure",
         "review1_text": "« Ca fonctionne vraiment de ouf. J'en mâche 4 par jour, depuis 5 mois et ma mâchoire s'est complètement transformé. Mes joues sont hyper creuses et mon visage s'est affiné. »",
         "review1_author": "Alex M. • Avis Trustpilot vérifié",
         "review1_trustpilot": true,
@@ -186,9 +186,9 @@
         "tl3_text": "La ligne de la mâchoire commence à se dessiner.",
         "tl4_label": "",
         "tl4_text": "",
-        "cta_text": "Voir l'offre",
-        "cta_link": "/products/gumforce",
-        "reassure_text": "2 sachets achetés = 2 offerts · Livraison 48 h gratuite · Garantie 90 jours",
+        "cta_text": "Voir l'offre [période]",
+        "cta_link": "/products/gumforce?view=gumforce-structure",
+        "reassure_text": "Offre [période] : 2 sachets achetés = 2 offerts · Livraison 48 h gratuite · Garantie 90 jours",
         "footer_note": "",
         "enable_tracking": true,
         "bg_style": "gradient",
@@ -215,7 +215,11 @@
         "kine_text": "<p>Pour comprendre, on a posé la question à Guillaume Petit, kinésithérapeute du sport à Lyon.</p><p>« Le masséter, c'est un muscle comme les autres. Il suit la même règle que tes pecs ou tes cuisses : pour progresser, il lui faut une charge plus forte que ce dont il a l'habitude, et de la régularité. C'est la base de toute préparation physique. »</p><p>Pour lui, tout se joue sur la résistance. « Un chewing-gum classique, au bout de 30 secondes, il ne résiste plus. C'est comme faire des curls avec une bouteille vide. Le geste est là, mais le muscle ne bosse pas. »</p><p>Sur les courbatures des premiers jours : « C'est le signe classique d'un muscle qui force plus que d'habitude. Comme les jambes après une reprise du sport. Ça passe en quelques jours, ensuite le muscle s'adapte. »</p><p>Sur l'articulation de la mâchoire, qui inquiète certains : « Tout est une question de dose. Quinze minutes, c'est raisonnable. Une courbature dans la joue, c'est le muscle qui travaille. Une douleur dans l'articulation, un claquement qui fait mal, une mâchoire qui bloque : là, on arrête et on consulte. Comme pour n'importe quel entraînement. »</p><p>Et sur l'âge : « Un muscle répond à l'entraînement à 20 ans comme à 50 ans. Il faut juste lui donner de quoi travailler. »</p>",
         "r2_title_hide": true,
         "tl_label_w": 128,
-        "review_thumbs": true
+        "review_thumbs": true,
+        "r1_offer_cta": true,
+        "result_sticky": true,
+        "sticky_text": "Offre [période] : tu en paies 2, tu en reçois 4",
+        "sticky_cta": "J'en profite"
       }
     }
   },
