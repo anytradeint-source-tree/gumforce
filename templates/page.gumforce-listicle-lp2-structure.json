@@ -45,7 +45,7 @@
         "intro": {
           "type": "text",
           "settings": {
-            "text": "<p>Un visage qui a l'air gonflé, c'est un visage qui manque de structure. Et la structure du bas du visage, c'est un muscle. Depuis 50 ans, l'industrie a ramolli tout ce qu'on mange, alors ce muscle a arrêté de travailler. Voilà pourquoi plus de 15 000 hommes ont décidé de lui redonner du boulot.</p>",
+            "text": "<p>Un visage qui a l'air gonflé, <strong>c'est un visage qui manque de structure</strong>. Et <strong>la structure du bas du visage, c'est un muscle</strong>. Depuis 50 ans, l'industrie a ramolli tout ce qu'on mange, alors <strong>ce muscle a arrêté de travailler</strong>. Voilà pourquoi plus de 15 000 hommes ont décidé de lui redonner du boulot.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -62,7 +62,7 @@
         "t-r1": {
           "type": "text",
           "settings": {
-            "text": "<p>Ce muscle s'appelle le masséter. Serre les dents et pose deux doigts juste devant l'oreille : la boule qui durcit sous tes doigts, c'est lui. C'est lui qui dessine l'angle de la mâchoire et qui tient tout le bas du visage, et quand il travaille pas, tout a l'air plus rond et plus mou.</p>",
+            "text": "<p>Ce muscle s'appelle le masséter. Serre les dents et pose deux doigts juste devant l'oreille : la boule qui durcit sous tes doigts, c'est lui. <strong>C'est lui qui dessine l'angle de la mâchoire et qui tient tout le bas du visage</strong>, et <strong>quand il travaille pas, tout a l'air plus rond et plus mou</strong>.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -88,7 +88,7 @@
         "t-r2": {
           "type": "text",
           "settings": {
-            "text": "<p>Quand le visage gonfle, on accuse le gras et le sucre. L'assiette est bien coupable, mais pour une autre raison : plus rien dedans se mâche vraiment. Pain de mie, purée, steak haché, plats préparés, tout s'avale sans effort, alors le muscle qui tient le visage s'est endormi.</p>",
+            "text": "<p>Quand le visage gonfle, on accuse le gras et le sucre. <strong>L'assiette est bien coupable, mais pour une autre raison : plus rien dedans se mâche vraiment.</strong> Pain de mie, purée, steak haché, plats préparés, tout s'avale sans effort, <strong>alors le muscle qui tient le visage s'est endormi</strong>.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -114,7 +114,7 @@
         "t-r3": {
           "type": "text",
           "settings": {
-            "text": "<p>Un chewing-gum normal s'écrase au bout de 30 secondes, et après, ta mâchoire bouge sans vraiment forcer. GUMFORCE, lui, résiste pendant toute la séance, et c'est cette résistance qui fait travailler le muscle. Dans chaque chewing-gum, il y a aussi 500 mg de créatine monohydrate.</p>",
+            "text": "<p>Un chewing-gum normal s'écrase au bout de 30 secondes, et après, ta mâchoire bouge sans vraiment forcer. <strong>GUMFORCE, lui, résiste pendant toute la séance</strong>, et <strong>c'est cette résistance qui fait travailler le muscle</strong>. Dans chaque chewing-gum, il y a aussi 500 mg de créatine monohydrate.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -149,7 +149,7 @@
         "t-r4": {
           "type": "text",
           "settings": {
-            "text": "<p>Chaque fois que tu mâches, le masséter se contracte contre la résistance, exactement comme une répétition à la salle. 15 minutes par chewing-gum, ça fait des centaines de répétitions, sans y penser.</p>",
+            "text": "<p>Chaque fois que tu mâches, le masséter se contracte contre la résistance, <strong>exactement comme une répétition à la salle</strong>. 15 minutes par chewing-gum, <strong>ça fait des centaines de répétitions, sans y penser</strong>.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -175,7 +175,7 @@
         "t-r5": {
           "type": "text",
           "settings": {
-            "text": "<p>Beaucoup de clients nous le disent : les premiers jours, ils sentent des courbatures à la mâchoire, comme après une séance. C'est la preuve que le muscle travaille enfin, et elle arrive bien avant que ça se voie.</p>",
+            "text": "<p>Beaucoup de clients nous le disent : les premiers jours, <strong>ils sentent des courbatures à la mâchoire, comme après une séance</strong>. <strong>C'est la preuve que le muscle travaille enfin</strong>, et elle arrive bien avant que ça se voie.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -201,7 +201,7 @@
         "t-r6": {
           "type": "text",
           "settings": {
-            "text": "<p>Pas besoin de changer ce que tu manges ni d'aller plus souvent à la salle. Au rythme conseillé de 3 chewing-gums par jour, 15 minutes chacun, tu le mâches pendant tes temps morts : au boulot, en cours, en voiture ou dans les transports. Personne sait que tu t'entraînes.</p>",
+            "text": "<p><strong>Pas besoin de changer ce que tu manges ni d'aller plus souvent à la salle.</strong> Au rythme conseillé de 3 chewing-gums par jour, 15 minutes chacun, tu le mâches pendant tes temps morts : au boulot, en cours, en voiture ou dans les transports. <strong>Personne sait que tu t'entraînes.</strong></p>",
             "style": "normal",
             "align": "left"
           }
@@ -227,7 +227,7 @@
         "t-r7": {
           "type": "text",
           "settings": {
-            "text": "<p>Ce chewing-gum fait pas fondre le gras, et on te dira jamais le contraire. Ce qu'il fait, c'est redonner au bas du visage ce qui lui manque : un muscle qui travaille. On a tellement confiance en GUMFORCE que si tu vois aucun résultat en 90 jours, on te rembourse à 100 %.</p>",
+            "text": "<p><strong>Ce chewing-gum fait pas fondre le gras, et on te dira jamais le contraire.</strong> Ce qu'il fait, c'est redonner au bas du visage ce qui lui manque : <strong>un muscle qui travaille</strong>. On a tellement confiance en GUMFORCE que <strong>si tu vois aucun résultat en 90 jours, on te rembourse à 100 %</strong>.</p>",
             "style": "normal",
             "align": "left"
           }
