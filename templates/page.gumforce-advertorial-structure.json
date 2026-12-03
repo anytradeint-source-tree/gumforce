@@ -32,7 +32,7 @@
           "type": "text",
           "settings": {
             "dropcap": true,
-            "text": "<p>Le réflexe, tout le monde l'a. Une photo tombe dans la conversation de groupe, le visage a l'air plus rond que d'habitude, et on se dit direct qu'on a trop mangé gras, trop mangé sucré, qu'il faudrait faire attention.</p><p>L'assiette est bien coupable. Mais pas pour la raison qu'on croit.</p><p>Le problème, c'est pas la quantité, c'est la texture. Pain de mie, purée, steak haché, plats préparés : tout ce qu'on mange aujourd'hui s'avale sans effort. Et quand plus rien demande d'effort, il y a un muscle du visage qui s'arrête de travailler.</p>"
+            "text": "<p>Le réflexe, tout le monde l'a. Une photo tombe dans la conversation de groupe, le visage a l'air plus rond que d'habitude, et on se dit direct qu'on a trop mangé gras, trop mangé sucré, qu'il faudrait faire attention.</p><p><strong>L'assiette est bien coupable. Mais pas pour la raison qu'on croit.</strong></p><p>Le problème, <strong>c'est pas la quantité, c'est la texture</strong>. Pain de mie, purée, steak haché, plats préparés : tout ce qu'on mange aujourd'hui s'avale sans effort. Et quand plus rien demande d'effort, <strong>il y a un muscle du visage qui s'arrête de travailler</strong>.</p>"
           }
         },
         "image-1": {
@@ -55,7 +55,7 @@
         "text-2": {
           "type": "text",
           "settings": {
-            "text": "<p>Prends deux mecs du même âge, qui mangent pareil et qui font le même poids. L'un a un visage net, avec une ligne de mâchoire qu'on voit de loin. L'autre a le visage plus rond, plus mou, qui gonfle au moindre écart.</p><p>Du gras, ils en ont autant l'un que l'autre. Ce qui change, c'est ce qu'il y a en dessous : un muscle qui tient le bas du visage, ou un muscle qui dort.</p>"
+            "text": "<p>Prends deux mecs du même âge, qui mangent pareil et qui font le même poids. L'un a un visage net, avec une ligne de mâchoire qu'on voit de loin. L'autre a le visage plus rond, plus mou, qui gonfle au moindre écart.</p><p><strong>Du gras, ils en ont autant l'un que l'autre.</strong> Ce qui change, c'est ce qu'il y a en dessous : <strong>un muscle qui tient le bas du visage, ou un muscle qui dort</strong>.</p>"
           }
         },
         "h2-2": {
@@ -68,7 +68,7 @@
         "text-3": {
           "type": "text",
           "settings": {
-            "text": "<p>Nos grands-parents mangeaient du pain avec une vraie croûte, de la viande à découper, des pommes entières. Chaque repas faisait travailler la mâchoire, sans qu'ils y pensent.</p><p>Aujourd'hui, l'industrie a tout ramolli pour que ça se mange vite : pain de mie, nuggets, purée, pâtes, plats tout prêts. Ça se mâche à peine, alors la mâchoire bosse à peine.</p>"
+            "text": "<p>Nos grands-parents mangeaient du pain avec une vraie croûte, de la viande à découper, des pommes entières. <strong>Chaque repas faisait travailler la mâchoire</strong>, sans qu'ils y pensent.</p><p>Aujourd'hui, l'industrie a tout ramolli pour que ça se mange vite : pain de mie, nuggets, purée, pâtes, plats tout prêts. <strong>Ça se mâche à peine, alors la mâchoire bosse à peine.</strong></p>"
           }
         },
         "image-2": {
@@ -86,7 +86,7 @@
           "settings": {
             "label": "Stanford University Press",
             "meta": "2018",
-            "text": "<p>À Stanford, le biologiste Paul Ehrlich et l'orthodontiste Sandra Kahn ont écrit tout un livre sur ce qu'ils appellent une « épidémie cachée » : la mâchoire de l'homme moderne rétrécit. Pour eux, c'est pas une question de génétique, c'est notre mode de vie, et la nourriture molle en fait partie. [1]</p>"
+            "text": "<p>À Stanford, le biologiste Paul Ehrlich et l'orthodontiste Sandra Kahn ont écrit tout un livre sur ce qu'ils appellent une « épidémie cachée » : <strong>la mâchoire de l'homme moderne rétrécit</strong>. Pour eux, c'est pas une question de génétique, c'est notre mode de vie, et la nourriture molle en fait partie. [1]</p>"
           }
         },
         "study-2": {
@@ -94,7 +94,7 @@
           "settings": {
             "label": "PNAS",
             "meta": "2011",
-            "text": "<p>En 2011, une anthropologue de l'université de Kent a comparé les crânes de 11 populations du monde entier. Chez les peuples qui mangeaient plus mou, la mâchoire était plus courte. [2]</p>"
+            "text": "<p>En 2011, une anthropologue de l'université de Kent a comparé les crânes de 11 populations du monde entier. <strong>Chez les peuples qui mangeaient plus mou, la mâchoire était plus courte.</strong> [2]</p>"
           }
         },
         "h2-3": {
@@ -107,7 +107,7 @@
         "text-4": {
           "type": "text",
           "settings": {
-            "text": "<p>Serre les dents et pose deux doigts juste devant l'oreille. La boule qui durcit sous tes doigts, c'est le masséter.</p>"
+            "text": "<p>Serre les dents et pose deux doigts juste devant l'oreille. La boule qui durcit sous tes doigts, <strong>c'est le masséter</strong>.</p>"
           }
         },
         "image-3": {
@@ -124,7 +124,7 @@
         "text-5": {
           "type": "text",
           "settings": {
-            "text": "<p>C'est lui qui dessine l'angle de la mâchoire et qui tient tout le bas du visage. Et c'est un muscle comme les autres : quand il travaille, il se renforce, quand il travaille pas, il s'endort.</p>"
+            "text": "<p><strong>C'est lui qui dessine l'angle de la mâchoire et qui tient tout le bas du visage.</strong> Et c'est un muscle comme les autres : quand il travaille, il se renforce, <strong>quand il travaille pas, il s'endort</strong>.</p>"
           }
         },
         "image-4": {
@@ -142,7 +142,7 @@
           "settings": {
             "label": "Journal of Dental Research",
             "meta": "1991",
-            "text": "<p>Les orthodontistes le mesurent à l'échographie depuis plus de 30 ans, et leurs études se rejoignent : plus le masséter est épais, plus le visage est court et plus l'angle de la mâchoire est net. [3]</p>"
+            "text": "<p>Les orthodontistes le mesurent à l'échographie depuis plus de 30 ans, et leurs études se rejoignent : <strong>plus le masséter est épais, plus le visage est court</strong> et plus l'angle de la mâchoire est net. [3]</p>"
           }
         },
         "h2-4": {
@@ -154,7 +154,7 @@
         "text-6": {
           "type": "text",
           "settings": {
-            "text": "<p>Quand le masséter a plus rien à faire, le bas du visage perd sa tenue. Tout a l'air plus rond, plus mou, et ça se voit surtout sur les photos qu'on a pas choisies, celles qui prennent le visage au repos.</p>"
+            "text": "<p>Quand le masséter a plus rien à faire, <strong>le bas du visage perd sa tenue</strong>. Tout a l'air plus rond, plus mou, et ça se voit surtout sur les photos qu'on a pas choisies, celles qui prennent le visage au repos.</p>"
           }
         },
         "pullquote-1": {
@@ -173,7 +173,7 @@
         "text-7": {
           "type": "text",
           "settings": {
-            "text": "<p>Perdre du poids enlève du gras. Ça construit pas de structure.</p><p>La salle, elle, muscle tout le corps sauf ce muscle-là, parce qu'aucune machine fait travailler la mâchoire. C'est pour ça qu'on croise autant de mecs avec un corps sec et un visage qui reste rond.</p>"
+            "text": "<p><strong>Perdre du poids enlève du gras. Ça construit pas de structure.</strong></p><p>La salle, elle, muscle tout le corps sauf ce muscle-là, parce qu'<strong>aucune machine fait travailler la mâchoire</strong>. C'est pour ça qu'on croise autant de mecs avec un corps sec et un visage qui reste rond.</p>"
           }
         },
         "image-5": {
@@ -196,7 +196,7 @@
         "text-8": {
           "type": "text",
           "settings": {
-            "text": "<p>Un muscle progresse quand on lui donne une charge plus lourde que d'habitude. Un chewing-gum normal, lui, s'écrase en 30 secondes : après, la mâchoire bouge, mais le muscle force plus.</p>"
+            "text": "<p><strong>Un muscle progresse quand on lui donne une charge plus lourde que d'habitude.</strong> Un chewing-gum normal, lui, s'écrase en 30 secondes : après, la mâchoire bouge, mais le muscle force plus.</p>"
           }
         },
         "image-6": {
@@ -214,7 +214,7 @@
           "settings": {
             "label": "Advances in Experimental Medicine and Biology",
             "meta": "2024",
-            "text": "<p>En 2024, des chercheurs ont fait mâcher trois chewing-gums de duretés différentes à 11 hommes. Plus le chewing-gum était dur, plus le masséter travaillait et plus vite il se fatiguait, exactement comme un muscle sous une charge plus lourde. [4]</p>"
+            "text": "<p>En 2024, des chercheurs ont fait mâcher trois chewing-gums de duretés différentes à 11 hommes. <strong>Plus le chewing-gum était dur, plus le masséter travaillait</strong> et plus vite il se fatiguait, exactement comme un muscle sous une charge plus lourde. [4]</p>"
           }
         },
         "h2-7": {
@@ -238,7 +238,7 @@
         "text-9": {
           "type": "text",
           "settings": {
-            "text": "<p>Dans une étude publiée par une revue d'orthodontie américaine, 17 adultes ont mâché un chewing-gum très dur une heure par jour pendant 4 semaines. [5]</p><p>Leur force de morsure a nettement augmenté, elle était encore haute 2 semaines après la fin, et ce sont ceux qui partaient avec le muscle le plus faible qui ont le plus progressé.</p>"
+            "text": "<p>Dans une étude publiée par une revue d'orthodontie américaine, 17 adultes ont mâché un chewing-gum très dur une heure par jour pendant 4 semaines. [5]</p><p><strong>Leur force de morsure a nettement augmenté</strong>, elle était encore haute 2 semaines après la fin, et ce sont <strong>ceux qui partaient avec le muscle le plus faible qui ont le plus progressé</strong>.</p>"
           }
         },
         "h2-8": {
@@ -251,7 +251,7 @@
         "text-10": {
           "type": "text",
           "settings": {
-            "text": "<p>C'est de là qu'est parti GUMFORCE : un chewing-gum 10 fois plus dur qu'un chewing-gum normal, pensé pour résister pendant toute la séance.</p><p>Chaque mastication devient une répétition sous résistance, et 15 minutes par chewing-gum, ça fait des centaines de répétitions.</p><p>Dans chaque chewing-gum, il y a aussi 500 mg de créatine monohydrate. Sans sucre, vegan, et déjà plus de 15 000 hommes l'utilisent.</p>"
+            "text": "<p>C'est de là qu'est parti GUMFORCE : <strong>un chewing-gum 10 fois plus dur qu'un chewing-gum normal</strong>, pensé pour résister pendant toute la séance.</p><p>Chaque mastication devient une répétition sous résistance, et 15 minutes par chewing-gum, <strong>ça fait des centaines de répétitions</strong>.</p><p>Dans chaque chewing-gum, il y a aussi <strong>500 mg de créatine monohydrate</strong>. Sans sucre, vegan, et déjà plus de 15 000 hommes l'utilisent.</p>"
           }
         },
         "product-1": {
@@ -280,9 +280,9 @@
           "type": "compare",
           "settings": {
             "no_title": "Ce qu'il fait pas",
-            "no_text": "<p>GUMFORCE fait pas fondre le gras, et on te dira jamais le contraire.</p>",
+            "no_text": "<p><strong>GUMFORCE fait pas fondre le gras</strong>, et on te dira jamais le contraire.</p>",
             "yes_title": "Ce qu'il fait",
-            "yes_text": "<p>Ce qu'il fait, c'est redonner au bas du visage ce qui lui manque : un muscle qui travaille. Et ça, tu vas le sentir dès les premiers jours.</p>"
+            "yes_text": "<p>Ce qu'il fait, c'est redonner au bas du visage ce qui lui manque : <strong>un muscle qui travaille. Et ça, tu vas le sentir dès les premiers jours.</strong></p>"
           }
         },
         "expert-1": {
@@ -293,7 +293,7 @@
             "title": "L'avis d'un kiné du sport : « un muscle comme les autres »",
             "name": "Guillaume Petit",
             "role": "kinésithérapeute du sport à Lyon",
-            "text": "<p>Pour comprendre, on a posé la question à Guillaume Petit, kinésithérapeute du sport à Lyon.</p><p>« Le masséter, c'est un muscle comme les autres. Il suit la même règle que tes pecs ou tes cuisses : pour progresser, il lui faut une charge plus forte que ce dont il a l'habitude, et de la régularité. C'est la base de toute préparation physique. »</p><p>Pour lui, tout se joue sur la résistance. « Un chewing-gum classique, au bout de 30 secondes, il ne résiste plus. C'est comme faire des curls avec une bouteille vide. Le geste est là, mais le muscle ne bosse pas. »</p><p>Sur les courbatures des premiers jours : « C'est le signe classique d'un muscle qui force plus que d'habitude. Comme les jambes après une reprise du sport. Ça passe en quelques jours, ensuite le muscle s'adapte. »</p><p>Sur l'articulation de la mâchoire, qui inquiète certains : « Tout est une question de dose. Quinze minutes, c'est raisonnable. Une courbature dans la joue, c'est le muscle qui travaille. Une douleur dans l'articulation, un claquement qui fait mal, une mâchoire qui bloque : là, on arrête et on consulte. Comme pour n'importe quel entraînement. »</p><p>Et sur l'âge : « Un muscle répond à l'entraînement à 20 ans comme à 50 ans. Il faut juste lui donner de quoi travailler. »</p>"
+            "text": "<p>Pour comprendre, on a posé la question à Guillaume Petit, kinésithérapeute du sport à Lyon.</p><p>« Le masséter, c'est un muscle comme les autres. Il suit la même règle que tes pecs ou tes cuisses : pour progresser, <strong>il lui faut une charge plus forte que ce dont il a l'habitude, et de la régularité</strong>. C'est la base de toute préparation physique. »</p><p>Pour lui, tout se joue sur la résistance. « Un chewing-gum classique, au bout de 30 secondes, il ne résiste plus. C'est comme faire des curls avec une bouteille vide. Le geste est là, mais le muscle ne bosse pas. »</p><p>Sur les courbatures des premiers jours : « C'est le signe classique d'un muscle qui force plus que d'habitude. Comme les jambes après une reprise du sport. Ça passe en quelques jours, ensuite le muscle s'adapte. »</p><p>Sur l'articulation de la mâchoire, qui inquiète certains : « Tout est une question de dose. Quinze minutes, c'est raisonnable. <strong>Une courbature dans la joue, c'est le muscle qui travaille.</strong> Une douleur dans l'articulation, un claquement qui fait mal, une mâchoire qui bloque : là, on arrête et on consulte. Comme pour n'importe quel entraînement. »</p><p>Et sur l'âge : « Un muscle répond à l'entraînement à 20 ans comme à 50 ans. Il faut juste lui donner de quoi travailler. »</p>"
           }
         },
         "h2-10": {
@@ -319,7 +319,7 @@
         "text-11": {
           "type": "text",
           "settings": {
-            "text": "<p>Au rythme conseillé de 3 chewing-gums par jour, 15 minutes chacun, au boulot, en cours ou en voiture.</p>"
+            "text": "<p>Au rythme conseillé de <strong>3 chewing-gums par jour, 15 minutes chacun</strong>, au boulot, en cours ou en voiture.</p>"
           }
         },
         "image-7": {
@@ -458,7 +458,7 @@
         "text-12": {
           "type": "text",
           "settings": {
-            "text": "<p>Nos grands-parents mâchaient à chaque repas sans y penser. Nous, on mange mou, et le bas du visage le paye.</p><p>Prends une photo de profil aujourd'hui. Reprends la même dans 90 jours, même lumière, même angle.</p>"
+            "text": "<p>Nos grands-parents mâchaient à chaque repas sans y penser. <strong>Nous, on mange mou, et le bas du visage le paye.</strong></p><p>Prends une photo de profil aujourd'hui. <strong>Reprends la même dans 90 jours, même lumière, même angle.</strong></p>"
           }
         },
         "image-8": {
