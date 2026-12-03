@@ -1,0 +1,686 @@
+{% comment %}
+  ============================================================================
+  GUMFORCE Advertorial : section à blocs, mise en page « article de magazine »
+  ----------------------------------------------------------------------------
+  Bloc « En-tête d'article » (rubrique, titre, chapô, signature avec photo,
+  image principale), puis Texte, Intertitre, Image, Étude, Chiffres clés,
+  Citation, Pour / Contre, Expert, Étapes, Note Trustpilot, Avis, Produit,
+  Offre, Question FAQ, Bouton, Sources, Espace.
+  [période] et [note] sont remplacés comme sur les autres landings
+  (snippet gf-landing-ph). Barre d'offre fixe en bas d'écran (option).
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign accent = s.accent_color | default: '#2ab5b4'
+  assign ar = accent | color_extract: 'red'
+  assign ag = accent | color_extract: 'green'
+  assign ab = accent | color_extract: 'blue'
+  assign gfa_period = s.period | strip
+  assign gfa_fh = s.font_heading
+  assign gfa_fb = s.font_body
+  assign gfa_fb_bold = gfa_fb | font_modify: 'weight', 'bold'
+  assign gfa_fb_it = gfa_fb | font_modify: 'style', 'italic'
+  assign gfa_first_img = true
+
+  assign gfa_months = 'janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre' | split: ','
+  assign gfa_m = 'now' | date: '%m' | plus: 0 | minus: 1
+  assign gfa_y = 'now' | date: '%Y'
+  assign gfa_mn = gfa_months[gfa_m]
+  assign gfa_today = 'now' | date: '%-d' | append: ' ' | append: gfa_mn | append: ' ' | append: gfa_y
+-%}
+{%- capture gf_bf_on -%}{%- render 'gf-bf-on' -%}{%- endcapture -%}
+
+<style>
+  {{ gfa_fh | font_face: font_display: 'swap' }}
+  {{ gfa_fb | font_face: font_display: 'swap' }}
+  {%- if gfa_fb_bold %}{{ gfa_fb_bold | font_face: font_display: 'swap' }}{% endif %}
+  {%- if gfa_fb_it %}{{ gfa_fb_it | font_face: font_display: 'swap' }}{% endif %}
+  {%- if s.hide_header %}#header-group .header-section { display:none !important; }{% endif %}
+  {%- if s.hide_announcement %}#header-group .shopify-section-group-header-group { display:none !important; }{% endif %}
+  {%- if s.hide_footer %}.shopify-section-group-footer-group { display:none !important; }{% endif %}
+  {%- if gf_bf_on == '1' %}
+  #gfa-{{ sid }} .gfp-bfstrip { display:flex; align-items:center; gap:12px; width:100%; margin:0 0 12px; padding:13px 15px; border:0; border-radius:14px; background:var(--gf-bf-lime); color:#111; font:inherit; text-align:left; cursor:pointer; }
+  #gfa-{{ sid }} .gfp-bfstrip svg { width:26px; height:26px; flex-shrink:0; }
+  #gfa-{{ sid }} .gfp-bfstrip-x2 { font-family:var(--gfa-ui-head); font-weight:700; font-size:34px; line-height:.9; flex-shrink:0; }
+  #gfa-{{ sid }} .gfp-bfstrip-txt { display:flex; flex-direction:column; gap:3px; min-width:0; }
+  #gfa-{{ sid }} .gfp-bfstrip-t { font-family:var(--gfa-ui-head); font-weight:700; text-transform:uppercase; font-size:16px; line-height:1.15; }
+  #gfa-{{ sid }} .gfp-bfstrip-s { font-size:13px; font-weight:500; line-height:1.4; color:#33402f; }
+  {%- endif %}
+
+  #gfa-{{ sid }} {
+    --gfa-accent: {{ accent }};
+    --gfa-soft: rgba({{ ar }},{{ ag }},{{ ab }},0.09);
+    --gfa-soft2: rgba({{ ar }},{{ ag }},{{ ab }},0.16);
+    --gfa-ink: {{ s.color_text | default: '#1d1d1f' }};
+    --gfa-hd: {{ s.color_heading | default: '#0b0b0c' }};
+    --gfa-mut: {{ s.color_muted | default: '#6b6b70' }};
+    --gfa-line: #e8e6e1;
+    --gfa-paper: {{ s.color_bg | default: '#ffffff' }};
+    --gfa-tint: {{ s.color_tint | default: '#f6f4ef' }};
+    --gfa-serif-h: {{ gfa_fh.family }}, {{ gfa_fh.fallback_families }};
+    --gfa-serif: {{ gfa_fb.family }}, {{ gfa_fb.fallback_families }};
+    --gfa-ui: var(--font-body--family, 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif);
+    --gfa-ui-head: var(--font-heading--family, 'Oswald', sans-serif);
+    background: var(--gfa-paper);
+    color: var(--gfa-ink);
+    padding: 0 0 {{ s.padding_bottom | default: 48 }}px;
+  }
+  #gfa-{{ sid }} *, #gfa-{{ sid }} *::before, #gfa-{{ sid }} *::after { box-sizing: border-box; }
+  #gfa-{{ sid }} img { max-width: 100%; height: auto; display: block; }
+  #gfa-{{ sid }} h1, #gfa-{{ sid }} h2, #gfa-{{ sid }} h3 { text-transform: none; }
+  #gfa-{{ sid }} .gfa-w { max-width: 700px; margin: 0 auto; padding: 0 20px; }
+  #gfa-{{ sid }} .gfa-wide { max-width: 860px; margin-left: auto; margin-right: auto; }
+
+  /* barre de lecture */
+  #gfa-{{ sid }} .gfa-prog { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--gfa-accent); z-index: 60; transition: width .1s linear; }
+
+  /* bandeau magazine */
+  #gfa-{{ sid }} .gfa-mast { border-bottom: 1px solid var(--gfa-line); background: var(--gfa-paper); }
+  #gfa-{{ sid }} .gfa-mast-in { max-width: 860px; margin: 0 auto; padding: 14px 20px 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  #gfa-{{ sid }} .gfa-mast-t { font-family: var(--gfa-serif-h); font-weight: 700; font-size: 22px; letter-spacing: -.01em; color: var(--gfa-hd); line-height: 1; }
+  #gfa-{{ sid }} .gfa-mast-t i { font-style: normal; color: var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-mast-d { font: 500 12px/1.2 var(--gfa-ui); color: var(--gfa-mut); text-align: right; }
+  #gfa-{{ sid }} .gfa-mast-nav { max-width: 860px; margin: 0 auto; padding: 0 20px 10px; display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; font: 600 11.5px/1 var(--gfa-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--gfa-mut); white-space: nowrap; }
+  #gfa-{{ sid }} .gfa-mast-nav::-webkit-scrollbar { display: none; }
+  #gfa-{{ sid }} .gfa-mast-nav span.is-on { color: var(--gfa-hd); box-shadow: inset 0 -2px 0 var(--gfa-accent); padding-bottom: 6px; }
+
+  /* en-tête d'article */
+  #gfa-{{ sid }} .gfa-head { padding-top: 26px; }
+  #gfa-{{ sid }} .gfa-kicker { display: inline-flex; align-items: center; gap: 8px; font: 700 12px/1 var(--gfa-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gfa-accent); margin: 0 0 14px; }
+  #gfa-{{ sid }} .gfa-kicker::before { content: ""; width: 18px; height: 2px; background: var(--gfa-accent); }
+  #gfa-{{ sid }} h1.gfa-title { font-family: var(--gfa-serif-h); font-weight: 700; color: var(--gfa-hd); font-size: clamp(31px, 7.6vw, 48px); line-height: 1.1; letter-spacing: -.015em; margin: 0 0 16px; text-wrap: balance; }
+  #gfa-{{ sid }} .gfa-lead { font-family: var(--gfa-serif); font-size: clamp(18.5px, 4.6vw, 21px); line-height: 1.55; color: #3a3a3d; margin: 0 0 20px; }
+  #gfa-{{ sid }} .gfa-lead p { margin: 0; }
+  #gfa-{{ sid }} .gfa-by { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-top: 1px solid var(--gfa-line); border-bottom: 1px solid var(--gfa-line); margin: 0 0 22px; }
+  #gfa-{{ sid }} .gfa-by img, #gfa-{{ sid }} .gfa-by .gfa-by-ph { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--gfa-tint); }
+  #gfa-{{ sid }} .gfa-by-n { font: 700 14.5px/1.3 var(--gfa-ui); color: var(--gfa-hd); }
+  #gfa-{{ sid }} .gfa-by-n span { font-weight: 500; color: var(--gfa-mut); }
+  #gfa-{{ sid }} .gfa-by-m { font: 500 12.5px/1.4 var(--gfa-ui); color: var(--gfa-mut); margin-top: 2px; }
+  #gfa-{{ sid }} .gfa-by-m b { font-weight: 600; color: var(--gfa-ink); }
+
+  /* images */
+  #gfa-{{ sid }} .gfa-fig { margin: 26px 0 28px; }
+  #gfa-{{ sid }} .gfa-fig img, #gfa-{{ sid }} .gfa-ph { width: 100%; border-radius: {{ s.img_radius | default: 6 }}px; }
+  #gfa-{{ sid }} .gfa-fig--hero { margin: 0 0 30px; }
+  #gfa-{{ sid }} .gfa-fig--small { max-width: 440px; margin-left: auto; margin-right: auto; }
+  #gfa-{{ sid }} .gfa-fig figcaption { font: 500 13px/1.5 var(--gfa-ui); color: var(--gfa-mut); margin-top: 9px; padding-left: 10px; border-left: 2px solid var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-ph { aspect-ratio: 4 / 3; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; text-align: center; background: var(--gfa-tint); border: 2px dashed #cfcac0; color: #6b6b70; font: 500 13.5px/1.45 var(--gfa-ui); }
+  #gfa-{{ sid }} .gfa-ph svg { width: 30px; height: 30px; opacity: .6; }
+
+  /* texte courant */
+  #gfa-{{ sid }} .gfa-txt { font-family: var(--gfa-serif); font-size: 19px; line-height: 1.72; color: var(--gfa-ink); }
+  #gfa-{{ sid }} .gfa-txt p { margin: 0 0 1.05em; }
+  #gfa-{{ sid }} .gfa-txt p:last-child { margin-bottom: 0; }
+  #gfa-{{ sid }} .gfa-txt strong { color: var(--gfa-hd); }
+  #gfa-{{ sid }} .gfa-txt a { color: var(--gfa-hd); text-decoration-color: var(--gfa-accent); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+  #gfa-{{ sid }} .gfa-txt ul { margin: 0 0 1em; padding-left: 1.1em; }
+  #gfa-{{ sid }} .gfa-txt--drop > p:first-child::first-letter { float: left; font-family: var(--gfa-serif-h); font-weight: 700; font-size: 3.6em; line-height: .86; margin: .08em .1em 0 0; color: var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-blk + .gfa-blk { margin-top: 22px; }
+
+  /* intertitres */
+  #gfa-{{ sid }} .gfa-h2 { margin-top: 46px !important; }
+  #gfa-{{ sid }} .gfa-h2-k { display: block; font: 700 11.5px/1 var(--gfa-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--gfa-accent); margin-bottom: 10px; }
+  #gfa-{{ sid }} .gfa-h2 h2 { font-family: var(--gfa-serif-h); font-weight: 700; color: var(--gfa-hd); font-size: clamp(25px, 6vw, 31px); line-height: 1.18; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+
+  /* étude */
+  #gfa-{{ sid }} .gfa-study { position: relative; background: var(--gfa-tint); border-radius: 14px; padding: 18px 18px 18px 20px; border-left: 4px solid var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-study-k { display: flex; align-items: center; gap: 8px; font: 700 11.5px/1.3 var(--gfa-ui); letter-spacing: .08em; text-transform: uppercase; color: var(--gfa-hd); margin-bottom: 8px; }
+  #gfa-{{ sid }} .gfa-study-k svg { width: 18px; height: 18px; color: var(--gfa-accent); flex-shrink: 0; }
+  #gfa-{{ sid }} .gfa-study-k em { font-style: normal; font-weight: 600; color: var(--gfa-mut); letter-spacing: .04em; }
+  #gfa-{{ sid }} .gfa-study .gfa-txt { font-size: 17.5px; line-height: 1.62; }
+
+  /* chiffres */
+  #gfa-{{ sid }} .gfa-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--gfa-line); border: 1px solid var(--gfa-line); border-radius: 14px; overflow: hidden; }
+  #gfa-{{ sid }} .gfa-stat { background: var(--gfa-paper); padding: 16px 10px 14px; text-align: center; }
+  #gfa-{{ sid }} .gfa-stat b { display: block; font-family: var(--gfa-serif-h); font-weight: 700; font-size: clamp(26px, 7vw, 36px); line-height: 1; color: var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-stat span { display: block; font: 600 12.5px/1.35 var(--gfa-ui); color: var(--gfa-ink); margin-top: 7px; }
+  #gfa-{{ sid }} .gfa-stats-n { font: 500 12px/1.4 var(--gfa-ui); color: var(--gfa-mut); margin-top: 8px; }
+
+  /* citation */
+  #gfa-{{ sid }} .gfa-pq { margin: 34px 0 !important; padding: 6px 0 6px 22px; border-left: 4px solid var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-pq p { font-family: var(--gfa-serif-h); font-weight: 700; font-size: clamp(23px, 5.8vw, 29px); line-height: 1.3; color: var(--gfa-hd); margin: 0; }
+  #gfa-{{ sid }} .gfa-pq cite { display: block; font: 600 12.5px/1.3 var(--gfa-ui); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--gfa-mut); margin-top: 10px; }
+
+  /* pour / contre */
+  #gfa-{{ sid }} .gfa-cmp { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  #gfa-{{ sid }} .gfa-cmp > div { border-radius: 14px; padding: 18px; border: 1px solid var(--gfa-line); }
+  #gfa-{{ sid }} .gfa-cmp-t { display: flex; align-items: center; gap: 10px; font: 700 13px/1.2 var(--gfa-ui); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  #gfa-{{ sid }} .gfa-cmp-t i { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 14px; color: #fff; flex-shrink: 0; }
+  #gfa-{{ sid }} .gfa-cmp-no { background: #faf7f6; }
+  #gfa-{{ sid }} .gfa-cmp-no .gfa-cmp-t i { background: #c9473b; }
+  #gfa-{{ sid }} .gfa-cmp-yes { background: var(--gfa-soft); border-color: var(--gfa-soft2) !important; }
+  #gfa-{{ sid }} .gfa-cmp-yes .gfa-cmp-t i { background: var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-cmp .gfa-txt { font-size: 17.5px; line-height: 1.6; }
+
+  /* expert */
+  #gfa-{{ sid }} .gfa-exp { border: 1px solid var(--gfa-line); border-radius: 18px; overflow: hidden; background: var(--gfa-paper); box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 12px 30px -18px rgba(0,0,0,.18); }
+  #gfa-{{ sid }} .gfa-exp-img img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+  #gfa-{{ sid }} .gfa-exp-in { padding: 20px 20px 22px; }
+  #gfa-{{ sid }} .gfa-exp-badge { display: inline-block; font: 700 11px/1 var(--gfa-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--gfa-accent); background: var(--gfa-soft); padding: 7px 10px; border-radius: 999px; margin-bottom: 12px; }
+  #gfa-{{ sid }} .gfa-exp h3 { font-family: var(--gfa-serif-h); font-weight: 700; font-size: clamp(22px, 5.4vw, 26px); line-height: 1.22; color: var(--gfa-hd); margin: 0 0 12px; text-wrap: balance; }
+  #gfa-{{ sid }} .gfa-exp-who { display: flex; align-items: center; gap: 10px; font: 700 14px/1.3 var(--gfa-ui); color: var(--gfa-hd); margin-bottom: 14px; }
+  #gfa-{{ sid }} .gfa-exp-who span { font-weight: 500; color: var(--gfa-mut); }
+  #gfa-{{ sid }} .gfa-exp-who svg { width: 18px; height: 18px; color: var(--gfa-accent); flex-shrink: 0; }
+  #gfa-{{ sid }} .gfa-exp .gfa-txt { font-size: 17.5px; line-height: 1.65; }
+
+  /* étapes */
+  #gfa-{{ sid }} .gfa-steps { list-style: none; margin: 0; padding: 0; position: relative; }
+  #gfa-{{ sid }} .gfa-steps li { position: relative; padding: 0 0 20px 44px; }
+  #gfa-{{ sid }} .gfa-steps li:last-child { padding-bottom: 0; }
+  #gfa-{{ sid }} .gfa-steps li::before { content: attr(data-n); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--gfa-accent); color: #fff; font: 700 14px/30px var(--gfa-ui); text-align: center; }
+  #gfa-{{ sid }} .gfa-steps li::after { content: ""; position: absolute; left: 14px; top: 34px; bottom: 4px; width: 2px; background: var(--gfa-soft2); }
+  #gfa-{{ sid }} .gfa-steps li:last-child::after { display: none; }
+  #gfa-{{ sid }} .gfa-steps b { display: block; font: 700 13px/1.3 var(--gfa-ui); letter-spacing: .06em; text-transform: uppercase; color: var(--gfa-hd); margin: 5px 0 4px; }
+  #gfa-{{ sid }} .gfa-steps p { font-family: var(--gfa-serif); font-size: 18px; line-height: 1.6; margin: 0; }
+
+  /* note + avis */
+  #gfa-{{ sid }} .gfa-rate { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-radius: 14px; background: var(--gfa-tint); }
+  #gfa-{{ sid }} .gfa-rate-n { font-family: var(--gfa-serif-h); font-weight: 700; font-size: 38px; line-height: 1; color: var(--gfa-hd); }
+  #gfa-{{ sid }} .gfa-rate img { height: 20px; width: auto; }
+  #gfa-{{ sid }} .gfa-rate-t { font: 500 13.5px/1.45 var(--gfa-ui); color: var(--gfa-ink); margin-top: 5px; }
+  #gfa-{{ sid }} .gfa-rev { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 16px; border: 1px solid var(--gfa-line); border-radius: 14px; background: var(--gfa-paper); }
+  #gfa-{{ sid }} .gfa-rev--noimg { grid-template-columns: 1fr; }
+  #gfa-{{ sid }} .gfa-rev-img img { width: 76px; height: 96px; object-fit: cover; border-radius: 10px; }
+  #gfa-{{ sid }} .gfa-rev-st { height: 17px; width: auto; margin-bottom: 8px; }
+  #gfa-{{ sid }} .gfa-rev-t { font-family: var(--gfa-serif); font-size: 16.5px; line-height: 1.55; color: var(--gfa-ink); margin: 0 0 10px; }
+  #gfa-{{ sid }} .gfa-rev-t mark { background: linear-gradient(transparent 55%, var(--gfa-soft2) 55%); color: var(--gfa-hd); font-weight: 700; padding: 0 1px; }
+  #gfa-{{ sid }} .gfa-rev-w { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 700 13px/1.3 var(--gfa-ui); color: var(--gfa-hd); }
+  #gfa-{{ sid }} .gfa-rev-w span { font-weight: 500; color: var(--gfa-mut); display: inline-flex; align-items: center; gap: 4px; }
+  #gfa-{{ sid }} .gfa-rev-w svg { width: 14px; height: 14px; color: #00b67a; }
+  #gfa-{{ sid }} .gfa-blk.gfa-rev + .gfa-blk.gfa-rev { margin-top: 10px; }
+
+  /* produit */
+  #gfa-{{ sid }} .gfa-prod { display: grid; grid-template-columns: 1fr; border-radius: 18px; overflow: hidden; background: #0e1312; color: #fff; }
+  #gfa-{{ sid }} .gfa-prod-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  #gfa-{{ sid }} .gfa-prod-in { padding: 20px; }
+  #gfa-{{ sid }} .gfa-prod-k { font: 700 11.5px/1 var(--gfa-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--gfa-accent); margin-bottom: 8px; }
+  #gfa-{{ sid }} .gfa-prod h3 { font-family: var(--gfa-serif-h); font-weight: 700; font-size: 25px; line-height: 1.2; margin: 0 0 12px; color: #fff; }
+  #gfa-{{ sid }} .gfa-pills { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 16px; }
+  #gfa-{{ sid }} .gfa-pills span { font: 600 12.5px/1 var(--gfa-ui); padding: 8px 11px; border-radius: 999px; background: rgba(255,255,255,.09); color: #e9f6f5; border: 1px solid rgba(255,255,255,.12); }
+
+  /* boutons */
+  #gfa-{{ sid }} .gfa-cta { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; padding: 16px 22px; border-radius: 999px; background: {{ s.cta_bg | default: '#111111' }}; color: {{ s.cta_text_color | default: '#ffffff' }}; font: 700 16px/1.2 var(--gfa-ui); letter-spacing: .02em; text-decoration: none; text-transform: uppercase; box-shadow: 0 10px 24px -12px rgba(0,0,0,.45); transition: transform .15s ease; }
+  #gfa-{{ sid }} .gfa-cta svg { width: 18px; height: 18px; flex-shrink: 0; }
+  #gfa-{{ sid }} .gfa-cta:active { transform: scale(.985); }
+  #gfa-{{ sid }} .gfa-cta--accent { background: var(--gfa-accent); color: #fff; }
+  #gfa-{{ sid }} .gfa-cta-note { font: 500 12.5px/1.45 var(--gfa-ui); color: var(--gfa-mut); text-align: center; margin-top: 10px; }
+  #gfa-{{ sid }} .gfa-prod .gfa-cta-note { color: #a9b8b6; }
+  #gfa-{{ sid }} .gfa-ctab { max-width: 460px; margin-left: auto; margin-right: auto; }
+
+  /* offre */
+  #gfa-{{ sid }} .gfa-off { position: relative; border: 2px solid var(--gfa-accent); border-radius: 20px; padding: 26px 18px 20px; background: linear-gradient(180deg, var(--gfa-soft) 0%, var(--gfa-paper) 46%); }
+  #gfa-{{ sid }} .gfa-off-badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 12px/1 var(--gfa-ui); letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--gfa-accent); padding: 8px 14px; border-radius: 999px; }
+  #gfa-{{ sid }} .gfa-off h3 { font-family: var(--gfa-serif-h); font-weight: 700; font-size: clamp(25px, 6.4vw, 32px); line-height: 1.15; color: var(--gfa-hd); text-align: center; margin: 4px 0 14px; text-wrap: balance; }
+  #gfa-{{ sid }} .gfa-off-img img { width: 100%; max-width: 300px; margin: 0 auto 10px; }
+  #gfa-{{ sid }} .gfa-off .gfa-txt { font-size: 17px; line-height: 1.6; }
+  #gfa-{{ sid }} .gfa-chk { list-style: none; margin: 16px 0 18px; padding: 0; display: grid; gap: 9px; }
+  #gfa-{{ sid }} .gfa-chk li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font: 500 15px/1.45 var(--gfa-ui); color: var(--gfa-ink); }
+  #gfa-{{ sid }} .gfa-chk svg { width: 22px; height: 22px; color: var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-guar { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--gfa-soft2); }
+  #gfa-{{ sid }} .gfa-guar svg { width: 46px; height: 46px; color: var(--gfa-accent); }
+  #gfa-{{ sid }} .gfa-guar b { display: block; font: 700 14px/1.3 var(--gfa-ui); color: var(--gfa-hd); margin-bottom: 2px; }
+  #gfa-{{ sid }} .gfa-guar p { font: 500 13.5px/1.5 var(--gfa-ui); color: var(--gfa-ink); margin: 0; }
+  #gfa-{{ sid }} .gfa-trust { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font: 600 12px/1.3 var(--gfa-ui); color: var(--gfa-mut); }
+  #gfa-{{ sid }} .gfa-trust span { display: inline-flex; align-items: center; gap: 5px; }
+  #gfa-{{ sid }} .gfa-trust svg { width: 15px; height: 15px; color: var(--gfa-accent); }
+
+  /* FAQ */
+  #gfa-{{ sid }} details.gfa-faq { border-bottom: 1px solid var(--gfa-line); }
+  #gfa-{{ sid }} .gfa-blk.gfa-faq + .gfa-blk.gfa-faq { margin-top: 0; }
+  #gfa-{{ sid }} .gfa-faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 17px 0; font: 700 16px/1.4 var(--gfa-ui); color: var(--gfa-hd); }
+  #gfa-{{ sid }} .gfa-faq summary::-webkit-details-marker { display: none; }
+  #gfa-{{ sid }} .gfa-faq summary i { width: 26px; height: 26px; border-radius: 50%; background: var(--gfa-soft); color: var(--gfa-accent); display: inline-flex; align-items: center; justify-content: center; font-style: normal; font-size: 18px; flex-shrink: 0; transition: transform .2s; }
+  #gfa-{{ sid }} .gfa-faq[open] summary i { transform: rotate(45deg); }
+  #gfa-{{ sid }} .gfa-faq .gfa-txt { font-size: 17px; line-height: 1.6; padding: 0 0 18px; }
+
+  /* sources */
+  #gfa-{{ sid }} .gfa-src { margin-top: 40px !important; padding-top: 16px; border-top: 1px solid var(--gfa-line); font: 500 12.5px/1.6 var(--gfa-ui); color: var(--gfa-mut); }
+  #gfa-{{ sid }} .gfa-src p { margin: 0 0 4px; }
+  #gfa-{{ sid }} .gfa-src strong { color: var(--gfa-ink); text-transform: uppercase; letter-spacing: .08em; font-size: 11.5px; }
+  #gfa-{{ sid }} .gfa-sp { height: 24px; }
+
+  /* barre fixe */
+  #gfa-{{ sid }} .gfa-stk { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; background: rgba(255,255,255,.97); backdrop-filter: saturate(1.4) blur(8px); border-top: 1px solid var(--gfa-line); box-shadow: 0 -8px 24px -14px rgba(0,0,0,.25); padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; transform: translateY(110%); transition: transform .28s ease; }
+  #gfa-{{ sid }} .gfa-stk.is-on { transform: none; }
+  #gfa-{{ sid }} .gfa-stk img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+  #gfa-{{ sid }} .gfa-stk-t { flex: 1; min-width: 0; font: 700 13px/1.3 var(--gfa-ui); color: var(--gfa-hd); }
+  #gfa-{{ sid }} .gfa-stk-t span { display: block; font-weight: 500; font-size: 11.5px; color: var(--gfa-mut); margin-top: 2px; }
+  #gfa-{{ sid }} .gfa-stk a { flex-shrink: 0; padding: 13px 18px; border-radius: 999px; background: var(--gfa-accent); color: #fff; font: 700 13.5px/1 var(--gfa-ui); text-decoration: none; text-transform: uppercase; letter-spacing: .02em; }
+
+  @media (max-width: 480px) {
+    #gfa-{{ sid }} .gfa-stk-t span { display: none; }
+    #gfa-{{ sid }} .gfa-stk-t { font-size: 12.5px; }
+    #gfa-{{ sid }} .gfa-stk img { width: 38px; height: 38px; }
+    #gfa-{{ sid }} .gfa-stk a { padding: 12px 15px; font-size: 12.5px; }
+  }
+  /* apparition douce */
+  #gfa-{{ sid }}.gfa-anim .gfa-blk { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+  #gfa-{{ sid }}.gfa-anim .gfa-blk.gfa-in { opacity: 1; transform: none; }
+
+  @media (min-width: 750px) {
+    #gfa-{{ sid }} .gfa-head { padding-top: 44px; }
+    #gfa-{{ sid }} .gfa-txt { font-size: 20px; }
+    #gfa-{{ sid }} .gfa-fig--wide { margin-left: -80px; margin-right: -80px; }
+    #gfa-{{ sid }} .gfa-cmp { grid-template-columns: 1fr 1fr; }
+    #gfa-{{ sid }} .gfa-prod { grid-template-columns: 1fr 1fr; align-items: center; }
+    #gfa-{{ sid }} .gfa-prod-img img { height: 100%; aspect-ratio: auto; min-height: 320px; }
+    #gfa-{{ sid }} .gfa-prod-in { padding: 28px; }
+    #gfa-{{ sid }} .gfa-exp { display: grid; grid-template-columns: 300px 1fr; }
+    #gfa-{{ sid }} .gfa-exp-img img { height: 100%; aspect-ratio: auto; }
+    #gfa-{{ sid }} .gfa-off { padding: 34px 34px 26px; }
+    #gfa-{{ sid }} .gfa-stk { left: 50%; right: auto; bottom: 18px; width: 560px; transform: translate(-50%, 140%); border: 1px solid var(--gfa-line); border-radius: 999px; padding: 8px 8px 8px 10px; }
+    #gfa-{{ sid }} .gfa-stk.is-on { transform: translate(-50%, 0); }
+    #gfa-{{ sid }} .gfa-stk img { border-radius: 50%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #gfa-{{ sid }}.gfa-anim .gfa-blk { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+{%- capture gfa_ico_check -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" opacity=".14"/><polyline points="7.5 12.5 10.5 15.5 16.5 9"/></svg>{%- endcapture -%}
+{%- capture gfa_ico_arrow -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>{%- endcapture -%}
+{%- capture gfa_ico_img -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>{%- endcapture -%}
+
+<section id="gfa-{{ sid }}" class="gfa">
+  <div class="gfa-prog" aria-hidden="true"></div>
+
+  {%- if s.mast_title != blank -%}
+  <div class="gfa-mast">
+    <div class="gfa-mast-in">
+      <div class="gfa-mast-t">{{ s.mast_title }}</div>
+      <div class="gfa-mast-d">{{ gfa_today }}</div>
+    </div>
+    {%- if s.mast_nav != blank -%}
+      {%- assign gfa_nav = s.mast_nav | split: ',' -%}
+      <div class="gfa-mast-nav">{%- for n in gfa_nav -%}<span{% if forloop.index == s.mast_nav_on %} class="is-on"{% endif %}>{{ n | strip }}</span>{%- endfor -%}</div>
+    {%- endif -%}
+  </div>
+  {%- endif -%}
+
+  <div class="gfa-w">
+  {%- for block in section.blocks -%}
+    {%- assign b = block.settings -%}
+    {%- case block.type -%}
+
+      {%- when 'head' -%}
+      <header class="gfa-head" {{ block.shopify_attributes }}>
+        {%- if b.kicker != blank -%}<p class="gfa-kicker">{{ b.kicker }}</p>{%- endif -%}
+        <h1 class="gfa-title">{{ b.title }}</h1>
+        {%- if b.lead != blank -%}<div class="gfa-lead">{{ b.lead }}</div>{%- endif -%}
+        <div class="gfa-by">
+          {%- if b.author_image != blank -%}<img src="{{ b.author_image | image_url: width: 120, height: 120, crop: 'center' }}" alt="{{ b.author_name | escape }}" width="46" height="46">{%- else -%}<div class="gfa-by-ph"></div>{%- endif -%}
+          <div>
+            <div class="gfa-by-n">Par {{ b.author_name }}{% if b.author_role != blank %} <span>· {{ b.author_role }}</span>{% endif %}</div>
+            <div class="gfa-by-m">Mis à jour le <b>{{ gfa_today }}</b>{% if b.read_time != blank %} · {{ b.read_time }}{% endif %}</div>
+          </div>
+        </div>
+        {%- if b.image != blank or b.ph_note != blank -%}
+        <figure class="gfa-fig gfa-fig--hero gfa-fig--wide">
+          {%- if b.image != blank -%}
+            <img src="{{ b.image | image_url: width: 1400 }}" srcset="{{ b.image | image_url: width: 600 }} 600w, {{ b.image | image_url: width: 900 }} 900w, {{ b.image | image_url: width: 1400 }} 1400w" sizes="(max-width: 749px) 92vw, 860px" alt="{{ b.image.alt | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" loading="eager" fetchpriority="high">
+            {%- assign gfa_first_img = false -%}
+          {%- else -%}<div class="gfa-ph">{{ gfa_ico_img }}<span>Visuel à fournir : {{ b.ph_note }}</span></div>{%- endif -%}
+          {%- if b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}
+        </figure>
+        {%- endif -%}
+      </header>
+
+      {%- when 'text' -%}
+      <div class="gfa-blk gfa-txt{% if b.dropcap %} gfa-txt--drop{% endif %}" {{ block.shopify_attributes }}>{%- if b.text contains '[' -%}{% render 'gf-landing-ph', text: b.text, period: gfa_period, bf: gf_bf_on %}{%- else -%}{{ b.text }}{%- endif -%}</div>
+
+      {%- when 'h2' -%}
+      <div class="gfa-blk gfa-h2" {{ block.shopify_attributes }}>{%- if b.kicker != blank -%}<span class="gfa-h2-k">{{ b.kicker }}</span>{%- endif -%}<h2>{%- if b.text contains '[' -%}{% render 'gf-landing-ph', text: b.text, period: gfa_period, bf: gf_bf_on %}{%- else -%}{{ b.text }}{%- endif -%}</h2></div>
+
+      {%- when 'image' -%}
+      {%- if b.image != blank or b.ph_note != blank -%}
+      <figure class="gfa-blk gfa-fig{% if b.small %} gfa-fig--small{% elsif b.wide %} gfa-fig--wide{% endif %}" {{ block.shopify_attributes }}>
+        {%- if b.image != blank -%}
+          <img src="{{ b.image | image_url: width: 1400 }}" srcset="{{ b.image | image_url: width: 600 }} 600w, {{ b.image | image_url: width: 900 }} 900w, {{ b.image | image_url: width: 1400 }} 1400w" sizes="(max-width: 749px) 92vw, 860px" alt="{{ b.image.alt | default: b.caption | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" {% if gfa_first_img %}loading="eager"{% assign gfa_first_img = false %}{% else %}loading="lazy" decoding="async"{% endif %}>
+        {%- else -%}<div class="gfa-ph">{{ gfa_ico_img }}<span>Visuel à fournir : {{ b.ph_note }}</span></div>{%- endif -%}
+        {%- if b.caption != blank -%}<figcaption>{{ b.caption }}</figcaption>{%- endif -%}
+      </figure>
+      {%- endif -%}
+
+      {%- when 'study' -%}
+      <aside class="gfa-blk gfa-study" {{ block.shopify_attributes }}>
+        <div class="gfa-study-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><span>{{ b.label }}{% if b.meta != blank %} <em>· {{ b.meta }}</em>{% endif %}</span></div>
+        <div class="gfa-txt">{{ b.text }}</div>
+      </aside>
+
+      {%- when 'stats' -%}
+      <div class="gfa-blk" {{ block.shopify_attributes }}>
+        <div class="gfa-stats">
+          {%- if b.n1 != blank -%}<div class="gfa-stat"><b>{{ b.n1 }}</b><span>{{ b.l1 }}</span></div>{%- endif -%}
+          {%- if b.n2 != blank -%}<div class="gfa-stat"><b>{{ b.n2 }}</b><span>{{ b.l2 }}</span></div>{%- endif -%}
+          {%- if b.n3 != blank -%}<div class="gfa-stat"><b>{{ b.n3 }}</b><span>{{ b.l3 }}</span></div>{%- endif -%}
+        </div>
+        {%- if b.note != blank -%}<p class="gfa-stats-n">{{ b.note }}</p>{%- endif -%}
+      </div>
+
+      {%- when 'pullquote' -%}
+      <blockquote class="gfa-blk gfa-pq" {{ block.shopify_attributes }}><p>{{ b.text }}</p>{%- if b.cite != blank -%}<cite>{{ b.cite }}</cite>{%- endif -%}</blockquote>
+
+      {%- when 'compare' -%}
+      <div class="gfa-blk gfa-cmp" {{ block.shopify_attributes }}>
+        <div class="gfa-cmp-no"><div class="gfa-cmp-t"><i>✕</i>{{ b.no_title }}</div><div class="gfa-txt">{{ b.no_text }}</div></div>
+        <div class="gfa-cmp-yes"><div class="gfa-cmp-t"><i>✓</i>{{ b.yes_title }}</div><div class="gfa-txt">{{ b.yes_text }}</div></div>
+      </div>
+
+      {%- when 'expert' -%}
+      <div class="gfa-blk gfa-exp" {{ block.shopify_attributes }}>
+        {%- if b.image != blank -%}<div class="gfa-exp-img"><img src="{{ b.image | image_url: width: 900 }}" alt="{{ b.name | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" loading="lazy" decoding="async"></div>{%- endif -%}
+        <div class="gfa-exp-in">
+          {%- if b.badge != blank -%}<span class="gfa-exp-badge">{{ b.badge }}</span>{%- endif -%}
+          <h3>{{ b.title }}</h3>
+          {%- if b.name != blank -%}<div class="gfa-exp-who">{{ gfa_ico_check }}<div>{{ b.name }}{% if b.role != blank %} <span>· {{ b.role }}</span>{% endif %}</div></div>{%- endif -%}
+          <div class="gfa-txt">{{ b.text }}</div>
+        </div>
+      </div>
+
+      {%- when 'steps' -%}
+      <ol class="gfa-blk gfa-steps" {{ block.shopify_attributes }}>
+        {%- if b.t1 != blank -%}<li data-n="1"><b>{{ b.w1 }}</b><p>{{ b.t1 }}</p></li>{%- endif -%}
+        {%- if b.t2 != blank -%}<li data-n="2"><b>{{ b.w2 }}</b><p>{{ b.t2 }}</p></li>{%- endif -%}
+        {%- if b.t3 != blank -%}<li data-n="3"><b>{{ b.w3 }}</b><p>{{ b.t3 }}</p></li>{%- endif -%}
+        {%- if b.t4 != blank -%}<li data-n="4"><b>{{ b.w4 }}</b><p>{{ b.t4 }}</p></li>{%- endif -%}
+      </ol>
+
+      {%- when 'rating' -%}
+      <div class="gfa-blk gfa-rate" {{ block.shopify_attributes }}>
+        <div class="gfa-rate-n">{{ settings.gf_tp_rating | append: '' | replace: '.', ',' }}</div>
+        <div>
+          {%- if b.stars != blank -%}<img src="{{ b.stars | image_url: width: 300 }}" alt="Trustpilot" width="{{ b.stars.width }}" height="{{ b.stars.height }}" loading="lazy">{%- endif -%}
+          <div class="gfa-rate-t">{% render 'gf-landing-ph', text: b.text, period: gfa_period, bf: gf_bf_on %}</div>
+        </div>
+      </div>
+
+      {%- when 'review' -%}
+      {%- assign gfa_rt = b.text | escape -%}
+      {%- if b.highlight != blank -%}{%- assign gfa_hl = b.highlight | escape -%}{%- assign gfa_hlm = '<mark>' | append: gfa_hl | append: '</mark>' -%}{%- assign gfa_rt = gfa_rt | replace: gfa_hl, gfa_hlm -%}{%- endif -%}
+      <div class="gfa-blk gfa-rev{% if b.image == blank %} gfa-rev--noimg{% endif %}" {{ block.shopify_attributes }}>
+        {%- if b.image != blank -%}<div class="gfa-rev-img"><img src="{{ b.image | image_url: width: 200, height: 250, crop: 'center' }}" alt="{{ b.name | escape }}" width="76" height="96" loading="lazy" decoding="async"></div>{%- endif -%}
+        <div>
+          {%- if b.stars != blank -%}<img class="gfa-rev-st" src="{{ b.stars | image_url: width: 240 }}" alt="5 étoiles" width="{{ b.stars.width }}" height="{{ b.stars.height }}" loading="lazy">{%- endif -%}
+          <p class="gfa-rev-t">« {{ gfa_rt }} »</p>
+          <div class="gfa-rev-w">{{ b.name }}{% if b.meta != blank %}<span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg>{{ b.meta }}</span>{% endif %}</div>
+        </div>
+      </div>
+
+      {%- when 'product' -%}
+      {%- assign gfa_link = b.link | default: '/products/gumforce' -%}
+      <div class="gfa-blk gfa-prod" {{ block.shopify_attributes }}>
+        {%- if b.image != blank -%}<div class="gfa-prod-img"><img src="{{ b.image | image_url: width: 1000 }}" alt="{{ b.image.alt | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" loading="lazy" decoding="async"></div>{%- endif -%}
+        <div class="gfa-prod-in">
+          {%- if b.eyebrow != blank -%}<div class="gfa-prod-k">{{ b.eyebrow }}</div>{%- endif -%}
+          {%- if b.title != blank -%}<h3>{{ b.title }}</h3>{%- endif -%}
+          <div class="gfa-pills">{%- if b.p1 != blank -%}<span>{{ b.p1 }}</span>{%- endif -%}{%- if b.p2 != blank -%}<span>{{ b.p2 }}</span>{%- endif -%}{%- if b.p3 != blank -%}<span>{{ b.p3 }}</span>{%- endif -%}{%- if b.p4 != blank -%}<span>{{ b.p4 }}</span>{%- endif -%}</div>
+          <a class="gfa-cta gfa-cta--accent" href="{{ gfa_link }}">{% render 'gf-landing-ph', text: b.cta, period: gfa_period, bf: gf_bf_on %}{{ gfa_ico_arrow }}</a>
+          {%- if b.note != blank -%}<p class="gfa-cta-note">{% render 'gf-landing-ph', text: b.note, period: gfa_period, bf: gf_bf_on %}</p>{%- endif -%}
+        </div>
+      </div>
+
+      {%- when 'offer' -%}
+      {%- assign gfa_link = b.link | default: '/products/gumforce' -%}
+      <div class="gfa-blk gfa-off" data-gfa-offer {{ block.shopify_attributes }}>
+        {%- if b.badge != blank -%}<span class="gfa-off-badge">{% render 'gf-landing-ph', text: b.badge, period: gfa_period, bf: gf_bf_on %}</span>{%- endif -%}
+        {%- if b.title != blank -%}<h3>{% render 'gf-landing-ph', text: b.title, period: gfa_period, bf: gf_bf_on %}</h3>{%- endif -%}
+        {%- if b.image != blank -%}<div class="gfa-off-img"><img src="{{ b.image | image_url: width: 800 }}" alt="{{ b.image.alt | escape }}" width="{{ b.image.width }}" height="{{ b.image.height }}" loading="lazy" decoding="async"></div>{%- endif -%}
+        {%- if b.text != blank -%}<div class="gfa-txt">{%- if b.text contains '[' -%}{% render 'gf-landing-ph', text: b.text, period: gfa_period, bf: gf_bf_on %}{%- else -%}{{ b.text }}{%- endif -%}</div>{%- endif -%}
+        <ul class="gfa-chk">
+          {%- if b.c1 != blank -%}<li>{{ gfa_ico_check }}<span>{{ b.c1 }}</span></li>{%- endif -%}
+          {%- if b.c2 != blank -%}<li>{{ gfa_ico_check }}<span>{{ b.c2 }}</span></li>{%- endif -%}
+          {%- if b.c3 != blank -%}<li>{{ gfa_ico_check }}<span>{{ b.c3 }}</span></li>{%- endif -%}
+          {%- if b.c4 != blank -%}<li>{{ gfa_ico_check }}<span>{{ b.c4 }}</span></li>{%- endif -%}
+        </ul>
+        {%- if b.bf_strip and gf_bf_on == '1' -%}{% render 'gf-bf-strip', text: settings.gf_bf_strip_text_lp %}{%- endif -%}
+        <a class="gfa-cta" href="{{ gfa_link }}" data-gfa-lastcta>{% render 'gf-landing-ph', text: b.cta, period: gfa_period, bf: gf_bf_on %}{{ gfa_ico_arrow }}</a>
+        {%- if b.note != blank -%}<p class="gfa-cta-note">{% render 'gf-landing-ph', text: b.note, period: gfa_period, bf: gf_bf_on %}</p>{%- endif -%}
+        {%- if b.guar_title != blank or b.guar_text != blank -%}
+        <div class="gfa-guar">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 4l16 6v12c0 10-7 18.5-16 22-9-3.5-16-12-16-22V10z" fill="currentColor" opacity=".14"/><path d="M24 4l16 6v12c0 10-7 18.5-16 22-9-3.5-16-12-16-22V10z" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><polyline points="16.5 24.5 21.5 29.5 31.5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>{%- if b.guar_title != blank -%}<b>{{ b.guar_title }}</b>{%- endif -%}<p>{{ b.guar_text }}</p></div>
+        </div>
+        {%- endif -%}
+        <div class="gfa-trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Paiement sécurisé</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="14" height="11" rx="1"/><path d="M15 9h4l3 3v5h-7z"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>Livraison 48h</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 9.3-8 11-4.5-1.7-8-6-8-11V5z"/></svg>Garantie 90 jours</span>
+        </div>
+      </div>
+
+      {%- when 'faq' -%}
+      <details class="gfa-blk gfa-faq" {{ block.shopify_attributes }}>
+        <summary>{{ b.question }}<i aria-hidden="true">+</i></summary>
+        <div class="gfa-txt">{{ b.answer }}</div>
+      </details>
+
+      {%- when 'cta' -%}
+      {%- assign gfa_link = b.link | default: '/products/gumforce' -%}
+      <div class="gfa-blk gfa-ctab" {{ block.shopify_attributes }}>
+        {%- if b.bf_strip and gf_bf_on == '1' -%}{% render 'gf-bf-strip', text: settings.gf_bf_strip_text_lp %}{%- endif -%}
+        <a class="gfa-cta{% if b.accent %} gfa-cta--accent{% endif %}" href="{{ gfa_link }}"{% if b.last %} data-gfa-lastcta{% endif %}>{% render 'gf-landing-ph', text: b.text, period: gfa_period, bf: gf_bf_on %}{{ gfa_ico_arrow }}</a>
+        {%- if b.note != blank -%}<p class="gfa-cta-note">{% render 'gf-landing-ph', text: b.note, period: gfa_period, bf: gf_bf_on %}</p>{%- endif -%}
+      </div>
+
+      {%- when 'sources' -%}
+      <div class="gfa-blk gfa-src" {{ block.shopify_attributes }}>{{ b.text }}</div>
+
+      {%- when 'spacer' -%}
+      <div class="gfa-sp" {{ block.shopify_attributes }}></div>
+
+    {%- endcase -%}
+  {%- endfor -%}
+  </div>
+
+  {%- if s.sticky_enabled -%}
+  {%- assign gfa_stk_link = s.sticky_link | default: '/products/gumforce' -%}
+  <div class="gfa-stk" aria-hidden="true">
+    {%- if s.sticky_image != blank -%}<img src="{{ s.sticky_image | image_url: width: 120, height: 120, crop: 'center' }}" alt="" width="44" height="44" loading="lazy">{%- endif -%}
+    <div class="gfa-stk-t">{% render 'gf-landing-ph', text: s.sticky_text, period: gfa_period, bf: gf_bf_on %}{%- if s.sticky_sub != blank -%}<span>{% render 'gf-landing-ph', text: s.sticky_sub, period: gfa_period, bf: gf_bf_on %}</span>{%- endif -%}</div>
+    <a href="{{ gfa_stk_link }}" tabindex="-1">{% render 'gf-landing-ph', text: s.sticky_cta, period: gfa_period, bf: gf_bf_on %}</a>
+  </div>
+  {%- endif -%}
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('gfa-{{ sid }}');
+  if (!root) return;
+  var prog = root.querySelector('.gfa-prog');
+  var stk = root.querySelector('.gfa-stk');
+  var head = root.querySelector('.gfa-head');
+  var tick = false;
+  function upd() {
+    tick = false;
+    var r = root.getBoundingClientRect();
+    var total = r.height - window.innerHeight;
+    if (prog) prog.style.width = Math.max(0, Math.min(100, (-r.top) / (total > 0 ? total : 1) * 100)) + '%';
+    if (stk) {
+      var past = head ? head.getBoundingClientRect().bottom < 0 : true;
+      var hide = false;
+      root.querySelectorAll('[data-gfa-lastcta]').forEach(function (el) {
+        var b = el.getBoundingClientRect();
+        if (b.top < window.innerHeight && b.bottom > 0) hide = true;
+      });
+      var on = past && !hide;
+      stk.classList.toggle('is-on', on);
+      stk.setAttribute('aria-hidden', on ? 'false' : 'true');
+      var a = stk.querySelector('a'); if (a) a.tabIndex = on ? 0 : -1;
+    }
+  }
+  window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+  window.addEventListener('resize', upd);
+  upd();
+  {%- if s.enable_animation %}
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+  root.classList.add('gfa-anim');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('gfa-in'); io.unobserve(e.target); } });
+  }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
+  root.querySelectorAll('.gfa-blk').forEach(function (el) { io.observe(el); });
+  {%- endif %}
+})();
+</script>
+
+{% schema %}
+{
+  "name": "GF Advertorial magazine",
+  "tag": "section",
+  "class": "gf-advertorial",
+  "settings": [
+    { "type": "paragraph", "content": "Advertorial en mise en page magazine. Chaque élément est un bloc. [période] et [note] sont remplacés automatiquement." },
+    { "type": "header", "content": "Bandeau du haut" },
+    { "type": "text", "id": "mast_title", "label": "Nom de la rubrique (vide = bandeau masqué)", "default": "Santé homme" },
+    { "type": "text", "id": "mast_nav", "label": "Onglets du bandeau, séparés par des virgules", "default": "Enquêtes, Nutrition, Sport, Bien-être" },
+    { "type": "range", "id": "mast_nav_on", "label": "Onglet actif", "min": 0, "max": 6, "step": 1, "default": 1 },
+    { "type": "header", "content": "Polices" },
+    { "type": "font_picker", "id": "font_heading", "label": "Police des titres", "default": "pt_serif_n7" },
+    { "type": "font_picker", "id": "font_body", "label": "Police du texte", "default": "pt_serif_n4" },
+    { "type": "header", "content": "Couleurs" },
+    { "type": "color", "id": "accent_color", "label": "Accent", "default": "#2ab5b4" },
+    { "type": "color", "id": "color_bg", "label": "Fond", "default": "#ffffff" },
+    { "type": "color", "id": "color_tint", "label": "Fond des encadrés", "default": "#f6f4ef" },
+    { "type": "color", "id": "color_heading", "label": "Titres", "default": "#0b0b0c" },
+    { "type": "color", "id": "color_text", "label": "Texte", "default": "#1d1d1f" },
+    { "type": "color", "id": "color_muted", "label": "Texte secondaire", "default": "#6b6b70" },
+    { "type": "color", "id": "cta_bg", "label": "Fond des boutons", "default": "#111111" },
+    { "type": "color", "id": "cta_text_color", "label": "Texte des boutons", "default": "#ffffff" },
+    { "type": "range", "id": "img_radius", "label": "Arrondi des images", "min": 0, "max": 24, "step": 2, "unit": "px", "default": 6 },
+    { "type": "text", "id": "period", "label": "Nom de la période (optionnel)", "info": "Vide = [période] suit le calendrier des offres (Réglages du thème)." },
+    { "type": "header", "content": "Barre d'offre fixe" },
+    { "type": "checkbox", "id": "sticky_enabled", "label": "Afficher la barre d'offre en bas d'écran", "default": true, "info": "Apparaît après l'en-tête, disparaît quand le bouton de l'offre est à l'écran." },
+    { "type": "image_picker", "id": "sticky_image", "label": "Vignette" },
+    { "type": "text", "id": "sticky_text", "label": "Texte", "default": "Offre [période] : tu en paies 2, tu en reçois 4" },
+    { "type": "text", "id": "sticky_sub", "label": "Sous-texte", "default": "Livraison 48h · Garantie 90 jours" },
+    { "type": "text", "id": "sticky_cta", "label": "Bouton", "default": "J'en profite" },
+    { "type": "url", "id": "sticky_link", "label": "Lien" },
+    { "type": "header", "content": "Page" },
+    { "type": "checkbox", "id": "hide_header", "label": "Masquer le header du site", "default": true },
+    { "type": "checkbox", "id": "hide_announcement", "label": "Masquer les bandeaux d'annonce", "default": true },
+    { "type": "checkbox", "id": "hide_footer", "label": "Masquer le footer du site", "default": true },
+    { "type": "checkbox", "id": "enable_animation", "label": "Apparition douce des blocs", "default": true },
+    { "type": "range", "id": "padding_bottom", "label": "Marge du bas", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 48 }
+  ],
+  "blocks": [
+    { "type": "head", "name": "En-tête d'article", "limit": 1, "settings": [
+      { "type": "text", "id": "kicker", "label": "Rubrique" },
+      { "type": "text", "id": "title", "label": "Titre" },
+      { "type": "richtext", "id": "lead", "label": "Chapô" },
+      { "type": "text", "id": "author_name", "label": "Auteur", "default": "la rédaction" },
+      { "type": "text", "id": "author_role", "label": "Fonction de l'auteur" },
+      { "type": "image_picker", "id": "author_image", "label": "Photo de l'auteur" },
+      { "type": "text", "id": "read_time", "label": "Temps de lecture", "default": "5 min de lecture" },
+      { "type": "image_picker", "id": "image", "label": "Image principale" },
+      { "type": "text", "id": "caption", "label": "Légende" },
+      { "type": "text", "id": "ph_note", "label": "Note « visuel à fournir »" }
+    ]},
+    { "type": "text", "name": "Texte", "settings": [
+      { "type": "richtext", "id": "text", "label": "Texte" },
+      { "type": "checkbox", "id": "dropcap", "label": "Lettrine", "default": false }
+    ]},
+    { "type": "h2", "name": "Intertitre", "settings": [
+      { "type": "text", "id": "kicker", "label": "Surtitre (optionnel)" },
+      { "type": "text", "id": "text", "label": "Intertitre" }
+    ]},
+    { "type": "image", "name": "Image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "caption", "label": "Légende" },
+      { "type": "checkbox", "id": "small", "label": "Format réduit (photo verticale)", "default": false },
+      { "type": "checkbox", "id": "wide", "label": "Plus large que le texte (ordinateur)", "default": false },
+      { "type": "text", "id": "ph_note", "label": "Note « visuel à fournir »" }
+    ]},
+    { "type": "study", "name": "Étude", "settings": [
+      { "type": "text", "id": "label", "label": "Étiquette", "default": "L'étude" },
+      { "type": "text", "id": "meta", "label": "Source courte" },
+      { "type": "richtext", "id": "text", "label": "Texte" }
+    ]},
+    { "type": "stats", "name": "Chiffres clés", "settings": [
+      { "type": "text", "id": "n1", "label": "Chiffre 1" }, { "type": "text", "id": "l1", "label": "Légende 1" },
+      { "type": "text", "id": "n2", "label": "Chiffre 2" }, { "type": "text", "id": "l2", "label": "Légende 2" },
+      { "type": "text", "id": "n3", "label": "Chiffre 3" }, { "type": "text", "id": "l3", "label": "Légende 3" },
+      { "type": "text", "id": "note", "label": "Note sous les chiffres" }
+    ]},
+    { "type": "pullquote", "name": "Citation", "settings": [
+      { "type": "text", "id": "text", "label": "Citation" },
+      { "type": "text", "id": "cite", "label": "Signature (optionnel)" }
+    ]},
+    { "type": "compare", "name": "Fait / ne fait pas", "settings": [
+      { "type": "text", "id": "no_title", "label": "Colonne ✕ : titre" },
+      { "type": "richtext", "id": "no_text", "label": "Colonne ✕ : texte" },
+      { "type": "text", "id": "yes_title", "label": "Colonne ✓ : titre" },
+      { "type": "richtext", "id": "yes_text", "label": "Colonne ✓ : texte" }
+    ]},
+    { "type": "expert", "name": "Avis d'expert", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "badge", "label": "Pastille", "default": "L'avis de l'expert" },
+      { "type": "text", "id": "title", "label": "Titre" },
+      { "type": "text", "id": "name", "label": "Nom" },
+      { "type": "text", "id": "role", "label": "Fonction" },
+      { "type": "richtext", "id": "text", "label": "Texte" }
+    ]},
+    { "type": "steps", "name": "Étapes", "settings": [
+      { "type": "text", "id": "w1", "label": "Étape 1 : quand" }, { "type": "text", "id": "t1", "label": "Étape 1 : quoi" },
+      { "type": "text", "id": "w2", "label": "Étape 2 : quand" }, { "type": "text", "id": "t2", "label": "Étape 2 : quoi" },
+      { "type": "text", "id": "w3", "label": "Étape 3 : quand" }, { "type": "text", "id": "t3", "label": "Étape 3 : quoi" },
+      { "type": "text", "id": "w4", "label": "Étape 4 : quand" }, { "type": "text", "id": "t4", "label": "Étape 4 : quoi" }
+    ]},
+    { "type": "rating", "name": "Note Trustpilot", "settings": [
+      { "type": "image_picker", "id": "stars", "label": "Étoiles" },
+      { "type": "text", "id": "text", "label": "Texte", "default": "Sur Trustpilot, GUMFORCE affiche une note de [note]/5." }
+    ]},
+    { "type": "review", "name": "Avis client", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo du client" },
+      { "type": "image_picker", "id": "stars", "label": "Étoiles" },
+      { "type": "textarea", "id": "text", "label": "Avis (mot pour mot)" },
+      { "type": "text", "id": "highlight", "label": "Passage surligné (copié tel quel de l'avis)" },
+      { "type": "text", "id": "name", "label": "Nom" },
+      { "type": "text", "id": "meta", "label": "Mention", "default": "Avis vérifié Trustpilot" }
+    ]},
+    { "type": "product", "name": "Encart produit", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "eyebrow", "label": "Surtitre" },
+      { "type": "text", "id": "title", "label": "Titre" },
+      { "type": "text", "id": "p1", "label": "Pastille 1" }, { "type": "text", "id": "p2", "label": "Pastille 2" },
+      { "type": "text", "id": "p3", "label": "Pastille 3" }, { "type": "text", "id": "p4", "label": "Pastille 4" },
+      { "type": "text", "id": "cta", "label": "Bouton", "default": "Voir l'offre [période]" },
+      { "type": "url", "id": "link", "label": "Lien" },
+      { "type": "text", "id": "note", "label": "Note sous le bouton" }
+    ]},
+    { "type": "offer", "name": "Offre", "settings": [
+      { "type": "text", "id": "badge", "label": "Pastille", "default": "Offre [période]" },
+      { "type": "text", "id": "title", "label": "Titre" },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "richtext", "id": "text", "label": "Texte" },
+      { "type": "text", "id": "c1", "label": "Ce que tu reçois 1" }, { "type": "text", "id": "c2", "label": "Ce que tu reçois 2" },
+      { "type": "text", "id": "c3", "label": "Ce que tu reçois 3" }, { "type": "text", "id": "c4", "label": "Ce que tu reçois 4" },
+      { "type": "checkbox", "id": "bf_strip", "label": "Bande Black Friday au-dessus du bouton", "default": false },
+      { "type": "text", "id": "cta", "label": "Bouton", "default": "J'en profite" },
+      { "type": "url", "id": "link", "label": "Lien" },
+      { "type": "text", "id": "note", "label": "Note sous le bouton" },
+      { "type": "text", "id": "guar_title", "label": "Garantie : titre" },
+      { "type": "text", "id": "guar_text", "label": "Garantie : texte" }
+    ]},
+    { "type": "faq", "name": "Question FAQ", "settings": [
+      { "type": "text", "id": "question", "label": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Réponse" }
+    ]},
+    { "type": "cta", "name": "Bouton", "settings": [
+      { "type": "text", "id": "text", "label": "Texte", "default": "Voir l'offre [période]" },
+      { "type": "url", "id": "link", "label": "Lien" },
+      { "type": "text", "id": "note", "label": "Note sous le bouton" },
+      { "type": "checkbox", "id": "accent", "label": "Bouton couleur accent", "default": false },
+      { "type": "checkbox", "id": "last", "label": "Dernier bouton (cache la barre fixe quand il est à l'écran)", "default": false },
+      { "type": "checkbox", "id": "bf_strip", "label": "Bande Black Friday au-dessus du bouton", "default": false }
+    ]},
+    { "type": "sources", "name": "Sources", "settings": [
+      { "type": "richtext", "id": "text", "label": "Sources" }
+    ]},
+    { "type": "spacer", "name": "Espace", "settings": [] }
+  ],
+  "presets": [ { "name": "GF Advertorial magazine" } ]
+}
+{% endschema %}

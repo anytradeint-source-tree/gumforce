@@ -133,15 +133,15 @@
         "q-temps"
       ],
       "settings": {
-        "hero": "Visage gonflé : c'est vraiment le gras ?",
+        "hero": "Visage gonflé, double menton, joues rondes : qui est le <em>vrai</em> coupable ?",
         "check_text": "Ce test regarde ce que tu manges, ce qui fait travailler le bas de ton visage et ce qui lui manque.",
-        "skip_text": "Passer le test",
+        "skip_text": "",
         "skip_style": "link",
         "skip_link": "/products/gumforce",
-        "review1_text": "« J'en ai essayé plusieurs mais c'est de loin de meilleur. La texture est top, comparé à d'autres. On sent vraiment des courbatures à la mâchoire le lendemain. »",
-        "review1_author": "Alexis • Avis Trustpilot",
+        "review1_text": "« Ca fonctionne vraiment de ouf. J'en mâche 4 par jour, depuis 5 mois et ma mâchoire s'est complètement transformé. Mes joues sont hyper creuses et mon visage s'est affiné. »",
+        "review1_author": "Alex M. • Avis Trustpilot vérifié",
         "review1_trustpilot": true,
-        "review1_avatar": "",
+        "review1_avatar": "shopify://shop_images/gf-avis-r01.jpg",
         "q1_hint": "",
         "quiz_label": "LE TEST DU MASSÉTER",
         "an1": "On regarde ce que ton masséter fait quand tu serres…",
@@ -172,10 +172,10 @@
         "r2_badge": "CE QUI T'ATTEND",
         "b1_title": "",
         "b1_text": "",
-        "review2_text": "",
-        "review2_author": "Raphaël L. • Avis Trustpilot vérifié",
+        "review2_text": "« Je viens de commencer mon 2ème paquet et je vois déjà des résultats, perso j’ai plus confiance en moi donc c’est hyper motivant. »",
+        "review2_author": "Antoine A. • Avis Trustpilot vérifié",
         "review2_trustpilot": true,
-        "review2_avatar": "",
+        "review2_avatar": "shopify://shop_images/gf-avis-r19.jpg",
         "r2_title": "D'ici le [date], ton masséter aura fait 90 jours de travail.",
         "days_ahead": 90,
         "tl1_label": "Les premiers jours",
@@ -202,7 +202,7 @@
         "cta_text_color": "#ffffff",
         "padding_top": 28,
         "padding_bottom": 56,
-        "sub_text": "Le test en 6 questions. Ça prend une minute, t'as pas besoin de miroir, et la première question se fait avec deux doigts.",
+        "sub_text": "",
         "review1_below": true,
         "v1_pos": 50,
         "v2_pos": 50,
@@ -214,7 +214,8 @@
         "kine_image": "shopify://shop_images/gf-adv-kine.jpg",
         "kine_text": "<p>Pour comprendre, on a posé la question à Guillaume Petit, kinésithérapeute du sport à Lyon.</p><p>« Le masséter, c'est un muscle comme les autres. Il suit la même règle que tes pecs ou tes cuisses : pour progresser, il lui faut une charge plus forte que ce dont il a l'habitude, et de la régularité. C'est la base de toute préparation physique. »</p><p>Pour lui, tout se joue sur la résistance. « Un chewing-gum classique, au bout de 30 secondes, il ne résiste plus. C'est comme faire des curls avec une bouteille vide. Le geste est là, mais le muscle ne bosse pas. »</p><p>Sur les courbatures des premiers jours : « C'est le signe classique d'un muscle qui force plus que d'habitude. Comme les jambes après une reprise du sport. Ça passe en quelques jours, ensuite le muscle s'adapte. »</p><p>Sur l'articulation de la mâchoire, qui inquiète certains : « Tout est une question de dose. Quinze minutes, c'est raisonnable. Une courbature dans la joue, c'est le muscle qui travaille. Une douleur dans l'articulation, un claquement qui fait mal, une mâchoire qui bloque : là, on arrête et on consulte. Comme pour n'importe quel entraînement. »</p><p>Et sur l'âge : « Un muscle répond à l'entraînement à 20 ans comme à 50 ans. Il faut juste lui donner de quoi travailler. »</p>",
         "r2_title_hide": true,
-        "tl_label_w": 128
+        "tl_label_w": 128,
+        "review_thumbs": true
       }
     }
   },

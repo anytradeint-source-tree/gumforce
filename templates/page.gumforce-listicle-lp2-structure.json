@@ -16,7 +16,7 @@
         "h1": {
           "type": "heading",
           "settings": {
-            "text": "Visage gonflé, joues rondes : 7 raisons pour lesquelles plus de 15 000 hommes ont remis leur mâchoire au travail",
+            "text": "Visage gonflé, joues rondes : 7 raisons pour lesquelles plus de 15 000 hommes ont <em>remis leur mâchoire au travail</em>",
             "number": "",
             "tag": "h1",
             "align": "center"
@@ -34,18 +34,18 @@
         "img-hero": {
           "type": "image",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/gf-lp2-hero-avis-clients.jpg",
             "image_mobile": "",
             "size": "full",
             "caption": "",
             "bf_only": false,
-            "ph_note": "image hero (tu la fournis)"
+            "ph_note": ""
           }
         },
         "intro": {
           "type": "text",
           "settings": {
-            "text": "<p>Un visage qui a l'air gonflé, c'est un visage qui manque de structure. Et la structure du bas du visage, c'est un muscle. Depuis 50 ans, l'industrie a ramolli tout ce qu'on mange, alors ce muscle a arrêté de travailler. Voilà pourquoi plus de 15 000 hommes ont décidé de lui redonner du boulot.</p>",
+            "text": "<p>Un visage qui a l'air gonflé, c'est un visage qui manque de structure. Et la structure du bas du visage, c'est un muscle. Depuis 50 ans, l'industrie a ramolli tout ce qu'on mange, alors ce muscle a arrêté de travailler. Voilà pourquoi plus de 15 000 hommes ont décidé de lui redonner du boulot.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -96,7 +96,7 @@
         "img-r2": {
           "type": "image",
           "settings": {
-            "image": "",
+            "image": "shopify://shop_images/gf-adva-assiette-molle.jpg",
             "size": "full",
             "caption": "",
             "ph_note": "une assiette de nourriture molle vue de dessus (pain de mie, purée, steak haché, plat préparé)"
@@ -227,7 +227,7 @@
         "t-r7": {
           "type": "text",
           "settings": {
-            "text": "<p>Ce chewing-gum fait pas fondre le gras, et on te dira jamais le contraire. Ce qu'il fait, c'est redonner au bas du visage ce qui lui manque : un muscle qui travaille. On a tellement confiance en GUMFORCE que si tu vois aucun résultat en 90 jours, on te rembourse à 100 %.</p>",
+            "text": "<p>Ce chewing-gum fait pas fondre le gras, et on te dira jamais le contraire. Ce qu'il fait, c'est redonner au bas du visage ce qui lui manque : un muscle qui travaille. On a tellement confiance en GUMFORCE que si tu vois aucun résultat en 90 jours, on te rembourse à 100 %.</p>",
             "style": "normal",
             "align": "left"
           }
@@ -235,8 +235,8 @@
         "img-r7": {
           "type": "image",
           "settings": {
-            "image": "",
-            "size": "full",
+            "image": "shopify://shop_images/1_6c796416-5fa9-45da-9bbd-4c02d9525f0c.png",
+            "size": "medium",
             "caption": "",
             "ph_note": "la garantie 90 jours (sachet + mention satisfait ou remboursé)"
           }
@@ -258,8 +258,8 @@
         "img-changer": {
           "type": "image",
           "settings": {
-            "image": "",
-            "size": "full",
+            "image": "shopify://shop_images/gf-adv-profil.jpg",
+            "size": "medium",
             "caption": "",
             "ph_note": "photo de profil (la photo du jour 1)"
           }
@@ -267,7 +267,7 @@
         "t-rejoins": {
           "type": "text",
           "settings": {
-            "text": "<p>Plus de 15 000 hommes ont déjà commencé.</p>",
+            "text": "<p>Plus de 15 000 hommes ont déjà commencé.</p>",
             "style": "punch",
             "align": "center"
           }
@@ -632,7 +632,7 @@
         "t-offre": {
           "type": "text",
           "settings": {
-            "text": "<p>Livraison offerte en 48 h. On a tellement confiance en GUMFORCE qu'on te <strong>rembourse à 100 % si tu ne vois rien au bout de 90 jours.</strong></p>",
+            "text": "<p>Livraison offerte en 48 h. On a tellement confiance en GUMFORCE qu'on te <strong>rembourse à 100 % si tu ne vois rien au bout de 90 jours.</strong></p>",
             "style": "normal",
             "align": "center"
           }

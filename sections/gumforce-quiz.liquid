@@ -268,6 +268,7 @@
 
   #gfq-{{ sid }} .gfq-sub { color: var(--gfq-hd); font-size: 16.5px; line-height: 1.5; margin: -4px 0 14px; }
   #gfq-{{ sid }} .gfq-review--below { margin: 18px 0 4px; }
+  #gfq-{{ sid }}.gfq-thumbs .gfq-review img.gfq-av { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; }
   #gfq-{{ sid }} .gfq-review--below .gfq-review { margin: 0; }
   #gfq-{{ sid }} .gfq-kcards--q { grid-template-columns: 1fr; }
   #gfq-{{ sid }} .gfq-kcards--q .gfq-kv { font-family: var(--gfq-font); font-weight: 500; font-size: 15px; line-height: 1.5; color: var(--gfq-ink); }
@@ -283,7 +284,7 @@
   }
 </style>
 
-<section id="gfq-{{ sid }}"{% if result_flow == 'one_screen' %} class="gfq-flow-one"{% endif %}>
+<section id="gfq-{{ sid }}" class="{% if result_flow == 'one_screen' %}gfq-flow-one{% endif %}{% if s.review_thumbs %} gfq-thumbs{% endif %}">
   <div class="gfq-w">
 
     <div class="gfq-screen gfq-on" data-gfq-screen="landing">
@@ -297,7 +298,7 @@
       {%- if s.review1_text != blank -%}
         <div class="gfq-review">
           {%- if s.review1_avatar != blank -%}
-            <img class="gfq-av" src="{{ s.review1_avatar | image_url: width: 96, height: 96, crop: 'center' }}" alt="{{ s.review1_author | escape }}" width="44" height="44" loading="eager">
+            <img class="gfq-av" src="{{ s.review1_avatar | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ s.review1_author | escape }}" width="44" height="44" loading="eager">
           {%- else -%}
             <div class="gfq-av">{{ s.review1_text | slice: 2, 1 | upcase | default: 'K' }}.</div>
           {%- endif -%}
@@ -392,7 +393,7 @@
       {%- if s.review2_text != blank -%}
         <div class="gfq-review" style="margin:4px 0 10px">
           {%- if s.review2_avatar != blank -%}
-            <img class="gfq-av" src="{{ s.review2_avatar | image_url: width: 96, height: 96, crop: 'center' }}" alt="{{ s.review2_author | escape }}" width="44" height="44" loading="eager">
+            <img class="gfq-av" src="{{ s.review2_avatar | image_url: width: 160, height: 160, crop: 'center' }}" alt="{{ s.review2_author | escape }}" width="44" height="44" loading="eager">
           {%- else -%}
             <div class="gfq-av">{{ s.review2_text | slice: 2, 1 | upcase | default: 'T' }}.</div>
           {%- endif -%}
@@ -654,6 +655,7 @@
     { "type": "text", "id": "review1_text", "label": "Avis accueil (vide = masqué)", "default": "« Dès que j'ai vu le produit, j'ai voulu commander sans hésiter. »" },
     { "type": "text", "id": "review1_author", "label": "Auteur avis accueil", "default": "KEVIN · Avis Trustpilot vérifié" },
     { "type": "checkbox", "id": "review1_below", "label": "Avis accueil sous la question", "default": false },
+    { "type": "checkbox", "id": "review_thumbs", "label": "Photos des avis en vignette carrée (64 px)", "default": false },
     { "type": "checkbox", "id": "review1_trustpilot", "label": "Étoiles Trustpilot sur cet avis", "default": true },
     { "type": "image_picker", "id": "review1_avatar", "label": "Photo du client (optionnel)", "info": "Carrée de préférence. Vide = initiale." },
     { "type": "text", "id": "q1_hint", "label": "Aide sous la question 1", "default": "👆 Fais-le maintenant, ça prend 5 secondes." },
