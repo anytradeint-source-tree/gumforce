@@ -175,16 +175,69 @@
     max-width: calc(min(78vh, 680px) * {{ video_ar }});
     max-width: calc(min(78svh, 680px) * {{ video_ar }});
     margin-inline: auto;
-    background: #111;
+    background: rgb(var(--color-foreground-rgb) / 0.06);
   }
+  /* Pas de fond noir : avant la 1re image de la vidéo on montre l'affiche (img au-dessus),
+     retirée seulement quand une image de la vidéo est réellement affichée → plus de flash noir. */
   #gfit-{{ sid }} .gfit-video {
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: {{ video_ar }};
     object-fit: cover;
-    background: #111;
+    background: transparent;
     border-radius: var(--gfit-img-radius);
+  }
+  #gfit-{{ sid }} .gfit-image .gfit-poster {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    aspect-ratio: auto;
+    pointer-events: none;
+    transition: opacity .25s ease;
+  }
+  #gfit-{{ sid }} .gfit-image.gfit-has-frame .gfit-poster {
+    opacity: 0;
+  }
+  /* Bouton son, en haut à droite de la vidéo */
+  #gfit-{{ sid }} .gfit-sound {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(17 17 17 / 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgb(0 0 0 / 0.25);
+    -webkit-tap-highlight-color: transparent;
+  }
+  #gfit-{{ sid }} .gfit-sound:focus-visible {
+    outline: 2px solid #C5FE89;
+    outline-offset: 2px;
+  }
+  #gfit-{{ sid }} .gfit-sound svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+  }
+  #gfit-{{ sid }} .gfit-sound .gfit-ico-on { display: none; }
+  #gfit-{{ sid }} .gfit-sound[aria-pressed="true"] .gfit-ico-on { display: block; }
+  #gfit-{{ sid }} .gfit-sound[aria-pressed="true"] .gfit-ico-off { display: none; }
+  #gfit-{{ sid }} .gfit-image--video .gfit-badges {
+    right: 64px;
   }
   #gfit-{{ sid }} .gfit-badges {
     position: absolute;
@@ -495,6 +548,13 @@
             assign gv_720 = gv_mp4 | replace: '.HD-1080p-7.2Mbps-', '.HD-720p-4.5Mbps-'
           endif
           assign gv_label = video.alt | default: heading | strip_html | escape
+          if request.locale.iso_code == 'nl'
+            assign gv_snd_on = 'Geluid aanzetten'
+            assign gv_snd_off = 'Geluid uitzetten'
+          else
+            assign gv_snd_on = 'Activer le son'
+            assign gv_snd_off = 'Couper le son'
+          endif
         -%}
         <video
           class="gfit-video"
@@ -510,6 +570,32 @@
           {%- if gv_720 != blank %}<source src="{{ gv_720 }}" type="video/mp4">{% endif -%}
           {%- if gv_mp4 != blank %}<source src="{{ gv_mp4 }}" type="video/mp4">{% endif -%}
         </video>
+        {%- if video.preview_image -%}
+          <img
+            class="gfit-poster"
+            src="{{ video.preview_image | image_url: width: 720 }}"
+            srcset="{{ video.preview_image | image_url: width: 480 }} 480w, {{ video.preview_image | image_url: width: 720 }} 720w, {{ video.preview_image | image_url: width: 1080 }} 1080w"
+            sizes="(min-width: 768px) 420px, 90vw"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            width="{{ video.preview_image.width }}"
+            height="{{ video.preview_image.height }}"
+            data-gfit-poster
+          >
+        {%- endif -%}
+        <button
+          type="button"
+          class="gfit-sound"
+          aria-pressed="false"
+          aria-label="{{ gv_snd_on }}"
+          data-gfit-sound
+          data-label-on="{{ gv_snd_on }}"
+          data-label-off="{{ gv_snd_off }}"
+        >
+          <svg class="gfit-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>
+          <svg class="gfit-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.6 5.4a9.5 9.5 0 0 1 0 13.2"/></svg>
+        </button>
       {%- elsif image != blank -%}
         <img
           src="{{ image | image_url: width: 1200 }}"
@@ -608,18 +694,61 @@
   (function () {
     var v = root.querySelector('[data-gfit-video]');
     if (!v) return;
+    var box = v.parentNode;
+    var btn = root.querySelector('[data-gfit-sound]');
+    var onScreen = false;
+    /* Affiche retirée seulement quand une vraie image de la vidéo est peinte (pas sur 'play',
+       sinon Safari/iOS montre un écran noir entre l'affiche et la 1re image). */
+    function shown() { box.classList.add('gfit-has-frame'); }
+    function waitFrame() {
+      if (box.classList.contains('gfit-has-frame')) return;
+      if (v.requestVideoFrameCallback) { v.requestVideoFrameCallback(shown); return; }
+      var t = function () {
+        if (v.currentTime > 0.05) { v.removeEventListener('timeupdate', t); shown(); }
+      };
+      v.addEventListener('timeupdate', t);
+    }
+    v.addEventListener('playing', waitFrame);
+    /* ── Son : bouton en haut à droite. Au premier « activer », la vidéo repart du début. ── */
+    var unmutedOnce = false;
+    function setBtn() {
+      if (!btn) return;
+      var on = !v.muted;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? btn.getAttribute('data-label-off') : btn.getAttribute('data-label-on'));
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (v.muted) {
+          v.muted = false;
+          v.volume = 1;
+          if (!unmutedOnce) { unmutedOnce = true; try { v.currentTime = 0; } catch (e) {} }
+          var p = v.play();
+          if (p && p.catch) p.catch(function () { v.muted = true; setBtn(); });
+        } else {
+          v.muted = true;
+        }
+        setBtn();
+      });
+      v.addEventListener('volumechange', setBtn);
+    }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       v.controls = true; v.preload = 'metadata'; return;
     }
     v.muted = true;
+    setBtn();
     function play() {
       var p = v.play();
-      if (p && p.catch) p.catch(function () { v.controls = true; });
+      if (p && p.catch) p.catch(function () {
+        /* Lecture auto refusée (ex. mode économie d'énergie iOS) : commandes natives. */
+        if (onScreen) v.controls = true;
+      });
     }
-    if (!('IntersectionObserver' in window)) { play(); return; }
+    if (!('IntersectionObserver' in window)) { onScreen = true; play(); return; }
     new IntersectionObserver(function (es) {
       for (var i = 0; i < es.length; i++) {
-        if (es[i].isIntersecting) play(); else if (!v.paused) v.pause();
+        onScreen = es[i].isIntersecting;
+        if (onScreen) play(); else if (!v.paused) v.pause();
       }
     }, { rootMargin: '200px 0px' }).observe(v);
   })();
