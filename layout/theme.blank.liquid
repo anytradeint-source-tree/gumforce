@@ -17,6 +17,7 @@
   lang="{{ request.locale.iso_code }}"
 >
   <head>
+    {%- render 'gf-pq-redirect' -%}
     <meta name="theme-color" content="#ffffff">
 
     <link rel="icon" type="image/png" sizes="96x96" href="{{ 'favicon-96.png' | asset_url }}">
