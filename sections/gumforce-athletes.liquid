@@ -1,0 +1,184 @@
+{% comment %}
+  ============================================================================
+  GUMFORCE Athlètes — BANDEAU VIDÉO QUI DÉFILE
+  ----------------------------------------------------------------------------
+  Bande noire arrondie (même largeur et mêmes arrondis que la mosaïque des
+  chiffres) avec des cartes vidéo : sport en lime, accroche en Oswald, @.
+  • Défilement continu : deux groupes identiques, animation CSS translate3d
+    (composée par la carte graphique), durée = largeur réelle / vitesse,
+    donc pas de saut à la boucle.
+  • Les vidéos ne se chargent et ne jouent que près de l'écran ; chacune
+    démarre au moment choisi (« Départ ») puis tourne en boucle entière.
+  • Pas de flou ni de masque sur les cartes en mouvement (fluidité).
+  ============================================================================
+{% endcomment %}
+
+{%- liquid
+  assign sid = section.id
+  assign s = section.settings
+  assign speed = s.speed | default: 38
+  assign pad_top = s.padding_top | default: 28
+  assign pad_bottom = s.padding_bottom | default: 0
+  assign pad_top_m = s.padding_top_mobile | default: 20
+  assign pad_bottom_m = s.padding_bottom_mobile | default: 0
+-%}
+
+{%- if section.blocks.size > 0 -%}
+<style>
+  #gfat-{{ sid }} {
+    --gfat-cw: 220px; --gfat-ch: 366px; --gfat-gap: 14px; --gfat-radius: 28px;
+    --gfat-lime: #c5fe89; --gfat-ink: #121212;
+    --gfat-head: var(--font-heading--family, 'Oswald', 'Arial Narrow', sans-serif);
+    --gfat-body: var(--font-body--family, 'Manrope', -apple-system, sans-serif);
+    box-sizing: content-box;
+    max-width: {{ s.content_max | default: 1380 }}px;
+    margin: 0 auto;
+    padding: {{ pad_top }}px 40px {{ pad_bottom }}px;
+    font-family: var(--gfat-body);
+  }
+  #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 20px 0; overflow: hidden; contain: paint; }
+  #gfat-{{ sid }} .gfat-vp { overflow: hidden; }
+  #gfat-{{ sid }} .gfat-track {
+    display: flex; width: max-content;
+    will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden;
+    animation: gfat-marquee-{{ sid }} var(--gfat-dur, 90s) linear infinite;
+  }
+  #gfat-{{ sid }} .gfat-track.is-paused { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) { #gfat-{{ sid }} .gfat-vp:hover .gfat-track { animation-play-state: paused; } }
+  @keyframes gfat-marquee-{{ sid }} { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+  #gfat-{{ sid }} .gfat-group { display: flex; gap: var(--gfat-gap); padding-left: var(--gfat-gap); flex: none; }
+  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 20px; overflow: hidden; background: #1d1f22; contain: layout paint style; }
+  #gfat-{{ sid }} .gfat-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 52%, rgba(18,18,18,.6) 74%, rgba(18,18,18,.95) 100%); pointer-events: none; }
+  #gfat-{{ sid }} .gfat-txt { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
+  #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
+  #gfat-{{ sid }} .gfat-title { font-family: var(--gfat-head); font-weight: 600; font-size: 25px; line-height: 1.02; text-transform: uppercase; color: #fff; text-wrap: balance; margin: 0; }
+  #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 13px; color: rgba(255,255,255,.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 749px) {
+    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 180px; --gfat-ch: 300px; --gfat-gap: 10px; --gfat-radius: 20px; }
+    #gfat-{{ sid }} .gfat-band { padding: 14px 0; }
+    #gfat-{{ sid }} .gfat-card { border-radius: 16px; }
+    #gfat-{{ sid }} .gfat-txt { left: 12px; right: 12px; bottom: 12px; }
+    #gfat-{{ sid }} .gfat-sport { font-size: 11px; }
+    #gfat-{{ sid }} .gfat-title { font-size: 21px; }
+    #gfat-{{ sid }} .gfat-handle { font-size: 11.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #gfat-{{ sid }} .gfat-track { animation: none; }
+    #gfat-{{ sid }} .gfat-vp { overflow-x: auto; }
+    #gfat-{{ sid }} .gfat-group[aria-hidden="true"] { display: none; }
+  }
+</style>
+
+<section id="gfat-{{ sid }}" class="gfat" aria-label="{{ s.aria_label | default: 'Sportifs qui utilisent GUMFORCE' | escape }}" data-speed="{{ speed }}">
+  <div class="gfat-band">
+    <div class="gfat-vp">
+      <div class="gfat-track">
+        {%- for pass in (1..2) -%}
+          <div class="gfat-group"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+            {%- for block in section.blocks -%}
+              {%- assign b = block.settings -%}
+              <div class="gfat-card"{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                <video muted playsinline webkit-playsinline loop preload="none"
+                  {% if b.poster %}poster="{{ b.poster | image_url: width: 480 }}"{% endif %}
+                  data-src="{{ b.video_url | escape }}"
+                  data-start="{{ b.start | default: 0 }}"></video>
+                <div class="gfat-fade"></div>
+                <div class="gfat-txt">
+                  {%- if b.sport != blank -%}<span class="gfat-sport">{{ b.sport }}</span>{%- endif -%}
+                  {%- if b.title != blank -%}<span class="gfat-title">{{ b.title }}</span>{%- endif -%}
+                  {%- if b.handle != blank -%}<span class="gfat-handle">@{{ b.handle | remove_first: '@' }}</span>{%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.getElementById('gfat-{{ sid }}');
+  if (!root || root.dataset.ready) return;
+  root.dataset.ready = '1';
+  var track = root.querySelector('.gfat-track');
+  var group = root.querySelector('.gfat-group');
+  var speed = parseFloat(root.dataset.speed) || 38;
+
+  // Durée calée sur la largeur réelle d'un groupe : la boucle retombe pile sur le groupe jumeau.
+  function setDuration() {
+    var w = group.getBoundingClientRect().width;
+    if (w > 0) track.style.setProperty('--gfat-dur', (w / speed).toFixed(2) + 's');
+  }
+  setDuration();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setDuration, 150); });
+
+  var vids = root.querySelectorAll('video');
+  function load(v) {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = '1';
+    v.muted = true; v.defaultMuted = true;
+    var start = parseFloat(v.dataset.start) || 0;
+    if (start > 0) {
+      v.addEventListener('loadedmetadata', function once() {
+        v.removeEventListener('loadedmetadata', once);
+        try { v.currentTime = start; } catch (e) {}
+      });
+    }
+    v.preload = 'auto';
+    v.src = v.dataset.src;
+  }
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { load(v); if (v.paused) play(v); }
+        else if (!v.paused) v.pause();
+      });
+    }, { root: null, rootMargin: '200px 360px 200px 360px', threshold: 0 });
+    vids.forEach(function (v) { io.observe(v); });
+  } else {
+    vids.forEach(function (v) { load(v); play(v); });
+  }
+
+  document.addEventListener('visibilitychange', function () { track.classList.toggle('is-paused', document.hidden); });
+})();
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "GF Athlètes (vidéos)",
+  "tag": "div",
+  "class": "gfat-section",
+  "settings": [
+    { "type": "text", "id": "aria_label", "label": "Libellé accessibilité", "default": "Sportifs qui utilisent GUMFORCE" },
+    { "type": "range", "id": "speed", "label": "Vitesse de défilement", "min": 10, "max": 100, "step": 2, "unit": "px", "default": 38, "info": "Pixels par seconde" },
+    { "type": "range", "id": "content_max", "label": "Largeur max", "min": 900, "max": 1600, "step": 20, "unit": "px", "default": 1380 },
+    { "type": "header", "content": "Espacements" },
+    { "type": "range", "id": "padding_top", "label": "Haut (desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 28 },
+    { "type": "range", "id": "padding_bottom", "label": "Bas (desktop)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Haut (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 20 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bas (mobile)", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "athlete",
+      "name": "Athlète",
+      "settings": [
+        { "type": "text", "id": "handle", "label": "Instagram (sans @)" },
+        { "type": "text", "id": "sport", "label": "Sport (petit, en lime)" },
+        { "type": "text", "id": "title", "label": "Accroche (en gros)" },
+        { "type": "text", "id": "video_url", "label": "URL de la vidéo (.mp4, Fichiers Shopify)" },
+        { "type": "image_picker", "id": "poster", "label": "Image d'attente (moment avec le sachet)" },
+        { "type": "text", "id": "start", "label": "Départ de la vidéo (secondes)", "default": "0", "info": "Moment où il tient le sachet. La vidéo n'est pas coupée : elle part de là puis tourne en boucle entière." }
+      ]
+    }
+  ],
+  "presets": [ { "name": "GF Athlètes (vidéos)" } ]
+}
+{% endschema %}
