@@ -49,16 +49,14 @@
   }
   #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 14px 0; overflow: hidden; contain: paint; }
   #gfat-{{ sid }} .gfat-vp { overflow: hidden; }
-  #gfat-{{ sid }} .gfat-track {
-    display: flex; width: max-content;
-    will-change: transform; transform: translate3d(0,0,0); backface-visibility: hidden;
-    animation: gfat-marquee-{{ sid }} var(--gfat-dur, 90s) linear infinite;
-  }
-  #gfat-{{ sid }} .gfat-track.is-paused { animation-play-state: paused; }
-  @media (hover: hover) and (pointer: fine) { #gfat-{{ sid }} .gfat-vp:hover .gfat-track { animation-play-state: paused; } }
-  @keyframes gfat-marquee-{{ sid }} { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
+  #gfat-{{ sid }} .gfat-track { display: flex; width: max-content; }
   #gfat-{{ sid }} .gfat-group { display: flex; gap: var(--gfat-gap); padding-left: var(--gfat-gap); flex: none; }
-  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22; contain: layout paint style; }
+  /* Défilement : chaque carte avance seule et ne repasse au bout de la file qu'une fois sortie du cadre
+     (aucun saut visible, donc aucun flash à la boucle). */
+  #gfat-{{ sid }} .gfat-track.is-js { display: block; position: relative; width: auto; height: var(--gfat-ch); }
+  #gfat-{{ sid }} .gfat-track.is-js .gfat-group { display: contents; }
+  #gfat-{{ sid }} .gfat-track.is-js .gfat-card { position: absolute; left: 0; top: 0; will-change: transform; backface-visibility: hidden; }
+  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22 center / cover no-repeat; contain: layout paint style; }
   #gfat-{{ sid }} .gfat-card video, #gfat-{{ sid }} .gfat-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,.6) 72%, rgba(18,18,18,.95) 100%); pointer-events: none; }
   #gfat-{{ sid }} .gfat-txt { position: absolute; left: 11px; right: 11px; bottom: 11px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
@@ -75,7 +73,6 @@
     #gfat-{{ sid }} .gfat-handle { font-size: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    #gfat-{{ sid }} .gfat-track { animation: none; }
     #gfat-{{ sid }} .gfat-vp { overflow-x: auto; }
     #gfat-{{ sid }} .gfat-group[aria-hidden="true"] { display: none; }
   }
@@ -132,17 +129,52 @@
   var lite = !!c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || '') ||
              (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  // Durée calée sur la largeur réelle d'un groupe : la boucle retombe pile sur le groupe jumeau.
-  function setDuration() {
-    var w = group.getBoundingClientRect().width;
-    if (w > 0) track.style.setProperty('--gfat-dur', (w / speed).toFixed(2) + 's');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Défilement continu (Web Animations, exécuté par la carte graphique) : chaque carte traverse
+  // la file puis réapparaît à droite hors du cadre. Rien ne saute à l'écran.
+  var cards = Array.prototype.slice.call(root.querySelectorAll('.gfat-card'));
+  var vp = root.querySelector('.gfat-vp');
+  var anims = [], paused = false, hover = false, offscreen = false;
+  function build() {
+    anims.forEach(function (a) { a.cancel(); }); anims = [];
+    if (reduce || !cards.length || !cards[0].animate) { track.classList.remove('is-js'); return; }
+    var gap = parseFloat(getComputedStyle(root).getPropertyValue('--gfat-gap')) || 10;
+    var cw = cards[0].getBoundingClientRect().width;
+    var step = cw + gap, n = cards.length, total = n * step;
+    if (!cw || total < vp.getBoundingClientRect().width + step) { track.classList.remove('is-js'); return; }
+    track.classList.add('is-js');
+    var dur = total / speed * 1000;
+    cards.forEach(function (c, i) {
+      anims.push(c.animate(
+        [{ transform: 'translate3d(' + (total - step + gap) + 'px,0,0)' }, { transform: 'translate3d(' + (gap - step) + 'px,0,0)' }],
+        { duration: dur, iterations: Infinity, easing: 'linear', iterationStart: (n - 1 - i) / n }
+      ));
+    });
+    sync();
   }
-  setDuration();
-  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setDuration, 150); });
+  function sync() {
+    var stop = hover || offscreen || document.hidden;
+    if (stop === paused && anims.length && anims[0].playState === (stop ? 'paused' : 'running')) return;
+    paused = stop;
+    anims.forEach(function (a) { stop ? a.pause() : a.play(); });
+  }
+  build();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 200); });
+  if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    vp.addEventListener('mouseenter', function () { hover = true; sync(); });
+    vp.addEventListener('mouseleave', function () { hover = false; sync(); });
+  }
+  document.addEventListener('visibilitychange', sync);
 
   var imgs = Array.prototype.slice.call(root.querySelectorAll('img[data-src]'));
   function posters() {
-    vids.forEach(function (v) { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; });
+    vids.forEach(function (v) {
+      if (v.dataset.poster && !v.poster) {
+        v.poster = v.dataset.poster;
+        v.parentNode.style.backgroundImage = 'url("' + v.dataset.poster + '")'; // derrière la vidéo : jamais de noir
+      }
+    });
     imgs.forEach(function (i) { if (!i.getAttribute('src')) { i.srcset = i.dataset.srcset; i.src = i.dataset.src; } });
   }
   // File d'attente : une seule vidéo démarre à la fois (étale le travail du navigateur, pas d'à-coup).
@@ -181,7 +213,7 @@
   }, { rootMargin: '600px 0px' });
   near.observe(root);
   var seen = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { track.classList.toggle('is-paused', !e.isIntersecting || document.hidden); });
+    es.forEach(function (e) { offscreen = !e.isIntersecting; sync(); });
   }, { rootMargin: '100px 0px' });
   seen.observe(root);
 
@@ -202,7 +234,7 @@
   vids.forEach(function (v) { pre.observe(v); vis.observe(v); });
 
   document.addEventListener('visibilitychange', function () {
-    if (document.hidden) { track.classList.add('is-paused'); vids.forEach(function (v) { if (!v.paused) v.pause(); }); }
+    if (document.hidden) vids.forEach(function (v) { if (!v.paused) v.pause(); });
   });
 })();
 </script>
