@@ -122,9 +122,14 @@
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setDuration, 150); });
 
   function posters() { vids.forEach(function (v) { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; }); }
-  function load(v) {
-    if (v.dataset.loaded) return;
-    v.dataset.loaded = '1';
+  // File d'attente : une seule vidéo démarre à la fois (étale le travail du navigateur, pas d'à-coup).
+  var queue = [], busy = false;
+  function next() {
+    if (busy || !queue.length) return;
+    var v = queue.shift(); busy = true;
+    var done = function () { v.removeEventListener('loadeddata', done); clearTimeout(to); busy = false; setTimeout(next, 120); };
+    var to = setTimeout(done, 1500);
+    v.addEventListener('loadeddata', done);
     v.muted = true; v.defaultMuted = true;
     var start = parseFloat(v.dataset.start) || 0;
     if (start > 0) {
@@ -135,6 +140,12 @@
     }
     v.preload = 'auto';
     v.src = v.dataset.src;
+    if (v.dataset.want) play(v);
+  }
+  function load(v) {
+    if (v.dataset.loaded) return;
+    v.dataset.loaded = '1';
+    queue.push(v); next();
   }
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
@@ -156,13 +167,13 @@
   // 2) Une vidéo se télécharge juste avant d'entrer à l'écran, et ne joue que visible.
   var pre = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { load(e.target); pre.unobserve(e.target); } });
-  }, { rootMargin: '150px 200px' });
+  }, { rootMargin: '600px 200px' });
   // Lecture seulement si la carte est visible à 60 % ou plus : ~2 vidéos décodées à la fois sur mobile.
   var vis = new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       var v = e.target;
-      if (e.isIntersecting && e.intersectionRatio >= 0.6) { load(v); if (v.paused) play(v); }
-      else if (!v.paused) v.pause();
+      if (e.isIntersecting && e.intersectionRatio >= 0.6) { v.dataset.want = '1'; load(v); if (v.src && v.paused) play(v); }
+      else { delete v.dataset.want; if (!v.paused) v.pause(); }
     });
   }, { rootMargin: '0px', threshold: [0, 0.6] });
   vids.forEach(function (v) { pre.observe(v); vis.observe(v); });
