@@ -21,12 +21,23 @@
   assign pad_bottom = s.padding_bottom | default: 0
   assign pad_top_m = s.padding_top_mobile | default: 20
   assign pad_bottom_m = s.padding_bottom_mobile | default: 0
+  assign mode = s.media | default: 'video'
+  case s.ratio
+    when '4-5'
+      assign ratio = '1.25'
+    when '3-4'
+      assign ratio = '1.3333'
+    when '1-1'
+      assign ratio = '1'
+    else
+      assign ratio = '1.6667'
+  endcase
 -%}
 
 {%- if section.blocks.size > 0 -%}
 <style>
   #gfat-{{ sid }} {
-    --gfat-cw: 168px; --gfat-ch: 280px; --gfat-gap: 10px; --gfat-radius: 28px;
+    --gfat-cw: 168px; --gfat-ch: calc(var(--gfat-cw) * {{ ratio }}); --gfat-gap: 10px; --gfat-radius: 28px;
     --gfat-lime: #c5fe89; --gfat-ink: #121212;
     --gfat-head: var(--font-heading--family, 'Oswald', 'Arial Narrow', sans-serif);
     --gfat-body: var(--font-body--family, 'Manrope', -apple-system, sans-serif);
@@ -48,14 +59,14 @@
   @keyframes gfat-marquee-{{ sid }} { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
   #gfat-{{ sid }} .gfat-group { display: flex; gap: var(--gfat-gap); padding-left: var(--gfat-gap); flex: none; }
   #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22; contain: layout paint style; }
-  #gfat-{{ sid }} .gfat-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #gfat-{{ sid }} .gfat-card video, #gfat-{{ sid }} .gfat-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,.6) 72%, rgba(18,18,18,.95) 100%); pointer-events: none; }
   #gfat-{{ sid }} .gfat-txt { position: absolute; left: 11px; right: 11px; bottom: 11px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
   #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
   #gfat-{{ sid }} .gfat-title { font-family: var(--gfat-head); font-weight: 600; font-size: 19px; line-height: 1.02; text-transform: uppercase; color: #fff; text-wrap: balance; margin: 0; }
   #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 11px; color: rgba(255,255,255,.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 749px) {
-    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 132px; --gfat-ch: 220px; --gfat-gap: 8px; --gfat-radius: 20px; }
+    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 132px; --gfat-gap: 8px; --gfat-radius: 20px; }
     #gfat-{{ sid }} .gfat-band { padding: 10px 0; }
     #gfat-{{ sid }} .gfat-card { border-radius: 12px; }
     #gfat-{{ sid }} .gfat-txt { left: 9px; right: 9px; bottom: 9px; gap: 2px; }
@@ -79,10 +90,18 @@
             {%- for block in section.blocks -%}
               {%- assign b = block.settings -%}
               <div class="gfat-card"{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
-                <video muted playsinline webkit-playsinline loop preload="none"
+{%- if mode == 'photo' and b.photo != blank -%}
+                  <img alt="{{ b.handle | escape }}" width="336" height="420" decoding="async"
+                    data-src="{{ b.photo | image_url: width: 336 }}"
+                    data-srcset="{{ b.photo | image_url: width: 220 }} 220w, {{ b.photo | image_url: width: 336 }} 336w, {{ b.photo | image_url: width: 480 }} 480w"
+                    sizes="(max-width: 749px) 132px, 168px"
+                    style="object-position: {{ b.photo_pos | default: '50% 30%' }}">
+                {%- else -%}
+                                <video muted playsinline webkit-playsinline loop preload="none"
                   {% if b.poster %}data-poster="{{ b.poster | image_url: width: 300 }}"{% endif %}
                   data-src="{{ b.video_url | escape }}"
                   data-start="{{ b.start | default: 0 }}"></video>
+                {%- endif -%}
                 <div class="gfat-fade"></div>
                 <div class="gfat-txt">
                   {%- if b.sport != blank -%}<span class="gfat-sport">{{ b.sport }}</span>{%- endif -%}
@@ -121,7 +140,11 @@
   setDuration();
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setDuration, 150); });
 
-  function posters() { vids.forEach(function (v) { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; }); }
+  var imgs = Array.prototype.slice.call(root.querySelectorAll('img[data-src]'));
+  function posters() {
+    vids.forEach(function (v) { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; });
+    imgs.forEach(function (i) { if (!i.getAttribute('src')) { i.srcset = i.dataset.srcset; i.src = i.dataset.src; } });
+  }
   // File d'attente : une seule vidéo démarre à la fois (étale le travail du navigateur, pas d'à-coup).
   var queue = [], busy = false;
   function next() {
@@ -192,6 +215,8 @@
   "class": "gfat-section",
   "settings": [
     { "type": "text", "id": "aria_label", "label": "Libellé accessibilité", "default": "Sportifs qui utilisent GUMFORCE" },
+    { "type": "select", "id": "media", "label": "Contenu des cartes", "options": [ { "value": "video", "label": "Vidéos" }, { "value": "photo", "label": "Photos" } ], "default": "video" },
+    { "type": "select", "id": "ratio", "label": "Format des cartes", "options": [ { "value": "9-16", "label": "Vertical 3:5" }, { "value": "3-4", "label": "3:4" }, { "value": "4-5", "label": "4:5" }, { "value": "1-1", "label": "Carré" } ], "default": "9-16" },
     { "type": "range", "id": "speed", "label": "Vitesse de défilement", "min": 10, "max": 100, "step": 2, "unit": "px", "default": 38, "info": "Pixels par seconde" },
     { "type": "range", "id": "content_max", "label": "Largeur max", "min": 900, "max": 1600, "step": 20, "unit": "px", "default": 1380 },
     { "type": "header", "content": "Espacements" },
@@ -209,6 +234,8 @@
         { "type": "text", "id": "sport", "label": "Sport (petit, en lime)" },
         { "type": "text", "id": "title", "label": "Accroche (en gros)" },
         { "type": "text", "id": "video_url", "label": "URL de la vidéo (.mp4, Fichiers Shopify)" },
+        { "type": "image_picker", "id": "photo", "label": "Photo (mode Photos)" },
+        { "type": "text", "id": "photo_pos", "label": "Cadrage de la photo", "default": "50% 30%", "info": "Position horizontale puis verticale, ex. 50% 30%" },
         { "type": "image_picker", "id": "poster", "label": "Image d'attente (moment avec le sachet)" },
         { "type": "text", "id": "start", "label": "Départ de la vidéo (secondes)", "default": "0", "info": "Moment où il tient le sachet. La vidéo n'est pas coupée : elle part de là puis tourne en boucle entière." }
       ]
