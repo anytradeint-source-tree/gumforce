@@ -48,6 +48,8 @@
 <script>
   (function () {
     var root = {{ routes.root_url | remove_last: '/' | json }};
+    // liens masqués par le style ci-dessus : on ne les réécrit pas (sinon ils réapparaîtraient)
+    var HID = '.menu-list__list-item, .menu-drawer__list-item, .menu-drawer__list-item--flat, .gff-menu-list li, .predictive-search-results__card--product';
     function to(href) {
       var u = new URL(href, location.href);
       var m = u.pathname.match(/\/products\/([^\/?#]*pasteque[^\/?#]*)/);
@@ -66,6 +68,7 @@
     {%- endif %}
     function fix() {
       document.querySelectorAll('a[href*="pasteque"]').forEach(function (a) {
+        if (a.closest(HID)) return;
         try { var n = to(a.getAttribute('href')); if (n) a.setAttribute('href', n); } catch (e) {}
       });
     }
