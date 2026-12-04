@@ -26,7 +26,7 @@
 {%- if section.blocks.size > 0 -%}
 <style>
   #gfat-{{ sid }} {
-    --gfat-cw: 220px; --gfat-ch: 366px; --gfat-gap: 14px; --gfat-radius: 28px;
+    --gfat-cw: 168px; --gfat-ch: 280px; --gfat-gap: 10px; --gfat-radius: 28px;
     --gfat-lime: #c5fe89; --gfat-ink: #121212;
     --gfat-head: var(--font-heading--family, 'Oswald', 'Arial Narrow', sans-serif);
     --gfat-body: var(--font-body--family, 'Manrope', -apple-system, sans-serif);
@@ -36,7 +36,7 @@
     padding: {{ pad_top }}px 40px {{ pad_bottom }}px;
     font-family: var(--gfat-body);
   }
-  #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 20px 0; overflow: hidden; contain: paint; }
+  #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 14px 0; overflow: hidden; contain: paint; }
   #gfat-{{ sid }} .gfat-vp { overflow: hidden; }
   #gfat-{{ sid }} .gfat-track {
     display: flex; width: max-content;
@@ -47,21 +47,21 @@
   @media (hover: hover) and (pointer: fine) { #gfat-{{ sid }} .gfat-vp:hover .gfat-track { animation-play-state: paused; } }
   @keyframes gfat-marquee-{{ sid }} { from { transform: translate3d(0,0,0); } to { transform: translate3d(-50%,0,0); } }
   #gfat-{{ sid }} .gfat-group { display: flex; gap: var(--gfat-gap); padding-left: var(--gfat-gap); flex: none; }
-  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 20px; overflow: hidden; background: #1d1f22; contain: layout paint style; }
+  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22; contain: layout paint style; }
   #gfat-{{ sid }} .gfat-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-  #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 52%, rgba(18,18,18,.6) 74%, rgba(18,18,18,.95) 100%); pointer-events: none; }
-  #gfat-{{ sid }} .gfat-txt { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-direction: column; gap: 4px; pointer-events: none; }
-  #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
-  #gfat-{{ sid }} .gfat-title { font-family: var(--gfat-head); font-weight: 600; font-size: 25px; line-height: 1.02; text-transform: uppercase; color: #fff; text-wrap: balance; margin: 0; }
-  #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 13px; color: rgba(255,255,255,.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,.6) 72%, rgba(18,18,18,.95) 100%); pointer-events: none; }
+  #gfat-{{ sid }} .gfat-txt { position: absolute; left: 11px; right: 11px; bottom: 11px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
+  #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
+  #gfat-{{ sid }} .gfat-title { font-family: var(--gfat-head); font-weight: 600; font-size: 19px; line-height: 1.02; text-transform: uppercase; color: #fff; text-wrap: balance; margin: 0; }
+  #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 11px; color: rgba(255,255,255,.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 749px) {
-    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 180px; --gfat-ch: 300px; --gfat-gap: 10px; --gfat-radius: 20px; }
-    #gfat-{{ sid }} .gfat-band { padding: 14px 0; }
-    #gfat-{{ sid }} .gfat-card { border-radius: 16px; }
-    #gfat-{{ sid }} .gfat-txt { left: 12px; right: 12px; bottom: 12px; }
-    #gfat-{{ sid }} .gfat-sport { font-size: 11px; }
-    #gfat-{{ sid }} .gfat-title { font-size: 21px; }
-    #gfat-{{ sid }} .gfat-handle { font-size: 11.5px; }
+    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 132px; --gfat-ch: 220px; --gfat-gap: 8px; --gfat-radius: 20px; }
+    #gfat-{{ sid }} .gfat-band { padding: 10px 0; }
+    #gfat-{{ sid }} .gfat-card { border-radius: 12px; }
+    #gfat-{{ sid }} .gfat-txt { left: 9px; right: 9px; bottom: 9px; gap: 2px; }
+    #gfat-{{ sid }} .gfat-sport { font-size: 9.5px; }
+    #gfat-{{ sid }} .gfat-title { font-size: 16px; }
+    #gfat-{{ sid }} .gfat-handle { font-size: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #gfat-{{ sid }} .gfat-track { animation: none; }
@@ -80,7 +80,7 @@
               {%- assign b = block.settings -%}
               <div class="gfat-card"{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
                 <video muted playsinline webkit-playsinline loop preload="none"
-                  {% if b.poster %}poster="{{ b.poster | image_url: width: 480 }}"{% endif %}
+                  {% if b.poster %}data-poster="{{ b.poster | image_url: width: 300 }}"{% endif %}
                   data-src="{{ b.video_url | escape }}"
                   data-start="{{ b.start | default: 0 }}"></video>
                 <div class="gfat-fade"></div>
@@ -106,6 +106,12 @@
   var track = root.querySelector('.gfat-track');
   var group = root.querySelector('.gfat-group');
   var speed = parseFloat(root.dataset.speed) || 38;
+  var vids = Array.prototype.slice.call(root.querySelectorAll('video'));
+
+  // Connexion lente ou économie de données : images seulement, aucune vidéo.
+  var c = navigator.connection || {};
+  var lite = !!c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || '') ||
+             (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // Durée calée sur la largeur réelle d'un groupe : la boucle retombe pile sur le groupe jumeau.
   function setDuration() {
@@ -115,7 +121,7 @@
   setDuration();
   var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(setDuration, 150); });
 
-  var vids = root.querySelectorAll('video');
+  function posters() { vids.forEach(function (v) { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; }); }
   function load(v) {
     if (v.dataset.loaded) return;
     v.dataset.loaded = '1';
@@ -132,20 +138,37 @@
   }
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { load(v); if (v.paused) play(v); }
-        else if (!v.paused) v.pause();
-      });
-    }, { root: null, rootMargin: '200px 360px 200px 360px', threshold: 0 });
-    vids.forEach(function (v) { io.observe(v); });
-  } else {
-    vids.forEach(function (v) { load(v); play(v); });
-  }
+  if (!('IntersectionObserver' in window)) { posters(); return; }
 
-  document.addEventListener('visibilitychange', function () { track.classList.toggle('is-paused', document.hidden); });
+  // 1) Rien n'est chargé tant que le bandeau n'approche pas de l'écran (images d'attente à ~600 px).
+  //    Hors écran, le défilement se met en pause (batterie).
+  var near = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) posters(); });
+  }, { rootMargin: '600px 0px' });
+  near.observe(root);
+  var seen = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { track.classList.toggle('is-paused', !e.isIntersecting || document.hidden); });
+  }, { rootMargin: '100px 0px' });
+  seen.observe(root);
+
+  if (lite) return;
+
+  // 2) Une vidéo se télécharge juste avant d'entrer à l'écran, et ne joue que visible.
+  var pre = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { load(e.target); pre.unobserve(e.target); } });
+  }, { rootMargin: '150px 200px' });
+  var vis = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      var v = e.target;
+      if (e.isIntersecting) { load(v); if (v.paused) play(v); }
+      else if (!v.paused) v.pause();
+    });
+  }, { rootMargin: '0px' });
+  vids.forEach(function (v) { pre.observe(v); vis.observe(v); });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { track.classList.add('is-paused'); vids.forEach(function (v) { if (!v.paused) v.pause(); }); }
+  });
 })();
 </script>
 {%- endif -%}
