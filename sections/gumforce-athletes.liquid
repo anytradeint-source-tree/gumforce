@@ -57,12 +57,14 @@
   #gfat-{{ sid }} .gfat-track.is-js .gfat-group { display: contents; }
   #gfat-{{ sid }} .gfat-track.is-js .gfat-card { position: absolute; left: 0; top: 0; }
   #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22; }
-  #gfat-{{ sid }} .gfat-card video, #gfat-{{ sid }} .gfat-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #gfat-{{ sid }} .gfat-card > video, #gfat-{{ sid }} .gfat-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,.6) 72%, rgba(18,18,18,.95) 100%); pointer-events: none; }
   #gfat-{{ sid }} .gfat-txt { position: absolute; left: 11px; right: 11px; bottom: 11px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
   #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
   #gfat-{{ sid }} .gfat-title { font-family: var(--gfat-head); font-weight: 600; font-size: 19px; line-height: 1.02; text-transform: uppercase; color: #fff; text-wrap: balance; margin: 0; }
-  #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 11px; color: rgba(255,255,255,.74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 11px; color: rgba(255,255,255,.86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  #gfat-{{ sid }} .gfat-who { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 3px; }
+  #gfat-{{ sid }} .gfat-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; background: #2a2c30; box-shadow: 0 0 0 1.5px #fff; }
   @media (max-width: 749px) {
     #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 132px; --gfat-gap: 8px; --gfat-radius: 20px; }
     #gfat-{{ sid }} .gfat-band { padding: 10px 0; }
@@ -71,6 +73,8 @@
     #gfat-{{ sid }} .gfat-sport { font-size: 9.5px; }
     #gfat-{{ sid }} .gfat-title { font-size: 16px; }
     #gfat-{{ sid }} .gfat-handle { font-size: 10px; }
+    #gfat-{{ sid }} .gfat-av { width: 20px; height: 20px; }
+    #gfat-{{ sid }} .gfat-who { gap: 5px; margin-top: 2px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #gfat-{{ sid }} .gfat-vp { overflow-x: auto; }
@@ -104,7 +108,12 @@
                 <div class="gfat-txt">
                   {%- if b.sport != blank -%}<span class="gfat-sport">{{ b.sport }}</span>{%- endif -%}
                   {%- if b.title != blank -%}<span class="gfat-title">{{ b.title }}</span>{%- endif -%}
-                  {%- if b.handle != blank -%}<span class="gfat-handle">@{{ b.handle | remove_first: '@' }}</span>{%- endif -%}
+                  {%- if b.handle != blank -%}
+                    <span class="gfat-who">
+                      {%- if b.avatar -%}<img class="gfat-av" alt="" width="48" height="48" decoding="sync" data-src="{{ b.avatar | image_url: width: 96, height: 96, crop: 'center' }}">{%- endif -%}
+                      <span class="gfat-handle">@{{ b.handle | remove_first: '@' }}</span>
+                    </span>
+                  {%- endif -%}
                 </div>
               </div>
             {%- endfor -%}
@@ -212,7 +221,7 @@
   //    Hors écran, le défilement se met en pause (batterie).
   var near = new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) posters(); });
-  }, { rootMargin: '600px 0px' });
+  }, { rootMargin: '1200px 0px' });
   near.observe(root);
   var seen = new IntersectionObserver(function (es) {
     es.forEach(function (e) { offscreen = !e.isIntersecting; sync(); });
@@ -268,6 +277,7 @@
         { "type": "text", "id": "sport", "label": "Sport (petit, en lime)" },
         { "type": "text", "id": "title", "label": "Accroche (en gros)" },
         { "type": "text", "id": "video_url", "label": "URL de la vidéo (.mp4, Fichiers Shopify)" },
+        { "type": "image_picker", "id": "avatar", "label": "Photo de profil (ronde, à côté du @)" },
         { "type": "image_picker", "id": "photo", "label": "Photo (mode Photos)" },
         { "type": "text", "id": "photo_pos", "label": "Cadrage de la photo", "default": "50% 30%", "info": "Position horizontale puis verticale, ex. 50% 30%" },
         { "type": "image_picker", "id": "poster", "label": "Image d'attente (moment avec le sachet)" },
