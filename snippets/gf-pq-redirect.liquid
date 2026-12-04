@@ -1,27 +1,33 @@
 {%- comment -%}
-  GUMFORCE — hors des pays de la pastèque (snippets/gf-pq-off), une page
-  produit pastèque renvoie tout de suite vers la même page en menthe :
-  /products/pasteque?view=gumforce-pasteque-femme → /products/gumforce?view=gumforce-femme,
-  pasteque-gta6 → gumforce-gta6. Les autres paramètres (utm…) sont gardés.
-  Marche aussi si la pastèque est retirée du catalogue du pays (page 404).
-  Rendu en tête de page (layout/theme.liquid).
+  GUMFORCE — hors des pays de la pastèque (snippets/gf-pq-off), rendu en tête
+  de page (layout/theme.liquid) :
+  • page produit pastèque → renvoi tout de suite vers la même page en menthe :
+    /products/pasteque?view=gumforce-pasteque-femme → /products/gumforce?view=gumforce-femme,
+    pasteque-gta6 → gumforce-gta6. Les autres paramètres (utm…) sont gardés.
+    Marche aussi si la pastèque est retirée du catalogue du pays (page 404).
+  • menus (en-tête, menu mobile, pied de page) et produits proposés dans la
+    recherche : les liens pastèque sont masqués.
+  • autres liens vers une page pastèque (boutons des listicles femmes…) :
+    réécrits vers la page menthe correspondante.
 {%- endcomment -%}
 {%- liquid
+  assign pq_on = false
   assign pq_to = ''
   unless request.design_mode
-    assign pq_page = false
-    if template.name == 'product' and product.handle contains 'pasteque'
-      assign pq_page = true
-      assign pq_h = product.handle
-    elsif template.name == '404' and request.path contains '/products/' and request.path contains 'pasteque'
-      assign pq_page = true
-      assign pq_h = request.path | split: '/products/' | last
-    endif
-    if pq_page
-      capture pq_off
-        render 'gf-pq-off'
-      endcapture
-      if pq_off == '1'
+    capture pq_off
+      render 'gf-pq-off'
+    endcapture
+    if pq_off == '1'
+      assign pq_on = true
+      assign pq_page = false
+      if template.name == 'product' and product.handle contains 'pasteque'
+        assign pq_page = true
+        assign pq_h = product.handle
+      elsif template.name == '404' and request.path contains '/products/' and request.path contains 'pasteque'
+        assign pq_page = true
+        assign pq_h = request.path | split: '/products/' | last
+      endif
+      if pq_page
         assign pq_to = routes.root_url | remove_last: '/' | append: '/products/gumforce'
         if pq_h contains 'gta6'
           assign pq_to = pq_to | append: '-gta6'
@@ -30,7 +36,40 @@
     endif
   endunless
 -%}
-{%- if pq_to != blank -%}
-<meta name="robots" content="noindex">
-<script>(function(){try{var u=new URL(location.href),v=u.searchParams.get('view');if(v){v=v.replace('pasteque-','');if(v==='gumforce'||v==='gumforce-gta6'){u.searchParams.delete('view');}else{u.searchParams.set('view',v);}}u.pathname={{ pq_to | json }};location.replace(u.toString());}catch(e){location.replace({{ pq_to | json }});}})();</script>
+{%- if pq_on -%}
+{%- if pq_to != blank -%}<meta name="robots" content="noindex">{%- endif -%}
+<style>
+  .menu-list__list-item:has(a[href*="/products/"][href*="pasteque"]),
+  .menu-drawer__list-item:has(a[href*="/products/"][href*="pasteque"]),
+  .menu-drawer__list-item--flat:has(a[href*="/products/"][href*="pasteque"]),
+  .gff-menu-list li:has(a[href*="/products/"][href*="pasteque"]),
+  .predictive-search-results__card--product:has(a[href*="/products/"][href*="pasteque"]) { display: none !important; }
+</style>
+<script>
+  (function () {
+    var root = {{ routes.root_url | remove_last: '/' | json }};
+    function to(href) {
+      var u = new URL(href, location.href);
+      var m = u.pathname.match(/\/products\/([^\/?#]*pasteque[^\/?#]*)/);
+      if (!m || u.host !== location.host) return null;
+      u.pathname = root + '/products/gumforce' + (m[1].indexOf('gta6') > -1 ? '-gta6' : '');
+      var v = u.searchParams.get('view');
+      if (v) {
+        v = v.replace('pasteque-', '');
+        if (v === 'gumforce' || v === 'gumforce-gta6') u.searchParams.delete('view');
+        else u.searchParams.set('view', v);
+      }
+      return u.toString();
+    }
+    {%- if pq_to != blank %}
+    try { location.replace(to(location.href) || {{ pq_to | json }}); } catch (e) { location.replace({{ pq_to | json }}); }
+    {%- endif %}
+    function fix() {
+      document.querySelectorAll('a[href*="pasteque"]').forEach(function (a) {
+        try { var n = to(a.getAttribute('href')); if (n) a.setAttribute('href', n); } catch (e) {}
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  })();
+</script>
 {%- endif -%}
