@@ -4,7 +4,8 @@
   • page produit pastèque → renvoi tout de suite vers la même page en menthe :
     /products/pasteque?view=gumforce-pasteque-femme → /products/gumforce?view=gumforce-femme,
     pasteque-gta6 → gumforce-gta6. Les autres paramètres (utm…) sont gardés.
-    Marche aussi si la pastèque est retirée du catalogue du pays (page 404).
+    Fait en JS d'après l'adresse : marche aussi quand la pastèque est retirée
+    du catalogue du pays (Shopify sert alors une page 404).
   • menus (en-tête, menu mobile, pied de page) et produits proposés dans la
     recherche : les liens pastèque sont masqués.
   • autres liens vers une page pastèque (boutons des listicles femmes…) :
@@ -63,9 +64,8 @@
       }
       return u.toString();
     }
-    {%- if pq_to != blank %}
-    try { location.replace(to(location.href) || {{ pq_to | json }}); } catch (e) { location.replace({{ pq_to | json }}); }
-    {%- endif %}
+    // page produit pastèque (ou 404 quand la pastèque n'est pas au catalogue du pays) → même page en menthe
+    try { var go = to(location.href); if (go) location.replace(go); } catch (e) {}
     function fix() {
       document.querySelectorAll('a[href*="pasteque"]').forEach(function (a) {
         if (a.closest(HID)) return;
