@@ -47,7 +47,7 @@
     padding: {{ pad_top }}px 40px {{ pad_bottom }}px;
     font-family: var(--gfat-body);
   }
-  #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 14px 0; overflow: hidden; contain: paint; }
+  #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 14px 0; overflow: hidden; }
   #gfat-{{ sid }} .gfat-vp { overflow: hidden; }
   #gfat-{{ sid }} .gfat-track { display: flex; width: max-content; }
   #gfat-{{ sid }} .gfat-group { display: flex; gap: var(--gfat-gap); padding-left: var(--gfat-gap); flex: none; }
@@ -55,8 +55,8 @@
      (aucun saut visible, donc aucun flash à la boucle). */
   #gfat-{{ sid }} .gfat-track.is-js { display: block; position: relative; width: auto; height: var(--gfat-ch); }
   #gfat-{{ sid }} .gfat-track.is-js .gfat-group { display: contents; }
-  #gfat-{{ sid }} .gfat-track.is-js .gfat-card { position: absolute; left: 0; top: 0; will-change: transform; backface-visibility: hidden; }
-  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22 center / cover no-repeat; contain: layout paint style; }
+  #gfat-{{ sid }} .gfat-track.is-js .gfat-card { position: absolute; left: 0; top: 0; }
+  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22; }
   #gfat-{{ sid }} .gfat-card video, #gfat-{{ sid }} .gfat-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,.6) 72%, rgba(18,18,18,.95) 100%); pointer-events: none; }
   #gfat-{{ sid }} .gfat-txt { position: absolute; left: 11px; right: 11px; bottom: 11px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
@@ -88,13 +88,14 @@
               {%- assign b = block.settings -%}
               <div class="gfat-card"{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
 {%- if mode == 'photo' and b.photo != blank -%}
-                  <img alt="{{ b.handle | escape }}" width="336" height="420" decoding="async"
+                  <img alt="{{ b.handle | escape }}" width="336" height="420" decoding="sync"
                     data-src="{{ b.photo | image_url: width: 336 }}"
                     data-srcset="{{ b.photo | image_url: width: 220 }} 220w, {{ b.photo | image_url: width: 336 }} 336w, {{ b.photo | image_url: width: 480 }} 480w"
                     sizes="(max-width: 749px) 132px, 168px"
                     style="object-position: {{ b.photo_pos | default: '50% 30%' }}">
                 {%- else -%}
-                                <video muted playsinline webkit-playsinline loop preload="none"
+                {%- if b.poster -%}<img class="gfat-poster" alt="" width="300" height="533" decoding="sync" data-src="{{ b.poster | image_url: width: 300 }}">{%- endif -%}
+                <video muted playsinline webkit-playsinline loop preload="none"
                   {% if b.poster %}data-poster="{{ b.poster | image_url: width: 300 }}"{% endif %}
                   data-src="{{ b.video_url | escape }}"
                   data-start="{{ b.start | default: 0 }}"></video>
@@ -169,13 +170,14 @@
 
   var imgs = Array.prototype.slice.call(root.querySelectorAll('img[data-src]'));
   function posters() {
-    vids.forEach(function (v) {
-      if (v.dataset.poster && !v.poster) {
-        v.poster = v.dataset.poster;
-        v.parentNode.style.backgroundImage = 'url("' + v.dataset.poster + '")'; // derrière la vidéo : jamais de noir
-      }
+    vids.forEach(function (v) { if (v.dataset.poster && !v.poster) v.poster = v.dataset.poster; });
+    // decoding="sync" + decode() : l'image est prête avant d'être affichée sur une carte qui bouge (sinon carte noire).
+    imgs.forEach(function (i) {
+      if (i.getAttribute('src')) return;
+      if (i.dataset.srcset) i.srcset = i.dataset.srcset;
+      i.src = i.dataset.src;
+      if (i.decode) i.decode().catch(function () {});
     });
-    imgs.forEach(function (i) { if (!i.getAttribute('src')) { i.srcset = i.dataset.srcset; i.src = i.dataset.src; } });
   }
   // File d'attente : une seule vidéo démarre à la fois (étale le travail du navigateur, pas d'à-coup).
   var queue = [], busy = false;
