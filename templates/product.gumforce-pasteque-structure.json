@@ -40,7 +40,8 @@
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0,
-            "gf_photos_version": "a"
+            "gf_photos_version": "a",
+            "gf_media_list": "gf_structure"
           },
           "blocks": {}
         },
