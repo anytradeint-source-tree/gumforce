@@ -601,11 +601,19 @@
         {%- liquid
           comment — goûts = produits choisis par identifiant ; affiché seulement si la page est l'un d'eux et qu'au moins 2 sont en ligne
           endcomment
+          comment — hors Europe (snippets/gf-pq-off) : pas de pastèque, donc plus de sélecteur
+          endcomment
+          capture flav_pq_off
+            render 'gf-pq-off'
+          endcapture
           assign flav_n = 0
           assign flav_cur = ''
           for fi in (1..3)
             assign fk = 'flav' | append: fi | append: '_handle'
             assign fh = s[fk] | strip
+            if flav_pq_off == '1' and fh contains 'pasteque'
+              continue
+            endif
             if fh != blank and all_products[fh] != blank
               assign flav_n = flav_n | plus: 1
               if fh == pr.handle
@@ -624,6 +632,9 @@
                 assign fk = 'flav' | append: fi | append: '_handle'
                 assign fh = s[fk] | strip
                 if fh == blank
+                  continue
+                endif
+                if flav_pq_off == '1' and fh contains 'pasteque'
                   continue
                 endif
                 assign fp = all_products[fh]

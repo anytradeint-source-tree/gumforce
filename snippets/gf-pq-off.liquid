@@ -1,0 +1,21 @@
+{%- comment -%}
+  GUMFORCE — la pastèque n'existe que pour l'Europe. Ce snippet sort « 1 »
+  quand le pays du visiteur (celui du marché Shopify, ex. CA pour le Canada)
+  n'est pas dans Réglages du thème › Pastèque › « Pays où la pastèque est
+  vendue », et rien sinon. Usage :
+    capture pq_off / render 'gf-pq-off' / endcapture, puis if pq_off == '1'.
+  Ce qui disparaît alors : le sélecteur de goût, la 2e offre de la page
+  /pages/cartes, la carte upsell pastèque du panier, les avis qui parlent de
+  pastèque, et les pages produit pastèque renvoient vers la menthe
+  (snippets/gf-pq-redirect).
+{%- endcomment -%}
+{%- liquid
+  assign pq_c = localization.country.iso_code | upcase
+  if pq_c != blank
+    assign pq_list = settings.gf_pq_countries | default: 'FR,BE,NL,LU,DE,AT,ES,PT,IT,IE,DK,SE,FI,PL,CZ,SK,SI,HR,HU,RO,BG,GR,CY,MT,EE,LV,LT,CH,NO,IS,LI,MC,AD,SM' | upcase | remove: ' ' | prepend: ',' | append: ','
+    assign pq_key = ',' | append: pq_c | append: ','
+    unless pq_list contains pq_key
+      echo '1'
+    endunless
+  endif
+-%}

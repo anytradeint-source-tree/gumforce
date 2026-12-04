@@ -1,0 +1,36 @@
+{%- comment -%}
+  GUMFORCE — hors des pays de la pastèque (snippets/gf-pq-off), une page
+  produit pastèque renvoie tout de suite vers la même page en menthe :
+  /products/pasteque?view=gumforce-pasteque-femme → /products/gumforce?view=gumforce-femme,
+  pasteque-gta6 → gumforce-gta6. Les autres paramètres (utm…) sont gardés.
+  Marche aussi si la pastèque est retirée du catalogue du pays (page 404).
+  Rendu en tête de page (layout/theme.liquid).
+{%- endcomment -%}
+{%- liquid
+  assign pq_to = ''
+  unless request.design_mode
+    assign pq_page = false
+    if template.name == 'product' and product.handle contains 'pasteque'
+      assign pq_page = true
+      assign pq_h = product.handle
+    elsif template.name == '404' and request.path contains '/products/' and request.path contains 'pasteque'
+      assign pq_page = true
+      assign pq_h = request.path | split: '/products/' | last
+    endif
+    if pq_page
+      capture pq_off
+        render 'gf-pq-off'
+      endcapture
+      if pq_off == '1'
+        assign pq_to = routes.root_url | remove_last: '/' | append: '/products/gumforce'
+        if pq_h contains 'gta6'
+          assign pq_to = pq_to | append: '-gta6'
+        endif
+      endif
+    endif
+  endunless
+-%}
+{%- if pq_to != blank -%}
+<meta name="robots" content="noindex">
+<script>(function(){try{var u=new URL(location.href),v=u.searchParams.get('view');if(v){v=v.replace('pasteque-','');if(v==='gumforce'||v==='gumforce-gta6'){u.searchParams.delete('view');}else{u.searchParams.set('view',v);}}u.pathname={{ pq_to | json }};location.replace(u.toString());}catch(e){location.replace({{ pq_to | json }});}})();</script>
+{%- endif -%}

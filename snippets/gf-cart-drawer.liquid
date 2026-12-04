@@ -58,9 +58,17 @@
   assign up_pres = 'gfc_up,gfc_up2' | split: ','
   assign up_max = settings.gfc_up_max | default: 4
   assign up_vids = ','
+  comment — hors Europe (snippets/gf-pq-off) : pas d'upsell pastèque
+  endcomment
+  capture gfc_pq_off
+    render 'gf-pq-off'
+  endcapture
   for pre in up_pres
     assign k = pre | append: '_handle'
     assign s_h = settings[k] | strip
+    if gfc_pq_off == '1' and s_h contains 'pasteque'
+      continue
+    endif
     assign k = pre | append: '_enabled'
     if settings[k] and s_h != blank
       assign s_p = all_products[s_h]

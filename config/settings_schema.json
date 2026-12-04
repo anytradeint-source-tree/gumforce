@@ -3754,5 +3754,21 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Pastèque",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "La pastèque n'existe que pour l'Europe. Hors de ces pays (pays du visiteur, celui de son marché Shopify, ex. Canada), le site n'en parle plus : pas de sélecteur de goût, pas d'upsell pastèque dans le panier, pas d'avis qui en parlent, et les pages produit pastèque renvoient vers la menthe."
+      },
+      {
+        "type": "text",
+        "id": "gf_pq_countries",
+        "label": "Pays où la pastèque est vendue",
+        "default": "FR,BE,NL,LU,DE,AT,ES,PT,IT,IE,DK,SE,FI,PL,CZ,SK,SI,HR,HU,RO,BG,GR,CY,MT,EE,LV,LT,CH,NO,IS,LI,MC,AD,SM",
+        "info": "Codes pays à 2 lettres, séparés par des virgules (FR, BE, NL…). Un pays absent de la liste (CA, US, GB, AU…) ne voit pas la pastèque."
+      }
+    ]
   }
 ]

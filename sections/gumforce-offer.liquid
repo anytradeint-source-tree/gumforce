@@ -22,6 +22,16 @@
   if s.product_handle_2 != blank
     assign gp2 = all_products[s.product_handle_2]
   endif
+  comment — hors Europe (snippets/gf-pq-off) : pas de 2e goût pastèque
+  endcomment
+  if gp2 != blank and s.product_handle_2 contains 'pasteque'
+    capture gof_pq_off
+      render 'gf-pq-off'
+    endcapture
+    if gof_pq_off == '1'
+      assign gp2 = blank
+    endif
+  endif
   assign rich = false
   if s.show_videos or s.use_ab_photos or gp2 != blank
     assign rich = true

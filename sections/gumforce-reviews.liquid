@@ -732,9 +732,18 @@
     <div class="gfrev-grid-wrap">
     <div class="gfrev-grid">
       {%- assign card_index = 0 -%}
+      {%- capture rv_pq_off -%}{%- render 'gf-pq-off' -%}{%- endcapture -%}
       {%- for block in section.blocks -%}
         {%- liquid
           assign b = block.settings
+          comment — hors Europe (snippets/gf-pq-off) : pas d'avis qui parlent de pastèque
+          endcomment
+          if rv_pq_off == '1'
+            assign rv_low = b.review_text | append: ' ' | append: b.highlight_text | downcase
+            if rv_low contains 'pastèque' or rv_low contains 'pasteque' or rv_low contains 'watermelon'
+              continue
+            endif
+          endif
           assign r_name     = b.reviewer_name
           assign r_date     = b.review_date
           assign r_rating   = b.rating | default: 5 | plus: 0

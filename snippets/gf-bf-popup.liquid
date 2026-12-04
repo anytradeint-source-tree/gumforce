@@ -39,6 +39,12 @@
       assign gfbfp_cta_url = product.url | append: '?view=' | append: template.suffix
     elsif template.suffix == 'gumforce-listicle-femme' or template.suffix == 'gumforce-listicle-lp2-double-menton'
       assign gfbfp_cta_url = '/products/pasteque?view=gumforce-pasteque-femme'
+      capture gfbfp_pq_off
+        render 'gf-pq-off'
+      endcapture
+      if gfbfp_pq_off == '1'
+        assign gfbfp_cta_url = '/products/gumforce?view=gumforce-femme'
+      endif
     elsif template.suffix contains 'femme' or template.suffix contains 'double-menton'
       assign gfbfp_cta_url = '/products/gumforce?view=gumforce-femme'
     endif
