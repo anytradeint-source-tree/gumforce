@@ -657,7 +657,7 @@
                   {%- if fimg -%}<img src="{{ fimg | image_url: width: 76 }}" srcset="{{ fimg | image_url: width: 76 }} 2x, {{ fimg | image_url: width: 114 }} 3x" alt="" width="38" height="38" loading="lazy">{%- endif -%}
                   <span class="gfp-flav-spin" aria-hidden="true"></span>
                 </span>
-                <span class="gfp-flav-name">{{ fname }}</span>
+                <span class="gfp-flav-name">{{ fname | replace: "­", "-<br>" }}</span>
               </a>
             {%- endfor -%}
           </div>
