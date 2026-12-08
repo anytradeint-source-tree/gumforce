@@ -551,6 +551,9 @@
           if request.locale.iso_code == 'nl'
             assign gv_snd_on = 'Geluid aanzetten'
             assign gv_snd_off = 'Geluid uitzetten'
+          elsif request.locale.iso_code == 'en'
+            assign gv_snd_on = 'Turn sound on'
+            assign gv_snd_off = 'Turn sound off'
           else
             assign gv_snd_on = 'Activer le son'
             assign gv_snd_off = 'Couper le son'
