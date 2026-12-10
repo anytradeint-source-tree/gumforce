@@ -63,6 +63,7 @@
   {% endif %}
   {{- block.shopify_attributes -}}
 >
+  {% render 'gf-lang-picker', mode: 'header' %}
   {% if shop.customer_accounts_enabled %}
     {% liquid
       assign account_actions_style = ''

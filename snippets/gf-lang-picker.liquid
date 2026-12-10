@@ -1,0 +1,136 @@
+{%- comment -%}
+  Sélecteur de langue GUMFORCE (10/12/2026) : drapeau + langue, renvoie vers le site de l'autre langue.
+  mode: 'header' (ordinateur, à côté du panier) ou 'drawer' (menu mobile).
+  Préfixe unique : gflang (ne pas réutiliser gfc, c'est le panier).
+  Domaines : à changer ici seulement le jour où nl.gumforce.co / en.gumforce.co sont branchés.
+  Les liens gardent la page produit / collection, sinon renvoient à l'accueil.
+{%- endcomment -%}
+{%- liquid
+  assign gfl_fr = 'gumforce.co'
+  assign gfl_nl = 'gumforce.nl'
+  assign gfl_en = 'gum-force.com'
+
+  assign gfl_cur = request.locale.iso_code | slice: 0, 2
+  assign gfl_path = '/'
+  if request.path contains '/products/' or request.path contains '/collections/'
+    assign gfl_path = request.path
+  endif
+
+  case gfl_cur
+    when 'nl'
+      assign gfl_caption = 'Taal'
+      assign gfl_aria = 'Kies je taal'
+    when 'en'
+      assign gfl_caption = 'Language'
+      assign gfl_aria = 'Choose your language'
+    else
+      assign gfl_cur = 'fr'
+      assign gfl_caption = 'Langue'
+      assign gfl_aria = 'Choisir ta langue'
+  endcase
+
+  assign gfl_codes = 'fr,nl,en' | split: ','
+-%}
+{%- capture gfl_flag_fr -%}<span class="gflang__flag" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ED2939"/></svg></span>{%- endcapture -%}
+{%- capture gfl_flag_nl -%}<span class="gflang__flag" aria-hidden="true"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#fff"/><rect width="3" height=".667" fill="#AE1C28"/><rect y="1.333" width="3" height=".667" fill="#21468B"/></svg></span>{%- endcapture -%}
+{%- capture gfl_flag_en -%}<span class="gflang__flag" aria-hidden="true"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#fff" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg></span>{%- endcapture -%}
+
+{%- capture gfl_items -%}
+  {%- for code in gfl_codes -%}
+    {%- liquid
+      case code
+        when 'fr'
+          assign host = gfl_fr
+          assign name = 'Français'
+          assign flag = gfl_flag_fr
+        when 'nl'
+          assign host = gfl_nl
+          assign name = 'Nederlands'
+          assign flag = gfl_flag_nl
+        when 'en'
+          assign host = gfl_en
+          assign name = 'English'
+          assign flag = gfl_flag_en
+      endcase
+    -%}
+    <a
+      class="gflang__item{% if code == gfl_cur %} gflang__item--on{% endif %}"
+      href="https://{{ host }}{{ gfl_path }}"
+      hreflang="{{ code }}"
+      lang="{{ code }}"
+      {% if code == gfl_cur %}aria-current="true"{% endif %}
+    >
+      {{- flag -}}
+      <span class="gflang__name">{{ name }}</span>
+      <span class="gflang__code">{{ code | upcase }}</span>
+    </a>
+  {%- endfor -%}
+{%- endcapture -%}
+
+<style>
+  .gflang{font-family:inherit}
+  .gflang__flag{display:inline-block;flex:0 0 auto;width:20px;height:20px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .gflang__flag svg{display:block;width:100%;height:100%}
+  .gflang__item{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
+
+  /* En-tête (ordinateur) */
+  .gflang--header{position:relative;display:flex;align-items:center}
+  .gflang--header > summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;padding:6px 4px;color:inherit;font:inherit;text-transform:uppercase;letter-spacing:inherit;user-select:none}
+  .gflang--header > summary::-webkit-details-marker{display:none}
+  .gflang--header > summary .gflang__chev{width:9px;height:9px;transition:transform .2s}
+  .gflang--header[open] > summary .gflang__chev{transform:rotate(180deg)}
+  .gflang--header .gflang__menu{position:absolute;right:0;top:calc(100% + 10px);z-index:60;min-width:190px;padding:6px;background:#fff;color:#111;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);text-transform:none;letter-spacing:0;font-size:15px}
+  .gflang--header .gflang__item{padding:10px 12px;border-radius:9px}
+  .gflang--header .gflang__item:hover{background:#f2f3f3}
+  .gflang--header .gflang__code{display:none}
+  .gflang--header .gflang__item--on{font-weight:600}
+  .gflang--header .gflang__item--on::after{content:"";margin-left:auto;width:7px;height:12px;border:solid #00b3ad;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-2px,-2px)}
+
+  /* Menu mobile */
+  .gflang--drawer{padding:28px 0 12px;margin-inline-start:var(--padding-xl,20px);margin-inline-end:var(--padding-xl,20px)}
+  .gflang--drawer .gflang__caption{display:block;margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.55}
+  .gflang--drawer .gflang__row{display:flex;gap:8px;flex-wrap:wrap}
+  .gflang--drawer .gflang__item{gap:8px;padding:9px 14px 9px 10px;border-radius:999px;border:1px solid rgba(0,0,0,.16);font-size:15px;line-height:1;text-transform:none;letter-spacing:0}
+  .gflang--drawer .gflang__name{display:none}
+  .gflang--drawer .gflang__code{font-weight:600}
+  .gflang--drawer .gflang__item--on{background:#111;border-color:#111;color:#fff}
+  @media (min-width:400px){
+    .gflang--drawer .gflang__name{display:inline}
+    .gflang--drawer .gflang__code{display:none}
+  }
+</style>
+
+{%- if mode == 'header' -%}
+  <details class="gflang gflang--header header-actions__action mobile:hidden" data-gflang>
+    <summary aria-label="{{ gfl_aria }}">
+      {%- case gfl_cur -%}
+        {%- when 'nl' -%}{{ gfl_flag_nl }}
+        {%- when 'en' -%}{{ gfl_flag_en }}
+        {%- else -%}{{ gfl_flag_fr }}
+      {%- endcase -%}
+      <span>{{ gfl_cur | upcase }}</span>
+      <svg class="gflang__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </summary>
+    <div class="gflang__menu">{{ gfl_items }}</div>
+  </details>
+  <script>
+    (function () {
+      if (window.gflangInit) return;
+      window.gflangInit = true;
+      document.addEventListener('click', function (e) {
+        document.querySelectorAll('details[data-gflang][open]').forEach(function (d) {
+          if (!d.contains(e.target)) d.removeAttribute('open');
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        document.querySelectorAll('details[data-gflang][open]').forEach(function (d) { d.removeAttribute('open'); });
+      });
+    })();
+  </script>
+{%- else -%}
+  <div class="gflang gflang--drawer" role="group" aria-label="{{ gfl_aria }}">
+    <span class="gflang__caption">{{ gfl_caption }}</span>
+    <div class="gflang__row">{{ gfl_items }}</div>
+  </div>
+{%- endif -%}
