@@ -1,6 +1,6 @@
 {%- comment -%}
   Pop-up « Tente ta chance » : jeu des 3 cartes identiques → question → e-mail → offre 2+2 + livraison gratuite.
-  Rendu sur toutes les pages (layout/theme.liquid) mais ÉTEINT par défaut : il ne s'ouvre que si
+  Rendu sur toutes les pages (layout/theme.liquid). ALLUMÉ POUR TOUS depuis le 10/12 (gagnant du test). Avant :
     - le test Intelligems l'allume (groupe B : ajoute la classe gf-cartes sur <html>), ou
     - l'URL contient ?gf_cartes=1 (aperçu, ignore les règles d'affichage ; ?gf_cartes=0 pour arrêter).
   Quand il est allumé, le pop-up Klaviyo « V3.2 remise secrète » (VJwdQc) est masqué et fermé.
@@ -226,8 +226,11 @@
   var q = location.search.match(/[?&]gf_cartes=([01])/);
   try { if (q) { q[1] === '1' ? ss.setItem('gf_cartes_preview', '1') : ss.removeItem('gf_cartes_preview'); } } catch (e) {}
   var preview = false; try { preview = ss.getItem('gf_cartes_preview') === '1'; } catch (e) {}
-  if (preview) html.classList.add('gf-cartes');
-  function isOn() { return preview || window.gfCartes === true || html.classList.contains('gf-cartes'); }
+  // Gagnant du test Intelligems du 09/12 (3x plus d'inscriptions) : allumé pour tous depuis le 10/12.
+  // Site français seulement : gumforce.nl et gum-force.com gardent leur pop-up Klaviyo.
+  var FR = !/gumforce\.nl$|gum-force\.com$/i.test(location.hostname) && !!(window.Shopify && Shopify.locale && Shopify.locale.slice(0, 2) === 'fr');
+  if (FR || preview) html.classList.add('gf-cartes');
+  function isOn() { return FR || preview; }
 
   // Inscription mesurée par Intelligems (les deux groupes) : #gf-lead-ok apparaît.
   function markLead() {
@@ -267,8 +270,7 @@
   }
   function allowed() {
     if (preview) return true;
-    if (/gumforce\.nl$/i.test(location.hostname)) return false;
-    if (window.Shopify && Shopify.locale && Shopify.locale.slice(0, 2) === 'nl') return false;
+    if (!FR) return false;
     if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(cart|checkout|pages|blogs)(\/|$)/i.test(location.pathname)) return false;
     if (get('gfjeu_done')) return false;
     var closed = +get('gfjeu_closed') || 0;
