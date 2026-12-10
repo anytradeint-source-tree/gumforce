@@ -386,6 +386,29 @@
     return true;
   }
 
+  // Suivi dans Klaviyo (10/12/2026) : 4 événements, tous sur UN profil technique sans email
+  // (external_id « gf-popup-stats »), car Klaviyo ne garde pas les événements d'un visiteur anonyme.
+  // Jeu affiché → Jeu joué (1re carte) → Jeu gagné (4e carte) → Jeu inscrit ; propriétés langue, site, page, appareil.
+  // Pas compté en aperçu (?gf_cartes=1) ni pour les navigateurs automatisés ; ?gf_track=1 force l'envoi (marqué test).
+  var TRACK_TEST = /[?&]gf_track=1/.test(location.search);
+  var TRACK = TRACK_TEST || (!preview && !navigator.webdriver);
+  function track(name, extra) {
+    if (!TRACK) return;
+    var p = { langue: LANG, site: location.hostname, page: location.pathname,
+      appareil: window.matchMedia('(max-width: 749px)').matches ? 'mobile' : 'ordinateur' };
+    if (TRACK_TEST) p.test = true;
+    if (extra) for (var k in extra) p[k] = extra[k];
+    try {
+      fetch('https://a.klaviyo.com/client/events?company_id=' + KL_CO, {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2025-07-15' },
+        body: JSON.stringify({ data: { type: 'event', attributes: { properties: p,
+          metric: { data: { type: 'metric', attributes: { name: name } } },
+          profile: { data: { type: 'profile', attributes: { external_id: 'gf-popup-stats' } } } } } })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   var steps = root.querySelectorAll('.gfjeu-step'), lastFocus = null, answer = '';
   function show(name) {
     for (var i = 0; i < steps.length; i++) steps[i].classList.toggle('is-on', steps[i].getAttribute('data-step') === name);
@@ -398,6 +421,7 @@
     root.hidden = false; root.classList.add('is-open');
     html.style.overflow = 'hidden';
     if (get('gfjeu_won')) show('mail');
+    track('Jeu affiché', { etape: get('gfjeu_won') ? 'email' : 'cartes' });
     setTimeout(function () { var x = root.querySelector('.gfjeu-x'); if (x) x.focus({ preventScroll: true }); }, 30);
   }
   function close() {
@@ -431,7 +455,7 @@
       if (c.getAttribute('data-v') === 'w' && c.classList.contains('is-up')) c.classList.add('is-win');
     }
     var won = root.querySelector('[data-gfjeu-won]'); won.textContent = {{ gt_won | json }}; won.classList.add('is-on');
-    confetti(); set('gfjeu_won', '1');
+    confetti(); set('gfjeu_won', '1'); track('Jeu gagné');
     setTimeout(function () {
       var k = 0;
       for (var i = 0; i < cards.length; i++) if (!cards[i].classList.contains('is-up')) {
@@ -443,6 +467,7 @@
   for (var i = 0; i < cards.length; i++) cards[i].addEventListener('click', function () {
     if (busy || this.classList.contains('is-up')) return;
     face(this, SEQ[flips]); this.classList.add('is-up'); this.disabled = true; flips++;
+    if (flips === 1) track('Jeu joué');
     if (flips === SEQ.length) { busy = true; setTimeout(win, 650); }
   });
 
@@ -470,6 +495,7 @@
       relationships: { list: { data: { type: 'list', id: KL_LIST } } } } };
     function done() {
       set('gfjeu_done', '1'); markLead();
+      track('Jeu inscrit', { objectif: answer || '' });
       try { if (window.klaviyo && klaviyo.identify) klaviyo.identify({ email: email }); } catch (x) {}
       try { window.dispatchEvent(new CustomEvent('gf:lead', { detail: { source: 'cartes', objectif: answer } })); } catch (x) {}
       show('done');
