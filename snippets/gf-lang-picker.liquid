@@ -75,9 +75,11 @@
 
   /* En-tête (ordinateur) */
   .gflang--header{position:relative;display:flex;align-items:center}
-  .gflang--header > summary{list-style:none;display:flex;align-items:center;gap:7px;cursor:pointer;padding:6px 4px;color:inherit;font:inherit;text-transform:uppercase;letter-spacing:inherit;user-select:none}
+  .gflang--header > summary{list-style:none;display:flex;align-items:center;gap:5px;cursor:pointer;padding:6px 2px;color:inherit;font:inherit;text-transform:uppercase;letter-spacing:inherit;user-select:none}
   .gflang--header > summary::-webkit-details-marker{display:none}
-  .gflang--header > summary .gflang__chev{width:9px;height:9px;transition:transform .2s}
+  .gflang__globe{width:19px;height:19px;flex:0 0 19px;display:block}
+  .gflang--header > summary .gflang__chev{display:block;width:9px;height:9px;flex:0 0 9px;opacity:.9;transition:transform .2s}
+  @media (max-width:1699px){.gflang--header > summary > span,.gflang--header > summary .gflang__chev{display:none}}
   .gflang--header[open] > summary .gflang__chev{transform:rotate(180deg)}
   .gflang--header .gflang__menu{position:absolute;right:0;top:calc(100% + 10px);z-index:60;min-width:190px;padding:6px;background:#fff;color:#111;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);text-transform:none;letter-spacing:0;font-size:15px}
   .gflang--header .gflang__item{padding:10px 12px;border-radius:9px}
@@ -103,11 +105,7 @@
 {%- if mode == 'header' -%}
   <details class="gflang gflang--header header-actions__action mobile:hidden" data-gflang>
     <summary aria-label="{{ gfl_aria }}">
-      {%- case gfl_cur -%}
-        {%- when 'nl' -%}{{ gfl_flag_nl }}
-        {%- when 'en' -%}{{ gfl_flag_en }}
-        {%- else -%}{{ gfl_flag_fr }}
-      {%- endcase -%}
+      <svg class="gflang__globe" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/></svg>
       <span>{{ gfl_cur | upcase }}</span>
       <svg class="gflang__chev" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
     </summary>
