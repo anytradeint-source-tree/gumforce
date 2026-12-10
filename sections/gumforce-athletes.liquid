@@ -37,7 +37,7 @@
 {%- if section.blocks.size > 0 -%}
 <style>
   #gfat-{{ sid }} {
-    --gfat-cw: 168px; --gfat-ch: calc(var(--gfat-cw) * {{ ratio }}); --gfat-gap: 10px; --gfat-radius: 28px;
+    --gfat-cw: 128px; --gfat-ch: calc(var(--gfat-cw) * {{ ratio }}); --gfat-gap: 30px; --gfat-radius: 28px;
     --gfat-lime: #c5fe89; --gfat-ink: #121212;
     --gfat-head: var(--font-heading--family, 'Oswald', 'Arial Narrow', sans-serif);
     --gfat-body: var(--font-body--family, 'Manrope', -apple-system, sans-serif);
@@ -47,7 +47,7 @@
     padding: {{ pad_top }}px 40px {{ pad_bottom }}px;
     font-family: var(--gfat-body);
   }
-  #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 14px 0; overflow: hidden; }
+  #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 12px 0; overflow: hidden; }
   #gfat-{{ sid }} .gfat-vp { overflow: hidden; }
   #gfat-{{ sid }} .gfat-track { display: flex; width: max-content; }
   #gfat-{{ sid }} .gfat-group { display: flex; gap: var(--gfat-gap); padding-left: var(--gfat-gap); flex: none; }
@@ -56,25 +56,25 @@
   #gfat-{{ sid }} .gfat-track.is-js { display: block; position: relative; width: auto; height: var(--gfat-ch); }
   #gfat-{{ sid }} .gfat-track.is-js .gfat-group { display: contents; }
   #gfat-{{ sid }} .gfat-track.is-js .gfat-card { position: absolute; left: 0; top: 0; }
-  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 14px; overflow: hidden; background: #1d1f22; }
+  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 12px; overflow: hidden; background: #1d1f22; }
   #gfat-{{ sid }} .gfat-card > video, #gfat-{{ sid }} .gfat-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
   #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,.6) 72%, rgba(18,18,18,.95) 100%); pointer-events: none; }
-  #gfat-{{ sid }} .gfat-txt { position: absolute; left: 11px; right: 11px; bottom: 11px; display: flex; flex-direction: column; gap: 3px; pointer-events: none; }
-  #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
-  #gfat-{{ sid }} .gfat-title { font-family: var(--gfat-head); font-weight: 600; font-size: 19px; line-height: 1.02; text-transform: uppercase; color: #fff; text-wrap: balance; margin: 0; }
-  #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 11px; color: rgba(255,255,255,.86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  #gfat-{{ sid }} .gfat-who { display: flex; align-items: center; gap: 6px; min-width: 0; margin-top: 3px; }
-  #gfat-{{ sid }} .gfat-av { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex: none; background: #2a2c30; box-shadow: 0 0 0 1.5px #fff; }
+  #gfat-{{ sid }} .gfat-txt { position: absolute; left: 9px; right: 9px; bottom: 9px; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
+  #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
+  #gfat-{{ sid }} .gfat-title { font-family: var(--gfat-head); font-weight: 600; font-size: 15px; line-height: 1.02; text-transform: uppercase; color: #fff; text-wrap: balance; margin: 0; }
+  #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 9.5px; color: rgba(255,255,255,.86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  #gfat-{{ sid }} .gfat-who { display: flex; align-items: center; gap: 5px; min-width: 0; margin-top: 2px; }
+  #gfat-{{ sid }} .gfat-av { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; background: #2a2c30; box-shadow: 0 0 0 1.5px #fff; }
   @media (max-width: 749px) {
-    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 132px; --gfat-gap: 8px; --gfat-radius: 20px; }
+    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; --gfat-cw: 100px; --gfat-gap: 22px; --gfat-radius: 20px; }
     #gfat-{{ sid }} .gfat-band { padding: 10px 0; }
-    #gfat-{{ sid }} .gfat-card { border-radius: 12px; }
-    #gfat-{{ sid }} .gfat-txt { left: 9px; right: 9px; bottom: 9px; gap: 2px; }
-    #gfat-{{ sid }} .gfat-sport { font-size: 9.5px; }
-    #gfat-{{ sid }} .gfat-title { font-size: 16px; }
-    #gfat-{{ sid }} .gfat-handle { font-size: 10px; }
-    #gfat-{{ sid }} .gfat-av { width: 20px; height: 20px; }
-    #gfat-{{ sid }} .gfat-who { gap: 5px; margin-top: 2px; }
+    #gfat-{{ sid }} .gfat-card { border-radius: 10px; }
+    #gfat-{{ sid }} .gfat-txt { left: 7px; right: 7px; bottom: 7px; gap: 2px; }
+    #gfat-{{ sid }} .gfat-sport { font-size: 8px; }
+    #gfat-{{ sid }} .gfat-title { font-size: 12.5px; }
+    #gfat-{{ sid }} .gfat-handle { font-size: 8.5px; }
+    #gfat-{{ sid }} .gfat-av { width: 16px; height: 16px; box-shadow: 0 0 0 1px #fff; }
+    #gfat-{{ sid }} .gfat-who { gap: 4px; margin-top: 1px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #gfat-{{ sid }} .gfat-vp { overflow-x: auto; }
@@ -95,7 +95,7 @@
                   <img alt="{{ b.handle | escape }}" width="336" height="420" decoding="sync"
                     data-src="{{ b.photo | image_url: width: 336 }}"
                     data-srcset="{{ b.photo | image_url: width: 220 }} 220w, {{ b.photo | image_url: width: 336 }} 336w, {{ b.photo | image_url: width: 480 }} 480w"
-                    sizes="(max-width: 749px) 132px, 168px"
+                    sizes="(max-width: 749px) 100px, 128px"
                     style="object-position: {{ b.photo_pos | default: '50% 30%' }}">
                 {%- else -%}
                 {%- if b.poster -%}<img class="gfat-poster" alt="" width="300" height="533" decoding="sync" data-src="{{ b.poster | image_url: width: 300 }}">{%- endif -%}
@@ -149,7 +149,7 @@
   function build() {
     anims.forEach(function (a) { a.cancel(); }); anims = [];
     if (reduce || !cards.length || !cards[0].animate) { track.classList.remove('is-js'); return; }
-    var gap = parseFloat(getComputedStyle(root).getPropertyValue('--gfat-gap')) || 10;
+    var gap = parseFloat(getComputedStyle(root).getPropertyValue('--gfat-gap')) || 30;
     var cw = cards[0].getBoundingClientRect().width;
     var step = cw + gap, n = cards.length, total = n * step;
     if (!cw || total < vp.getBoundingClientRect().width + step) { track.classList.remove('is-js'); return; }
