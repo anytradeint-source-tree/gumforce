@@ -1,0 +1,28 @@
+{%- comment -%}
+  GUMFORCE — anciens domaines de langue → sous-domaines de gumforce.co (10/12/2026).
+  Shopify ne sait rediriger un domaine que vers le domaine principal (gumforce.co, français).
+  Les anciens domaines restent donc rattachés à leur marché (même langue, même catalogue)
+  et cette page renvoie tout de suite vers le bon sous-domaine, même chemin + paramètres (utm…) :
+    gumforce.nl, www.gumforce.nl                  → nl.gumforce.co
+    gum-force.com, gumforce.de/.es/.uk/.us (+www) → en.gumforce.co
+  Pour ajouter un domaine : le rattacher au marché (webPresenceCreate + marketUpdate), puis l'ajouter ici.
+  Rendu tout en haut du <head> de layout/theme.liquid.
+{%- endcomment -%}
+{%- liquid
+  assign gfdom_to = ''
+  assign gfdom_host = request.host | downcase | remove_first: 'www.'
+  case gfdom_host
+    when 'gumforce.nl'
+      assign gfdom_to = 'nl.gumforce.co'
+    when 'gum-force.com', 'gumforce.de', 'gumforce.es', 'gumforce.uk', 'gumforce.us'
+      assign gfdom_to = 'en.gumforce.co'
+  endcase
+  if request.design_mode
+    assign gfdom_to = ''
+  endif
+-%}
+{%- if gfdom_to != '' -%}
+  <meta name="robots" content="noindex">
+  <script>location.replace('https://{{ gfdom_to }}' + location.pathname + location.search + location.hash);</script>
+  <noscript><meta http-equiv="refresh" content="0;url=https://{{ gfdom_to }}{{ request.path }}"></noscript>
+{%- endif -%}

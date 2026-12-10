@@ -39,6 +39,7 @@
   lang="{{ request.locale.iso_code }}"
 >
   <head>
+    {%- render 'gf-domain-redirect' -%}
     {%- render 'gf-upsell-guard' -%}
     {%- render 'gf-pq-redirect' -%}
     {%- render 'gf-preorder-cleanup' -%}
