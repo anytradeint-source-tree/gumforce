@@ -16,10 +16,114 @@
   assign gfjeu_photo_m = 'gf-cartes-photo.jpg' | asset_img_url: '700x'
   assign gfjeu_thumb = 'gf-cartes-sachet.jpg' | asset_url
   assign gfjeu_logo = 'logo_no_bg_cut.svg' | file_url
+  assign gfjeu_lang = request.locale.iso_code | slice: 0, 2
+  case gfjeu_lang
+    when 'fr'
+      assign gt_alt = "Sachet GUMFORCE tenu en main"
+      assign gt_close = "Fermer"
+      assign gt_k1 = "Débloque ton offre"
+      assign gt_h1 = "Tente ta chance."
+      assign gt_s1 = "Retourne les cartes et trouve 3 cartes identiques pour débloquer ton offre."
+      assign gt_card = "Carte"
+      assign gt_k2 = "Gagné ! Une dernière question"
+      assign gt_h2 = "Tu veux quoi en premier ?"
+      assign gt_s2 = "Choisis ce qui te parle le plus."
+      assign gt_o1 = "Une mâchoire carrée et dessinée"
+      assign gt_o2 = "Dire adieu au double menton"
+      assign gt_o3 = "Un visage fin, des joues creuses"
+      assign gt_o4 = "C'est pour offrir"
+      assign gt_skip = "Passer cette question"
+      assign gt_k3 = "Offre débloquée"
+      assign gt_h3 = "2 sachets offerts + livraison gratuite."
+      assign gt_ob = "GUMFORCE · Offre 2+2"
+      assign gt_os = "2 sachets achetés = 2 sachets offerts, livrés gratuitement."
+      assign gt_mail = "Ton adresse e-mail"
+      assign gt_go = "J'en profite →"
+      assign gt_e1 = "Cette adresse e-mail ne semble pas valide."
+      assign gt_e2 = "Oups, ça n’a pas marché. Réessaie dans un instant."
+      assign gt_fine = "En t'inscrivant, tu acceptes de recevoir nos e-mails. Tu peux te désinscrire à tout moment."
+      assign gt_k4 = "C'est à toi"
+      assign gt_h4 = "Ton offre est prête."
+      assign gt_s4 = "2 sachets offerts + la livraison gratuite t'attendent sur la page produit."
+      assign gt_shop = "Voir mon offre →"
+      assign gt_fw = "2 sachets<br>offerts"
+      assign gt_fs = "Livraison<br>offerte"
+      assign gt_fr = "Retente<br>ta chance"
+      assign gt_won = "Gagné !"
+    when 'nl'
+      assign gt_alt = "GUMFORCE-zakje in de hand"
+      assign gt_close = "Sluiten"
+      assign gt_k1 = "Ontgrendel je deal"
+      assign gt_h1 = "Waag je kans."
+      assign gt_s1 = "Draai de kaarten om en vind 3 dezelfde kaarten om je deal te ontgrendelen."
+      assign gt_card = "Kaart"
+      assign gt_k2 = "Gewonnen! Nog één vraag"
+      assign gt_h2 = "Wat wil je het liefst?"
+      assign gt_s2 = "Kies wat het meest bij je past."
+      assign gt_o1 = "Een strakke, hoekige kaaklijn"
+      assign gt_o2 = "Weg met die onderkin"
+      assign gt_o3 = "Een slanker gezicht, holle wangen"
+      assign gt_o4 = "Het is een cadeau"
+      assign gt_skip = "Vraag overslaan"
+      assign gt_k3 = "Deal ontgrendeld"
+      assign gt_h3 = "2 zakjes gratis + gratis verzending."
+      assign gt_ob = "GUMFORCE · 2+2 deal"
+      assign gt_os = "2 zakjes gekocht = 2 zakjes gratis, gratis geleverd."
+      assign gt_mail = "Je e-mailadres"
+      assign gt_go = "Claim mijn deal →"
+      assign gt_e1 = "Dit e-mailadres lijkt niet te kloppen."
+      assign gt_e2 = "Oeps, dat lukte niet. Probeer het zo nog eens."
+      assign gt_fine = "Door je in te schrijven ga je akkoord met onze e-mails. Je kunt je altijd afmelden."
+      assign gt_k4 = "Hij is van jou"
+      assign gt_h4 = "Je deal staat klaar."
+      assign gt_s4 = "2 gratis zakjes + gratis verzending wachten op je op de productpagina."
+      assign gt_shop = "Bekijk mijn deal →"
+      assign gt_fw = "2 zakjes<br>gratis"
+      assign gt_fs = "Gratis<br>verzending"
+      assign gt_fr = "Probeer<br>opnieuw"
+      assign gt_won = "Gewonnen!"
+    when 'en'
+      assign gt_alt = "GUMFORCE pouch in hand"
+      assign gt_close = "Close"
+      assign gt_k1 = "Unlock your deal"
+      assign gt_h1 = "Try your luck."
+      assign gt_s1 = "Flip the cards and find 3 matching ones to unlock your deal."
+      assign gt_card = "Card"
+      assign gt_k2 = "You won! One last question"
+      assign gt_h2 = "What do you want most?"
+      assign gt_s2 = "Pick the one that speaks to you most."
+      assign gt_o1 = "A sharp, square jawline"
+      assign gt_o2 = "Goodbye double chin"
+      assign gt_o3 = "A slimmer face, hollow cheeks"
+      assign gt_o4 = "It's a gift"
+      assign gt_skip = "Skip this question"
+      assign gt_k3 = "Deal unlocked"
+      assign gt_h3 = "2 free pouches + free shipping."
+      assign gt_ob = "GUMFORCE · 2+2 deal"
+      assign gt_os = "Buy 2 pouches, get 2 free, with free shipping."
+      assign gt_mail = "Your email address"
+      assign gt_go = "Claim my deal →"
+      assign gt_e1 = "That email address doesn't look right."
+      assign gt_e2 = "Oops, that didn't work. Try again in a moment."
+      assign gt_fine = "By signing up, you agree to receive our emails. You can unsubscribe at any time."
+      assign gt_k4 = "It's yours"
+      assign gt_h4 = "Your deal is ready."
+      assign gt_s4 = "2 free pouches + free shipping are waiting for you on the product page."
+      assign gt_shop = "See my deal →"
+      assign gt_fw = "2 free<br>pouches"
+      assign gt_fs = "Free<br>shipping"
+      assign gt_fr = "Try<br>again"
+      assign gt_won = "You won!"
+  endcase
+  if routes.root_url == '/'
+    assign gfjeu_pdp = '/products/gumforce'
+  else
+    assign gfjeu_pdp = routes.root_url | append: '/products/gumforce'
+  endif
 -%}
 <style>
   /* Groupe B : le pop-up Klaviyo ne s'ouvre pas (voir suppressKlaviyo) ; s'il s'ouvre quand même, il reste invisible. */
-  html.gf-cartes div[role="dialog"]:has(form[data-testid="klaviyo-form-VJwdQc"]) { opacity:0 !important; pointer-events:none !important; }
+  html.gf-cartes div[role="dialog"]:has(form[data-testid="klaviyo-form-VJwdQc"]), html.gf-cartes div[role="dialog"]:has(form[data-testid="klaviyo-form-XFrb9f"]), html.gf-cartes div[role="dialog"]:has(form[data-testid="klaviyo-form-RQWFrP"]) { opacity:0 !important; pointer-events:none !important; }
   #gf-lead-ok { position:fixed; left:0; bottom:0; width:2px; height:2px; pointer-events:none; opacity:.01; z-index:1; }
 
   #gf-cartes { position:fixed; inset:0; z-index:100000; display:none; align-items:center; justify-content:center;
@@ -148,21 +252,21 @@
   <div class="gfjeu-bg" data-gfjeu-close></div>
   <div class="gfjeu-box">
     <div class="gfjeu-photo">
-      <img src="{{ gfjeu_photo_m }}" srcset="{{ gfjeu_photo_m }} 700w, {{ gfjeu_photo }} 900w" sizes="(max-width: 749px) 100vw, 420px" alt="Sachet GUMFORCE tenu en main" loading="lazy" decoding="async">
+      <img src="{{ gfjeu_photo_m }}" srcset="{{ gfjeu_photo_m }} 700w, {{ gfjeu_photo }} 900w" sizes="(max-width: 749px) 100vw, 420px" alt="{{ gt_alt | escape }}" loading="lazy" decoding="async">
     </div>
-    <button type="button" class="gfjeu-x" data-gfjeu-close aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <button type="button" class="gfjeu-x" data-gfjeu-close aria-label="{{ gt_close | escape }}"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     <div class="gfjeu-confetti" aria-hidden="true"></div>
 
     <div class="gfjeu-main">
       {%- comment -%} 1. Le jeu {%- endcomment -%}
       <div class="gfjeu-step is-on" data-step="game">
         <img class="gfjeu-logo" src="{{ gfjeu_logo }}" alt="GUMFORCE" width="113" height="26">
-        <p class="gfjeu-kick">Débloque ton offre</p>
-        <p class="gfjeu-h" id="gfjeu-t1">Tente ta chance.</p>
-        <p class="gfjeu-sub">Retourne les cartes et trouve 3 cartes identiques pour débloquer ton offre.</p>
+        <p class="gfjeu-kick">{{ gt_k1 }}</p>
+        <p class="gfjeu-h" id="gfjeu-t1">{{ gt_h1 }}</p>
+        <p class="gfjeu-sub">{{ gt_s1 }}</p>
         <div class="gfjeu-grid" data-gfjeu-grid>
           {%- for i in (1..9) -%}
-            <button type="button" class="gfjeu-card" aria-label="Carte {{ i }}"><span class="gfjeu-in"><span class="gfjeu-f gfjeu-back"><span>?</span></span><span class="gfjeu-f gfjeu-front"></span></span></button>
+            <button type="button" class="gfjeu-card" aria-label="{{ gt_card | escape }} {{ i }}"><span class="gfjeu-in"><span class="gfjeu-f gfjeu-back"><span>?</span></span><span class="gfjeu-f gfjeu-front"></span></span></button>
           {%- endfor -%}
         </div>
         <p class="gfjeu-won" data-gfjeu-won aria-live="polite"></p>
@@ -171,42 +275,42 @@
       {%- comment -%} 2. La question {%- endcomment -%}
       <div class="gfjeu-step" data-step="ask">
         <img class="gfjeu-logo" src="{{ gfjeu_logo }}" alt="GUMFORCE" width="113" height="26">
-        <p class="gfjeu-kick">Gagné ! Une dernière question</p>
-        <p class="gfjeu-h">Tu veux quoi en premier ?</p>
-        <p class="gfjeu-sub">Choisis ce qui te parle le plus.</p>
+        <p class="gfjeu-kick">{{ gt_k2 }}</p>
+        <p class="gfjeu-h">{{ gt_h2 }}</p>
+        <p class="gfjeu-sub">{{ gt_s2 }}</p>
         <div class="gfjeu-opts">
-          <button type="button" class="gfjeu-opt" data-a="machoire">Une mâchoire carrée et dessinée</button>
-          <button type="button" class="gfjeu-opt" data-a="double_menton">Dire adieu au double menton</button>
-          <button type="button" class="gfjeu-opt" data-a="visage_fin">Un visage fin, des joues creuses</button>
-          <button type="button" class="gfjeu-opt" data-a="cadeau">C'est pour offrir</button>
+          <button type="button" class="gfjeu-opt" data-a="machoire">{{ gt_o1 }}</button>
+          <button type="button" class="gfjeu-opt" data-a="double_menton">{{ gt_o2 }}</button>
+          <button type="button" class="gfjeu-opt" data-a="visage_fin">{{ gt_o3 }}</button>
+          <button type="button" class="gfjeu-opt" data-a="cadeau">{{ gt_o4 }}</button>
         </div>
-        <button type="button" class="gfjeu-skip" data-a="">Passer cette question</button>
+        <button type="button" class="gfjeu-skip" data-a="">{{ gt_skip }}</button>
       </div>
 
       {%- comment -%} 3. L'e-mail {%- endcomment -%}
       <div class="gfjeu-step" data-step="mail">
         <img class="gfjeu-logo" src="{{ gfjeu_logo }}" alt="GUMFORCE" width="113" height="26">
-        <p class="gfjeu-kick">Offre débloquée</p>
-        <p class="gfjeu-h">2 sachets offerts + livraison gratuite.</p>
+        <p class="gfjeu-kick">{{ gt_k3 }}</p>
+        <p class="gfjeu-h">{{ gt_h3 }}</p>
         <div class="gfjeu-offer">
           <img src="{{ gfjeu_thumb }}" alt="" width="72" height="72" loading="lazy">
-          <div><b>GUMFORCE · Offre 2+2</b><span>2 sachets achetés = 2 sachets offerts, livrés gratuitement.</span></div>
+          <div><b>{{ gt_ob }}</b><span>{{ gt_os }}</span></div>
         </div>
         <form class="gfjeu-form" novalidate data-gfjeu-form>
-          <input class="gfjeu-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="Ton adresse e-mail" aria-label="Ton adresse e-mail" required>
-          <button type="submit" class="gfjeu-go">J'en profite →</button>
-          <p class="gfjeu-err" data-gfjeu-err role="alert">Cette adresse e-mail ne semble pas valide.</p>
+          <input class="gfjeu-email" type="email" name="email" inputmode="email" autocomplete="email" placeholder="{{ gt_mail | escape }}" aria-label="{{ gt_mail | escape }}" required>
+          <button type="submit" class="gfjeu-go">{{ gt_go }}</button>
+          <p class="gfjeu-err" data-gfjeu-err role="alert">{{ gt_e1 }}</p>
         </form>
-        <p class="gfjeu-fine">En t'inscrivant, tu acceptes de recevoir nos e-mails. Tu peux te désinscrire à tout moment.</p>
+        <p class="gfjeu-fine">{{ gt_fine }}</p>
       </div>
 
       {%- comment -%} 4. C'est fait {%- endcomment -%}
       <div class="gfjeu-step" data-step="done">
         <span class="gfjeu-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <p class="gfjeu-kick">C'est à toi</p>
-        <p class="gfjeu-h">Ton offre est prête.</p>
-        <p class="gfjeu-sub">2 sachets offerts + la livraison gratuite t'attendent sur la page produit.</p>
-        <a class="gfjeu-go" href="/products/gumforce" data-gfjeu-shop>Voir mon offre →</a>
+        <p class="gfjeu-kick">{{ gt_k4 }}</p>
+        <p class="gfjeu-h">{{ gt_h4 }}</p>
+        <p class="gfjeu-sub">{{ gt_s4 }}</p>
+        <a class="gfjeu-go" href="{{ gfjeu_pdp }}" data-gfjeu-shop>{{ gt_shop }}</a>
       </div>
     </div>
   </div>
@@ -216,7 +320,10 @@
 (function () {
   var root = document.getElementById('gf-cartes');
   if (!root) return;
-  var KL_CO = 'TMcTzL', KL_LIST = 'TX4EiU', KL_FORM = 'VJwdQc', SOURCE = 'Pop-up cartes';
+  // Chaque langue garde sa liste Klaviyo et son pop-up Klaviyo (masqué ici) : fr TX4EiU/VJwdQc, nl RZZfsb/XFrb9f, en XskkSn/RQWFrP.
+  var LANG = {{ gfjeu_lang | json }};
+  var KL = { fr: ['TX4EiU', 'VJwdQc'], nl: ['RZZfsb', 'XFrb9f'], en: ['XskkSn', 'RQWFrP'] }[LANG];
+  var KL_CO = 'TMcTzL', KL_LIST = KL ? KL[0] : '', KL_FORM = KL ? KL[1] : '', SOURCE = 'Pop-up cartes';
   var DELAY = 10000, COOLDOWN = 5 * 864e5;
   var html = document.documentElement, ls = window.localStorage, ss = window.sessionStorage;
   function get(k) { try { return ls.getItem(k); } catch (e) { return null; } }
@@ -228,7 +335,7 @@
   var preview = false; try { preview = ss.getItem('gf_cartes_preview') === '1'; } catch (e) {}
   // Gagnant du test Intelligems du 09/12 (3x plus d'inscriptions) : allumé pour tous depuis le 10/12.
   // Site français seulement : gumforce.nl et gum-force.com gardent leur pop-up Klaviyo.
-  var FR = !/gumforce\.nl$|gum-force\.com$/i.test(location.hostname) && !!(window.Shopify && Shopify.locale && Shopify.locale.slice(0, 2) === 'fr');
+  var FR = !!KL; // allumé en français, néerlandais et anglais (10/12)
   if (FR || preview) html.classList.add('gf-cartes');
   function isOn() { return FR || preview; }
 
@@ -302,7 +409,7 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('is-open')) close(); });
 
   // Le jeu : le visiteur gagne toujours à la 4e carte (2 sachets, livraison, 2 sachets, 2 sachets).
-  var FACE = { w: '2 sachets<br>offerts', s: 'Livraison<br>offerte', r: 'Retente<br>ta chance' };
+  var FACE = { w: {{ gt_fw | json }}, s: {{ gt_fs | json }}, r: {{ gt_fr | json }} };
   var SEQ = ['w', 's', 'w', 'w'], REST = ['s', 'r', 's', 'r', 'r'];
   var cards = root.querySelectorAll('.gfjeu-card'), flips = 0, busy = false;
   function face(card, v) { var f = card.querySelector('.gfjeu-front'); f.setAttribute('data-v', v); f.innerHTML = FACE[v]; card.setAttribute('data-v', v); }
@@ -323,7 +430,7 @@
       var c = cards[i]; c.disabled = true;
       if (c.getAttribute('data-v') === 'w' && c.classList.contains('is-up')) c.classList.add('is-win');
     }
-    var won = root.querySelector('[data-gfjeu-won]'); won.textContent = 'Gagné !'; won.classList.add('is-on');
+    var won = root.querySelector('[data-gfjeu-won]'); won.textContent = {{ gt_won | json }}; won.classList.add('is-on');
     confetti(); set('gfjeu_won', '1');
     setTimeout(function () {
       var k = 0;
@@ -354,9 +461,9 @@
     e.preventDefault();
     var input = form.querySelector('.gfjeu-email'), btn = form.querySelector('.gfjeu-go'), err = root.querySelector('[data-gfjeu-err]');
     var email = (input.value || '').trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Cette adresse e-mail ne semble pas valide.'; err.classList.add('is-on'); input.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = {{ gt_e1 | json }}; err.classList.add('is-on'); input.focus(); return; }
     err.classList.remove('is-on'); btn.disabled = true;
-    var props = { pour_qui: answer === 'cadeau' ? 'cadeau' : 'moi', gf_popup: 'cartes' };
+    var props = { pour_qui: answer === 'cadeau' ? 'cadeau' : 'moi', gf_popup: 'cartes', gf_langue: LANG };
     if (answer) props.gf_objectif = answer;
     var body = { data: { type: 'subscription', attributes: { custom_source: SOURCE,
       profile: { data: { type: 'profile', attributes: { email: email, properties: props } } } },
@@ -371,7 +478,7 @@
       method: 'POST', headers: { 'Content-Type': 'application/vnd.api+json', 'revision': '2025-07-15' }, body: JSON.stringify(body)
     }).then(function (r) {
       if (r.ok) return done();
-      btn.disabled = false; err.textContent = 'Oups, ça n’a pas marché. Réessaie dans un instant.'; err.classList.add('is-on');
+      btn.disabled = false; err.textContent = {{ gt_e2 | json }}; err.classList.add('is-on');
     }).catch(function () {
       // Bloqueur de publicité ou réseau : on ne bloque pas le visiteur, il a gagné son offre.
       done();
