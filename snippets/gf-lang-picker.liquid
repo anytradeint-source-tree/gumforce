@@ -73,12 +73,15 @@
   .gflang__flag svg{display:block;width:100%;height:100%}
   .gflang__item{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;-webkit-tap-highlight-color:transparent}
 
-  /* En-tête (ordinateur) */
-  .gflang--header{position:relative;display:flex;align-items:center}
-  .gflang--header > summary{list-style:none;display:flex;align-items:center;gap:5px;cursor:pointer;padding:6px 2px;color:inherit;font:inherit;text-transform:uppercase;letter-spacing:inherit;user-select:none}
+  /* En-tête (ordinateur) : discret, atténué, séparé du menu par un trait fin (11/12) */
+  .gflang--header{position:relative;display:flex;align-items:center;margin-inline:18px 12px;padding-inline-start:18px}
+  .gflang--header::before{content:"";position:absolute;left:0;top:50%;height:16px;margin-top:-8px;border-left:1px solid currentColor;opacity:.18}
+  .gflang--header > summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0;color:inherit;font:inherit;font-size:12px;font-weight:500;line-height:1;letter-spacing:.12em;text-transform:uppercase;user-select:none;opacity:.5;transition:opacity .2s}
+  .gflang--header > summary:hover,.gflang--header[open] > summary,.gflang--header > summary:focus-visible{opacity:1}
   .gflang--header > summary::-webkit-details-marker{display:none}
   .gflang__globe{width:19px;height:19px;flex:0 0 19px;display:block}
-  .gflang--header > summary .gflang__chev{display:block;width:9px;height:9px;flex:0 0 9px;opacity:.9;transition:transform .2s}
+  .gflang--header .gflang__globe{width:14px;height:14px;flex:0 0 14px}
+  .gflang--header > summary .gflang__chev{display:block;width:7px;height:7px;flex:0 0 7px;transition:transform .2s}
   @media (max-width:1699px){.gflang--header > summary > span,.gflang--header > summary .gflang__chev{display:none}}
   .gflang--header[open] > summary .gflang__chev{transform:rotate(180deg)}
   .gflang--header .gflang__menu{position:absolute;right:0;top:calc(100% + 10px);z-index:60;min-width:190px;padding:6px;background:#fff;color:#111;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);text-transform:none;letter-spacing:0;font-size:15px}
