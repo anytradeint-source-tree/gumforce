@@ -92,10 +92,10 @@
   .gflang--drawer{display:flex;align-items:center;gap:4px;padding:22px 0 8px;margin-inline-start:var(--padding-xl,20px);margin-inline-end:var(--padding-xl,20px);font-size:14px;line-height:1}
   .gflang--drawer .gflang__globe{width:17px;height:17px;flex:0 0 17px;margin-inline-end:6px;opacity:.55}
   .gflang--drawer .gflang__row{display:flex;align-items:center}
-  .gflang--drawer .gflang__item{padding:8px 9px;letter-spacing:.06em;text-transform:uppercase;opacity:.45}
-  .gflang--drawer .gflang__item + .gflang__item{border-inline-start:1px solid rgba(0,0,0,.18)}
+  .gflang--drawer .gflang__item{position:relative;padding:8px 10px;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.45)}
+  .gflang--drawer .gflang__item + .gflang__item::before{content:"";position:absolute;left:0;top:50%;height:12px;margin-top:-6px;border-left:1px solid rgba(0,0,0,.2)}
   .gflang--drawer .gflang__flag,.gflang--drawer .gflang__name{display:none}
-  .gflang--drawer .gflang__item--on{opacity:1;font-weight:600}
+  .gflang--drawer .gflang__item--on{color:inherit;font-weight:600}
 </style>
 
 {%- if mode == 'header' -%}
