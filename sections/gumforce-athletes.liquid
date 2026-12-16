@@ -89,7 +89,7 @@
 
   /* ---------- Designs sans bande noire : pleine largeur d'écran ---------- */
   #gfat-{{ sid }}.gfat--xl, #gfat-{{ sid }}.gfat--insta, #gfat-{{ sid }}.gfat--story { max-width: none; padding-left: 0; padding-right: 0; }
-  #gfat-{{ sid }}.gfat--xl .gfat-band, #gfat-{{ sid }}.gfat--insta .gfat-band, #gfat-{{ sid }}.gfat--story .gfat-band { background: none; border-radius: 0; padding: 0; overflow: visible; }
+  #gfat-{{ sid }}.gfat--xl .gfat-band, #gfat-{{ sid }}.gfat--insta .gfat-band, #gfat-{{ sid }}.gfat--story .gfat-band { background: none; border-radius: 0; padding: 0; overflow: visible; display: flow-root; } /* garde la marge négative de la rangée à l'intérieur : les réglages d'espacement s'appliquent tels quels */
   #gfat-{{ sid }}.gfat--xl .gfat-vp, #gfat-{{ sid }}.gfat--insta .gfat-vp, #gfat-{{ sid }}.gfat--story .gfat-vp { padding: 14px 0 32px; margin: -10px 0 -28px; }
 
   /* XL : sport en pastille lime, titre en gros */
