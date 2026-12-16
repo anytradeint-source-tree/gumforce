@@ -13,7 +13,7 @@
     animés ainsi s'affichaient en noir.
   • L'image d'attente est AU-DESSUS de la vidéo et ne s'efface que quand la
     vidéo joue vraiment. Vidéo refusée = l'image reste : jamais de noir.
-  • iPhone : au plus 4 vidéos ouvertes à la fois (6 sur ordinateur) ; une
+  • iPhone : au plus 4 vidéos ouvertes à la fois (10 sur ordinateur) ; une
     vidéo sortie de l'écran est libérée (sinon les suivantes ne jouent plus).
   • « Caché (A/B test) » : la section est dans la page mais invisible ;
     le test Intelligems l'affiche avec .gfat--ab{display:block!important}.
@@ -247,7 +247,7 @@
   var c = navigator.connection || {};
   var lite = reduce || !!c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || '');
   // iPhone / Android : 4 vidéos ouvertes au plus (au-delà, l'iPhone ne lance plus les suivantes).
-  var MAXL = mq('(pointer: coarse)') ? 4 : 6;
+  var MAXL = mq('(pointer: coarse)') ? 4 : 10;
   var noAuto = false; // passe à true si le téléphone refuse la lecture (mode économie d'énergie…)
 
   // ---- Images (attente + ronds) : chargées quand le bandeau approche de l'écran ----
