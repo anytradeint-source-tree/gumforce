@@ -2,20 +2,21 @@
   ============================================================================
   GUMFORCE Athlètes — BANDEAU VIDÉO QUI DÉFILE
   ----------------------------------------------------------------------------
-  Bande noire arrondie (même largeur et mêmes arrondis que la mosaïque des
-  chiffres) avec des cartes vidéo : sport en lime, accroche en Oswald, @.
-  • Défilement continu calculé en JS à chaque image (requestAnimationFrame) :
-    chaque carte avance seule et repasse à droite hors du cadre, sans saut.
-    Pas d'animation « carte graphique » (Web Animations) : sur iPhone, des
-    vidéos dans des calques animés ainsi s'affichaient en noir.
+  Cartes vidéo des sportifs qui défilent en continu. 4 designs (réglage « Design ») :
+    • band   : bande noire arrondie, petites cartes (version de départ)
+    • xl     : grandes cartes plein écran, sport en pastille lime, titre en gros
+    • insta  : cartes blanches façon post Instagram (photo ronde + @ en haut)
+    • story  : grandes cartes façon story (barre de lecture + @ en haut)
+  • Défilement calculé en JS à chaque image (requestAnimationFrame) : chaque
+    carte avance seule et repasse à droite hors du cadre, sans saut. Pas
+    d'animation Web Animations : sur iPhone, des vidéos dans des calques
+    animés ainsi s'affichaient en noir.
   • L'image d'attente est AU-DESSUS de la vidéo et ne s'efface que quand la
-    vidéo joue vraiment (image qui avance). Vidéo refusée (mode économie
-    d'énergie, navigateur intégré, réseau lent) = l'image reste : jamais de noir.
-  • Les vidéos ne se chargent et ne jouent que près de l'écran ; chacune
-    démarre au moment choisi (« Départ ») puis tourne en boucle entière.
+    vidéo joue vraiment. Vidéo refusée = l'image reste : jamais de noir.
+  • iPhone : au plus 4 vidéos ouvertes à la fois (6 sur ordinateur) ; une
+    vidéo sortie de l'écran est libérée (sinon les suivantes ne jouent plus).
   • « Caché (A/B test) » : la section est dans la page mais invisible ;
     le test Intelligems l'affiche avec .gfat--ab{display:block!important}.
-  • Photos rondes = photo du dossier Drive de chaque créateur, recadrée sur le visage (gf-athlete-pp-<id>.jpg).
   ============================================================================
 {% endcomment %}
 
@@ -29,6 +30,7 @@
   assign pad_bottom_m = s.padding_bottom_mobile | default: 0
   assign pull = s.pull_next | default: 0
   assign pull_m = s.pull_next_mobile | default: 0
+  assign style = s.style | default: 'band'
   assign mode = s.media | default: 'video'
   case s.ratio
     when '4-5'
@@ -45,8 +47,8 @@
 {%- if section.blocks.size > 0 -%}
 <style>
   #gfat-{{ sid }} {
-    --gfat-cw: 128px; --gfat-ch: calc(var(--gfat-cw) * {{ ratio }}); --gfat-gap: 30px; --gfat-radius: 28px;
-    --gfat-lime: #c5fe89; --gfat-ink: #121212;
+    --gfat-cw: 128px; --gfat-mh: calc(var(--gfat-cw) * {{ ratio }}); --gfat-gap: 30px; --gfat-radius: 28px; --gfat-cr: 12px;
+    --gfat-lime: #c5fe89; --gfat-ink: #121212; --gfat-accent: #2AB5B4;
     --gfat-head: var(--font-heading--family, 'Oswald', 'Arial Narrow', sans-serif);
     --gfat-body: var(--font-body--family, 'Manrope', -apple-system, sans-serif);
     box-sizing: content-box;
@@ -56,19 +58,23 @@
     font-family: var(--gfat-body);
   }
   #gfat-{{ sid }}.gfat--ab { display: none; }
+  #gfat-{{ sid }} .gfat-hd { text-align: center; margin: 0 auto 18px; padding: 0 20px; }
+  #gfat-{{ sid }} .gfat-h { font-family: var(--gfat-head); font-weight: 700; text-transform: uppercase; color: #0e0e0e; font-size: 32px; line-height: 1.05; letter-spacing: .005em; margin: 0; }
+  #gfat-{{ sid }} .gfat-h em { font-style: normal; color: var(--gfat-accent); }
   #gfat-{{ sid }} .gfat-band { background: var(--gfat-ink); border-radius: var(--gfat-radius); padding: 12px 0; overflow: hidden; }
   #gfat-{{ sid }} .gfat-vp { overflow: hidden; }
   #gfat-{{ sid }} .gfat-track { display: flex; width: max-content; }
   #gfat-{{ sid }} .gfat-group { display: flex; gap: var(--gfat-gap); padding-left: var(--gfat-gap); flex: none; }
-  #gfat-{{ sid }} .gfat-track.is-js { display: block; position: relative; width: auto; height: var(--gfat-ch); }
+  #gfat-{{ sid }} .gfat-track.is-js { display: block; position: relative; width: auto; }
   #gfat-{{ sid }} .gfat-track.is-js .gfat-group { display: contents; }
   #gfat-{{ sid }} .gfat-track.is-js.is-one .gfat-group[aria-hidden="true"] { display: none; }
   #gfat-{{ sid }} .gfat-track.is-js .gfat-card { position: absolute; left: 0; top: 0; }
-  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); height: var(--gfat-ch); border-radius: 12px; overflow: hidden; background: #1d1f22; }
-  #gfat-{{ sid }} .gfat-card > video, #gfat-{{ sid }} .gfat-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; background: transparent; }
+  #gfat-{{ sid }} .gfat-card { position: relative; flex: none; width: var(--gfat-cw); }
+  #gfat-{{ sid }} .gfat-media { position: relative; width: 100%; height: var(--gfat-mh); border-radius: var(--gfat-cr); overflow: hidden; background: #1d1f22; }
+  #gfat-{{ sid }} .gfat-media > video, #gfat-{{ sid }} .gfat-media > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; background: transparent; filter: brightness(var(--gfat-br, 1)); }
   /* Image d'attente au-dessus : elle ne s'efface que quand la vidéo tourne vraiment. */
-  #gfat-{{ sid }} .gfat-card > .gfat-poster { z-index: 1; transition: opacity .3s ease; }
-  #gfat-{{ sid }} .gfat-card.is-live > .gfat-poster { opacity: 0; }
+  #gfat-{{ sid }} .gfat-media > .gfat-poster { z-index: 1; transition: opacity .3s ease; }
+  #gfat-{{ sid }} .gfat-media.is-live > .gfat-poster { opacity: 0; }
   #gfat-{{ sid }} .gfat-fade { position: absolute; inset: 0; z-index: 2; background: linear-gradient(180deg, rgba(18,18,18,0) 50%, rgba(18,18,18,.6) 72%, rgba(18,18,18,.95) 100%); pointer-events: none; }
   #gfat-{{ sid }} .gfat-txt { position: absolute; z-index: 3; left: 9px; right: 9px; bottom: 9px; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
   #gfat-{{ sid }} .gfat-sport { font-family: var(--gfat-head); font-weight: 500; font-size: 9px; letter-spacing: .09em; text-transform: uppercase; color: var(--gfat-lime); line-height: 1.1; }
@@ -76,16 +82,83 @@
   #gfat-{{ sid }} .gfat-handle { font-weight: 600; font-size: 9.5px; color: rgba(255,255,255,.86); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
   #gfat-{{ sid }} .gfat-who { display: flex; align-items: center; gap: 5px; min-width: 0; margin-top: 2px; }
   #gfat-{{ sid }} .gfat-av { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; flex: none; background: #2a2c30; box-shadow: 0 0 0 1.5px #fff; }
+
+  /* ---------- Designs sans bande noire : pleine largeur d'écran ---------- */
+  #gfat-{{ sid }}.gfat--xl, #gfat-{{ sid }}.gfat--insta, #gfat-{{ sid }}.gfat--story { max-width: none; padding-left: 0; padding-right: 0; }
+  #gfat-{{ sid }}.gfat--xl .gfat-band, #gfat-{{ sid }}.gfat--insta .gfat-band, #gfat-{{ sid }}.gfat--story .gfat-band { background: none; border-radius: 0; padding: 0; overflow: visible; }
+  #gfat-{{ sid }}.gfat--xl .gfat-vp, #gfat-{{ sid }}.gfat--insta .gfat-vp, #gfat-{{ sid }}.gfat--story .gfat-vp { padding: 4px 0 22px; margin-bottom: -18px; }
+
+  /* XL : sport en pastille lime, titre en gros */
+  #gfat-{{ sid }}.gfat--xl { --gfat-cw: 200px; --gfat-gap: 18px; --gfat-cr: 18px; }
+  #gfat-{{ sid }}.gfat--xl .gfat-media { box-shadow: 0 10px 26px rgba(14,14,14,.18); }
+  #gfat-{{ sid }}.gfat--xl .gfat-fade { background: linear-gradient(180deg, rgba(14,14,14,0) 48%, rgba(14,14,14,.55) 70%, rgba(14,14,14,.92) 100%); }
+  #gfat-{{ sid }} .gfat-pill { position: absolute; z-index: 3; top: 10px; left: 10px; max-width: calc(100% - 20px); font-family: var(--gfat-head); font-weight: 600; font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; line-height: 1; color: #0e0e0e; background: var(--gfat-lime); padding: 5px 8px 4px; border-radius: 99px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gfat-{{ sid }}.gfat--xl .gfat-txt { left: 12px; right: 12px; bottom: 12px; gap: 6px; }
+  #gfat-{{ sid }}.gfat--xl .gfat-title { font-size: 21px; font-weight: 700; line-height: .98; }
+  #gfat-{{ sid }}.gfat--xl .gfat-av { width: 24px; height: 24px; box-shadow: 0 0 0 1.5px var(--gfat-lime); }
+  #gfat-{{ sid }}.gfat--xl .gfat-handle { font-size: 12px; }
+  #gfat-{{ sid }}.gfat--xl .gfat-who { gap: 7px; margin-top: 0; }
+
+  /* INSTA : carte blanche, photo ronde + @ en haut, titre en bas */
+  #gfat-{{ sid }}.gfat--insta { --gfat-cw: 222px; --gfat-mh: 300px; --gfat-gap: 16px; --gfat-cr: 14px; }
+  #gfat-{{ sid }}.gfat--insta .gfat-card { box-sizing: border-box; background: #fff; border-radius: 22px; padding: 8px 8px 12px; box-shadow: 0 10px 26px rgba(14,14,14,.10), 0 1px 0 rgba(14,14,14,.04); }
+  #gfat-{{ sid }} .gfat-ig-hd { display: flex; align-items: center; gap: 9px; padding: 2px 4px 9px; min-width: 0; }
+  #gfat-{{ sid }} .gfat-ring { flex: none; width: 34px; height: 34px; border-radius: 50%; padding: 2px; background: conic-gradient(from 200deg, var(--gfat-lime), var(--gfat-accent), #0e7d7c, var(--gfat-lime)); box-sizing: border-box; }
+  #gfat-{{ sid }} .gfat-ring > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: 0 0 0 2px #fff; background: #e9ecec; }
+  #gfat-{{ sid }} .gfat-ig-id { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+  #gfat-{{ sid }} .gfat-ig-id b { font-size: 13px; font-weight: 800; color: #0e0e0e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gfat-{{ sid }} .gfat-ig-id span { font-size: 11px; font-weight: 600; color: #7c8388; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #gfat-{{ sid }} .gfat-ig-ft { padding: 11px 4px 0; font-family: var(--gfat-head); font-weight: 700; font-size: 18px; line-height: 1; text-transform: uppercase; color: #0e0e0e; text-wrap: balance; min-height: 2em; }
+  #gfat-{{ sid }} .gfat-ig-ft::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--gfat-accent); margin: 0 7px 2px 0; vertical-align: middle; }
+
+  /* STORY : barre de lecture + @ en haut, titre en bas */
+  #gfat-{{ sid }}.gfat--story { --gfat-cw: 210px; --gfat-gap: 16px; --gfat-cr: 18px; }
+  #gfat-{{ sid }}.gfat--story .gfat-media { box-shadow: 0 10px 26px rgba(14,14,14,.18); }
+  #gfat-{{ sid }}.gfat--story .gfat-fade { background: linear-gradient(180deg, rgba(14,14,14,.55) 0%, rgba(14,14,14,0) 24%, rgba(14,14,14,0) 56%, rgba(14,14,14,.9) 100%); }
+  #gfat-{{ sid }} .gfat-bar { position: absolute; z-index: 3; top: 9px; left: 10px; right: 10px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.35); overflow: hidden; }
+  #gfat-{{ sid }} .gfat-bar > i { display: block; height: 100%; width: 100%; background: #fff; border-radius: 3px; transform-origin: 0 50%; transform: scaleX(0); transition: transform .3s linear; }
+  #gfat-{{ sid }} .gfat-st-hd { position: absolute; z-index: 3; top: 20px; left: 10px; right: 10px; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  #gfat-{{ sid }}.gfat--story .gfat-ring { width: 32px; height: 32px; }
+  #gfat-{{ sid }}.gfat--story .gfat-ring > img { box-shadow: 0 0 0 2px rgba(14,14,14,.6); }
+  #gfat-{{ sid }}.gfat--story .gfat-ig-id b { color: #fff; font-size: 12.5px; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  #gfat-{{ sid }}.gfat--story .gfat-ig-id span { color: var(--gfat-lime); font-family: var(--gfat-head); font-weight: 500; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+  #gfat-{{ sid }}.gfat--story .gfat-txt { left: 12px; right: 12px; bottom: 13px; }
+  #gfat-{{ sid }}.gfat--story .gfat-title { font-size: 22px; font-weight: 700; line-height: .98; }
+
   @media (max-width: 749px) {
-    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; margin-bottom: {% if pull_m > 0 %}-{{ pull_m }}px{% else %}0{% endif %}; --gfat-cw: 100px; --gfat-gap: 22px; --gfat-radius: 20px; }
+    #gfat-{{ sid }} { padding: {{ pad_top_m }}px 16px {{ pad_bottom_m }}px; margin-bottom: {% if pull_m > 0 %}-{{ pull_m }}px{% else %}0{% endif %}; --gfat-cw: 100px; --gfat-gap: 22px; --gfat-radius: 20px; --gfat-cr: 10px; }
     #gfat-{{ sid }} .gfat-band { padding: 10px 0; }
-    #gfat-{{ sid }} .gfat-card { border-radius: 10px; }
     #gfat-{{ sid }} .gfat-txt { left: 7px; right: 7px; bottom: 7px; gap: 2px; }
     #gfat-{{ sid }} .gfat-sport { font-size: 8px; }
     #gfat-{{ sid }} .gfat-title { font-size: 12.5px; }
     #gfat-{{ sid }} .gfat-handle { font-size: 8.5px; }
     #gfat-{{ sid }} .gfat-av { width: 16px; height: 16px; box-shadow: 0 0 0 1px #fff; }
     #gfat-{{ sid }} .gfat-who { gap: 4px; margin-top: 1px; }
+    #gfat-{{ sid }} .gfat-hd { margin-bottom: 14px; }
+    #gfat-{{ sid }} .gfat-h { font-size: 26px; }
+    #gfat-{{ sid }}.gfat--xl, #gfat-{{ sid }}.gfat--insta, #gfat-{{ sid }}.gfat--story { padding-left: 0; padding-right: 0; }
+    #gfat-{{ sid }}.gfat--xl { --gfat-cw: 158px; --gfat-gap: 12px; --gfat-cr: 16px; }
+    #gfat-{{ sid }}.gfat--xl .gfat-pill { top: 8px; left: 8px; font-size: 9.5px; padding: 4px 7px 3px; }
+    #gfat-{{ sid }}.gfat--xl .gfat-txt { left: 10px; right: 10px; bottom: 10px; gap: 5px; }
+    #gfat-{{ sid }}.gfat--xl .gfat-title { font-size: 18px; }
+    #gfat-{{ sid }}.gfat--xl .gfat-av { width: 20px; height: 20px; box-shadow: 0 0 0 1.5px var(--gfat-lime); }
+    #gfat-{{ sid }}.gfat--xl .gfat-handle { font-size: 10.5px; }
+    #gfat-{{ sid }}.gfat--xl .gfat-who { gap: 6px; }
+    #gfat-{{ sid }}.gfat--insta { --gfat-cw: 182px; --gfat-mh: 246px; --gfat-gap: 12px; --gfat-cr: 12px; }
+    #gfat-{{ sid }}.gfat--insta .gfat-card { border-radius: 18px; padding: 6px 6px 10px; }
+    #gfat-{{ sid }} .gfat-ig-hd { gap: 7px; padding: 1px 3px 7px; }
+    #gfat-{{ sid }} .gfat-ring { width: 28px; height: 28px; }
+    #gfat-{{ sid }} .gfat-ig-id b { font-size: 11.5px; }
+    #gfat-{{ sid }} .gfat-ig-id span { font-size: 10px; }
+    #gfat-{{ sid }} .gfat-ig-ft { font-size: 15.5px; padding: 9px 3px 0; }
+    #gfat-{{ sid }}.gfat--story { --gfat-cw: 166px; --gfat-gap: 12px; --gfat-cr: 16px; }
+    #gfat-{{ sid }}.gfat--story .gfat-ring { width: 26px; height: 26px; }
+    #gfat-{{ sid }} .gfat-st-hd { top: 18px; left: 8px; right: 8px; gap: 6px; }
+    #gfat-{{ sid }} .gfat-bar { top: 8px; left: 8px; right: 8px; height: 2.5px; }
+    #gfat-{{ sid }}.gfat--story .gfat-ig-id b { font-size: 11px; }
+    #gfat-{{ sid }}.gfat--story .gfat-ig-id span { font-size: 9px; }
+    #gfat-{{ sid }}.gfat--story .gfat-txt { left: 10px; right: 10px; bottom: 11px; }
+    #gfat-{{ sid }}.gfat--story .gfat-title { font-size: 18px; }
   }
   @media (prefers-reduced-motion: reduce) {
     #gfat-{{ sid }} .gfat-vp { overflow-x: auto; }
@@ -93,7 +166,11 @@
   }
 </style>
 
-<section id="gfat-{{ sid }}" class="gfat{% if s.ab_hidden %} gfat--ab{% endif %}" aria-label="{{ s.aria_label | default: 'Sportifs qui utilisent GUMFORCE' | escape }}" data-speed="{{ speed }}">
+<section id="gfat-{{ sid }}" class="gfat gfat--{{ style }}{% if s.ab_hidden %} gfat--ab{% endif %}" aria-label="{{ s.aria_label | default: 'Sportifs qui utilisent GUMFORCE' | escape }}" data-speed="{{ speed }}">
+  {%- if s.heading != blank and style != 'band' -%}
+    {%- capture gfat_em -%}{% if s.heading_accent != blank %}<em>{{ s.heading_accent }}</em>{% endif %}{%- endcapture -%}
+    <div class="gfat-hd"><h2 class="gfat-h">{{ s.heading }}{% if gfat_em != blank %} {{ gfat_em }}{% endif %}</h2></div>
+  {%- endif -%}
   <div class="gfat-band">
     <div class="gfat-vp">
       <div class="gfat-track">
@@ -101,30 +178,51 @@
           <div class="gfat-group"{% if pass == 2 %} aria-hidden="true"{% endif %}>
             {%- for block in section.blocks -%}
               {%- assign b = block.settings -%}
-              <div class="gfat-card"{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
-{%- if mode == 'photo' and b.photo != blank -%}
-                  <img alt="{{ b.handle | escape }}" width="336" height="420" decoding="sync"
-                    data-src="{{ b.photo | image_url: width: 336 }}"
-                    data-srcset="{{ b.photo | image_url: width: 220 }} 220w, {{ b.photo | image_url: width: 336 }} 336w, {{ b.photo | image_url: width: 480 }} 480w"
-                    sizes="(max-width: 749px) 100px, 128px"
-                    style="object-position: {{ b.photo_pos | default: '50% 30%' }}">
-                {%- else -%}
-                <video muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture disableremoteplayback
-                  data-src="{{ b.video_url | escape }}"
-                  data-start="{{ b.start | default: 0 }}"></video>
-                {%- if b.poster -%}<img class="gfat-poster" alt="" width="300" height="533" decoding="sync" data-src="{{ b.poster | image_url: width: 300 }}">{%- endif -%}
+              {%- assign br = b.brightness | default: 100 -%}
+              {%- capture av -%}{%- if b.avatar -%}<img class="gfat-av" alt="" width="48" height="48" decoding="sync" data-src="{{ b.avatar | image_url: width: 96, height: 96, crop: 'center' }}">{%- endif -%}{%- endcapture -%}
+              {%- capture ring -%}{%- if b.avatar -%}<span class="gfat-ring"><img alt="" width="48" height="48" decoding="sync" data-src="{{ b.avatar | image_url: width: 96, height: 96, crop: 'center' }}"></span>{%- endif -%}{%- endcapture -%}
+              {%- capture handle -%}@{{ b.handle | remove_first: '@' }}{%- endcapture -%}
+              <div class="gfat-card"{% if br != 100 %} style="--gfat-br: {{ br | divided_by: 100.0 }}"{% endif %}{% if pass == 1 %} {{ block.shopify_attributes }}{% endif %}>
+                {%- if style == 'insta' -%}
+                  <div class="gfat-ig-hd">{{ ring }}<span class="gfat-ig-id"><b>{{ handle }}</b>{%- if b.sport != blank -%}<span>{{ b.sport }}</span>{%- endif -%}</span></div>
                 {%- endif -%}
-                <div class="gfat-fade"></div>
-                <div class="gfat-txt">
-                  {%- if b.sport != blank -%}<span class="gfat-sport">{{ b.sport }}</span>{%- endif -%}
-                  {%- if b.title != blank -%}<span class="gfat-title">{{ b.title }}</span>{%- endif -%}
-                  {%- if b.handle != blank -%}
-                    <span class="gfat-who">
-                      {%- if b.avatar -%}<img class="gfat-av" alt="" width="48" height="48" decoding="sync" data-src="{{ b.avatar | image_url: width: 96, height: 96, crop: 'center' }}">{%- endif -%}
-                      <span class="gfat-handle">@{{ b.handle | remove_first: '@' }}</span>
-                    </span>
+                <div class="gfat-media">
+                  {%- if mode == 'photo' and b.photo != blank -%}
+                    <img alt="{{ b.handle | escape }}" width="336" height="420" decoding="sync"
+                      data-src="{{ b.photo | image_url: width: 336 }}"
+                      data-srcset="{{ b.photo | image_url: width: 220 }} 220w, {{ b.photo | image_url: width: 336 }} 336w, {{ b.photo | image_url: width: 480 }} 480w"
+                      sizes="(max-width: 749px) 100px, 128px"
+                      style="object-position: {{ b.photo_pos | default: '50% 30%' }}">
+                  {%- else -%}
+                    <video muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture disableremoteplayback
+                      data-src="{{ b.video_url | escape }}"
+                      data-start="{{ b.start | default: 0 }}"></video>
+                    {%- if b.poster -%}<img class="gfat-poster" alt="" width="300" height="533" decoding="sync" data-src="{{ b.poster | image_url: width: 400 }}">{%- endif -%}
                   {%- endif -%}
+                  {%- case style -%}
+                    {%- when 'insta' -%}
+                    {%- when 'xl' -%}
+                      <div class="gfat-fade"></div>
+                      {%- if b.sport != blank -%}<span class="gfat-pill">{{ b.sport }}</span>{%- endif -%}
+                      <div class="gfat-txt">
+                        {%- if b.title != blank -%}<span class="gfat-title">{{ b.title }}</span>{%- endif -%}
+                        {%- if b.handle != blank -%}<span class="gfat-who">{{ av }}<span class="gfat-handle">{{ handle }}</span></span>{%- endif -%}
+                      </div>
+                    {%- when 'story' -%}
+                      <div class="gfat-fade"></div>
+                      <span class="gfat-bar"><i></i></span>
+                      <div class="gfat-st-hd">{{ ring }}<span class="gfat-ig-id"><b>{{ handle }}</b>{%- if b.sport != blank -%}<span>{{ b.sport }}</span>{%- endif -%}</span></div>
+                      <div class="gfat-txt">{%- if b.title != blank -%}<span class="gfat-title">{{ b.title }}</span>{%- endif -%}</div>
+                    {%- else -%}
+                      <div class="gfat-fade"></div>
+                      <div class="gfat-txt">
+                        {%- if b.sport != blank -%}<span class="gfat-sport">{{ b.sport }}</span>{%- endif -%}
+                        {%- if b.title != blank -%}<span class="gfat-title">{{ b.title }}</span>{%- endif -%}
+                        {%- if b.handle != blank -%}<span class="gfat-who">{{ av }}<span class="gfat-handle">{{ handle }}</span></span>{%- endif -%}
+                      </div>
+                  {%- endcase -%}
                 </div>
+                {%- if style == 'insta' and b.title != blank -%}<div class="gfat-ig-ft">{{ b.title }}</div>{%- endif -%}
               </div>
             {%- endfor -%}
           </div>
@@ -148,6 +246,8 @@
   // Connexion lente, économie de données ou mouvements réduits : images seulement, aucune vidéo.
   var c = navigator.connection || {};
   var lite = reduce || !!c.saveData || /(^|-)2g$|^3g$/.test(c.effectiveType || '');
+  // iPhone / Android : 4 vidéos ouvertes au plus (au-delà, l'iPhone ne lance plus les suivantes).
+  var MAXL = mq('(pointer: coarse)') ? 4 : 6;
   var noAuto = false; // passe à true si le téléphone refuse la lecture (mode économie d'énergie…)
 
   // ---- Images (attente + ronds) : chargées quand le bandeau approche de l'écran ----
@@ -162,32 +262,50 @@
   }
 
   // ---- Vidéos ----
-  function live(v, on) { var card = v.parentNode; if (card) card.classList.toggle('is-live', !!on); }
+  function live(v, on) { var m = v.parentNode; if (m) m.classList.toggle('is-live', !!on); }
+  function bar(v) { var m = v.parentNode, i = m && m.querySelector('.gfat-bar > i'); return i; }
   function play(v) {
-    if (noAuto || !v.src) return;
+    if (noAuto || !v.getAttribute('src')) return;
     var p; try { p = v.play(); } catch (e) {}
     if (p && p.catch) p.catch(function (err) {
       if (err && err.name === 'NotAllowedError') { noAuto = true; stopAll(); }
     });
   }
-  function stopAll() { vids.forEach(function (v) { try { v.pause(); } catch (e) {} live(v, false); }); }
-  function prep(v) {
-    if (v.dataset.loaded || noAuto || lite) return;
-    v.dataset.loaded = '1';
-    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
-    var start = parseFloat(v.dataset.start) || 0, t0 = -1;
-    if (start > 0) v.addEventListener('loadedmetadata', function () { try { v.currentTime = start; } catch (e) {} }, { once: true });
+  function stopAll() { vids.forEach(function (v) { unload(v); }); }
+  function bind(v) {
+    if (v.dataset.bound) return; v.dataset.bound = '1';
+    var t0 = -1;
     // La photo ne s'efface que quand une image de la vidéo a vraiment été affichée.
-    var shown = function () { if (!v.paused) live(v, true); };
+    var shown = function () { if (!v.paused && v.getAttribute('src')) live(v, true); };
     if (v.requestVideoFrameCallback) {
       v.addEventListener('playing', function () { v.requestVideoFrameCallback(function () { v.requestVideoFrameCallback(shown); }); });
     } else {
+      v.addEventListener('playing', function () { t0 = -1; });
       v.addEventListener('timeupdate', function () { if (t0 < 0) t0 = v.currentTime; else if (v.currentTime !== t0) shown(); });
     }
+    var b = bar(v);
+    if (b) v.addEventListener('timeupdate', function () { if (v.duration) b.style.transform = 'scaleX(' + Math.min(1, v.currentTime / v.duration).toFixed(3) + ')'; });
     v.addEventListener('error', function () { live(v, false); });
     v.addEventListener('emptied', function () { live(v, false); });
+  }
+  function prep(v) {
+    if (v.dataset.loaded || noAuto || lite) return;
+    v.dataset.loaded = '1';
+    bind(v);
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+    var start = parseFloat(v.dataset.start) || 0;
+    if (start > 0) v.addEventListener('loadedmetadata', function () { try { v.currentTime = start; } catch (e) {} }, { once: true });
     v.preload = 'auto';
     v.src = v.dataset.src;
+  }
+  // Libère la vidéo (le lecteur de l'iPhone) : la photo d'attente reprend sa place.
+  function unload(v) {
+    if (!v.dataset.loaded) return;
+    delete v.dataset.loaded;
+    try { v.pause(); } catch (e) {}
+    live(v, false);
+    v.removeAttribute('src'); try { v.load(); } catch (e) {}
+    var b = bar(v); if (b) b.style.transform = 'scaleX(0)';
   }
 
   // ---- Défilement ----
@@ -200,9 +318,11 @@
     var all = Array.prototype.slice.call(root.querySelectorAll('.gfat-card'));
     var first = Array.prototype.slice.call(groups[0].querySelectorAll('.gfat-card'));
     track.classList.remove('is-js', 'is-one');
+    track.style.height = '';
     all.forEach(function (c) { c.style.transform = ''; });
-    gap = parseFloat(getComputedStyle(root).getPropertyValue('--gfat-gap')) || 30;
+    gap = parseFloat(getComputedStyle(groups[0]).columnGap) || parseFloat(getComputedStyle(root).getPropertyValue('--gfat-gap')) || 30;
     cw = first[0] ? first[0].offsetWidth : 0;
+    var ch = 0; first.forEach(function (c) { ch = Math.max(ch, c.offsetHeight); });
     step = cw + gap;
     built = true;
     if (reduce || !cw || !window.requestAnimationFrame) { cards = first; setup(); return; }
@@ -210,11 +330,13 @@
     cards = first.length * step >= vpw + step ? first : all;
     n = cards.length; total = n * step;
     if (total < vpw + step) { cards = first; setup(); return; }
+    track.style.height = ch + 'px';
     track.classList.add('is-js');
     if (cards === first) track.classList.add('is-one');
     setup(); place(); tick();
   }
   function setup() {
+    vids.forEach(function (v) { if (cards.indexOf(v.closest('.gfat-card')) < 0) unload(v); });
     vids = []; items = [];
     cards.forEach(function (c, i) {
       var v = c.querySelector('video');
@@ -239,24 +361,31 @@
     raf = requestAnimationFrame(frame);
   }
   function tick() {
-    var go = built && onscreen && !hover && !document.hidden && root.classList.contains('gfat') && track.classList.contains('is-js');
+    var go = built && onscreen && !hover && !document.hidden && track.classList.contains('is-js');
     if (go && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); }
     if (!go && running) { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
   }
 
-  // Quelles vidéos préparer / jouer : position calculée (pas d'IntersectionObserver sur des cartes qui bougent).
+  // Quelles vidéos ouvrir / jouer : position calculée (pas d'IntersectionObserver sur des cartes qui bougent).
   function videos() {
-    if (lite || noAuto || !onscreen || document.hidden || !items.length) {
-      vids.forEach(function (v) { if (!v.paused) v.pause(); });
-      return;
-    }
+    if (lite || noAuto || !items.length) return;
+    if (!onscreen || document.hidden) { vids.forEach(function (v) { if (!v.paused) v.pause(); }); return; }
     var js = track.classList.contains('is-js'), vr = vp.getBoundingClientRect();
+    var near = [];
     items.forEach(function (it) {
       if (!it.v) return;
       var x = js ? it.x : it.c.getBoundingClientRect().left - vr.left;
-      var vis = (Math.min(x + cw, vpw) - Math.max(x, 0)) / cw; // part visible de la carte
-      if (x < vpw + step * 1.5 && x + cw > -gap) prep(it.v); // juste avant d'entrer
-      if (vis >= 0.6) { if (it.v.paused) play(it.v); }
+      it.vis = Math.max(0, (Math.min(x + cw, vpw) - Math.max(x, 0)) / cw); // part visible de la carte
+      it.near = x < vpw + step * 0.6 && x + cw > -gap;                    // à l'écran ou sur le point d'y entrer
+      it.ahead = x; if (it.near) near.push(it);
+    });
+    // Les plus visibles d'abord, puis celles qui arrivent (à droite).
+    near.sort(function (a, b) { return (b.vis - a.vis) || (a.ahead - b.ahead); });
+    var keep = near.slice(0, MAXL);
+    items.forEach(function (it) { if (it.v && keep.indexOf(it) < 0) unload(it.v); });
+    keep.forEach(function (it) {
+      prep(it.v);
+      if (it.vis >= 0.55) { if (it.v.paused) play(it.v); }
       else if (!it.v.paused) it.v.pause();
     });
   }
@@ -293,6 +422,9 @@
   "class": "gfat-section",
   "settings": [
     { "type": "text", "id": "aria_label", "label": "Libellé accessibilité", "default": "Sportifs qui utilisent GUMFORCE" },
+    { "type": "select", "id": "style", "label": "Design", "options": [ { "value": "band", "label": "Bande noire (petites cartes)" }, { "value": "xl", "label": "Grandes cartes plein écran" }, { "value": "insta", "label": "Cartes blanches façon Instagram" }, { "value": "story", "label": "Grandes cartes façon story" } ], "default": "band" },
+    { "type": "text", "id": "heading", "label": "Titre (designs sans bande noire)", "info": "Vide = pas de titre." },
+    { "type": "text", "id": "heading_accent", "label": "Mot du titre en couleur", "default": "GUMFORCE" },
     { "type": "select", "id": "media", "label": "Contenu des cartes", "options": [ { "value": "video", "label": "Vidéos" }, { "value": "photo", "label": "Photos" } ], "default": "video" },
     { "type": "select", "id": "ratio", "label": "Format des cartes", "options": [ { "value": "9-16", "label": "Vertical 3:5" }, { "value": "3-4", "label": "3:4" }, { "value": "4-5", "label": "4:5" }, { "value": "1-1", "label": "Carré" } ], "default": "9-16" },
     { "type": "range", "id": "speed", "label": "Vitesse de défilement", "min": 10, "max": 100, "step": 2, "unit": "px", "default": 38, "info": "Pixels par seconde" },
@@ -320,7 +452,8 @@
         { "type": "image_picker", "id": "photo", "label": "Photo (mode Photos)" },
         { "type": "text", "id": "photo_pos", "label": "Cadrage de la photo", "default": "50% 30%", "info": "Position horizontale puis verticale, ex. 50% 30%" },
         { "type": "image_picker", "id": "poster", "label": "Image d'attente (moment avec le sachet)" },
-        { "type": "text", "id": "start", "label": "Départ de la vidéo (secondes)", "default": "0", "info": "Moment où il tient le sachet. La vidéo n'est pas coupée : elle part de là puis tourne en boucle entière." }
+        { "type": "text", "id": "start", "label": "Départ de la vidéo (secondes)", "default": "0", "info": "Moment où il tient le sachet. La vidéo n'est pas coupée : elle part de là puis tourne en boucle entière." },
+        { "type": "range", "id": "brightness", "label": "Luminosité", "min": 70, "max": 110, "step": 5, "unit": "%", "default": 100, "info": "Pour baisser une vidéo plus claire que les autres." }
       ]
     }
   ],

@@ -2402,7 +2402,8 @@
             "video_url": "https://cdn.shopify.com/s/files/1/0961/8505/7585/files/gf-athlete-sm-bouiss.mp4?v=1796379706",
             "poster": "shopify://shop_images/gf-athlete-bouiss.jpg",
             "start": "1.2",
-            "avatar": "shopify://shop_images/gf-athlete-pp-bouiss.jpg"
+            "avatar": "shopify://shop_images/gf-athlete-pp-bouiss.jpg",
+            "brightness": 85
           }
         },
         "athlete_max": {
