@@ -675,7 +675,7 @@
         "shadow": false,
         "aria_label": "GUMFORCE en chiffres",
         "padding_top": 44,
-        "padding_bottom": 12,
+        "padding_bottom": 8,
         "padding_top_mobile": 32,
         "padding_bottom_mobile": 0
       }
