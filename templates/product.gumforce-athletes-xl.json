@@ -2469,15 +2469,15 @@
         "aria_label": "Sportifs qui utilisent GUMFORCE",
         "speed": 38,
         "content_max": 1380,
-        "padding_top": 40,
+        "padding_top": 32,
         "padding_bottom": 0,
-        "padding_top_mobile": 32,
+        "padding_top_mobile": 24,
         "padding_bottom_mobile": 0,
         "pull_next": 20,
         "pull_next_mobile": 16,
         "ab_hidden": false,
         "style": "xl",
-        "heading": "Ils s'entraînent avec",
+        "heading": "",
         "heading_accent": "GUMFORCE"
       }
     }
