@@ -92,10 +92,38 @@
         here.nodes = [].slice.call(main.childNodes);
         here.title = document.title;
         here.data = d ? d.textContent : null;
-        var y = window.pageYOffset;
+        /* Le sélecteur de goût reste exactement au même endroit de l'écran :
+           hauteur figée pendant l'échange (sinon la page rétrécit un instant et le navigateur remonte),
+           défilement instantané (la page est en scroll-behavior: smooth, d'où le va-et-vient). */
+        var root = document.documentElement, sb = root.style.scrollBehavior;
+        var f0 = main.querySelector('.gfp-flav'), a0 = f0 ? f0.getBoundingClientRect().top : null, y = window.pageYOffset;
+        root.style.scrollBehavior = 'auto';
+        main.style.minHeight = main.offsetHeight + 'px';
         while (main.firstChild) main.removeChild(main.firstChild);
-        e.nodes.forEach(function (n) { main.appendChild(n); });
+        var frag = document.createDocumentFragment();
+        e.nodes.forEach(function (n) { frag.appendChild(n); });
+        main.appendChild(frag);
         if (e.fresh) { e.fresh = false; run(e.nodes); }
+        main.style.minHeight = '';
+        function hold() {
+          var f = main.querySelector('.gfp-flav');
+          var to = (f && a0 !== null) ? window.pageYOffset + f.getBoundingClientRect().top - a0 : y;
+          if (Math.abs(to - window.pageYOffset) >= 1) window.scrollTo(0, Math.max(0, Math.round(to)));
+        }
+        hold();
+        /* pendant ~1 s (images, carrousels qui se mettent en place), on garde le sélecteur immobile, sauf si le visiteur fait défiler */
+        var t0 = Date.now(), stop = false, evs = ['touchstart', 'wheel', 'keydown', 'mousedown'];
+        function quit() { stop = true; }
+        evs.forEach(function (n) { window.addEventListener(n, quit, { passive: true, capture: true }); });
+        (function loop() {
+          if (stop || Date.now() - t0 > 1200) {
+            evs.forEach(function (n) { window.removeEventListener(n, quit, { passive: true, capture: true }); });
+            root.style.scrollBehavior = sb;
+            return;
+          }
+          hold();
+          requestAnimationFrame(loop);
+        })();
         if (e.title) document.title = e.title;
         if (d && e.data) d.textContent = e.data;
         cur = p;
@@ -106,7 +134,6 @@
           var q = sp.toString();
           history.pushState({ gfFlav: p }, '', p + (q ? '?' + q : '') + location.hash);
         }
-        window.scrollTo(0, y);
         document.dispatchEvent(new CustomEvent('gf:flavor', { detail: { path: p } }));
       });
     }
@@ -142,7 +169,12 @@
         if (p && p !== cur && !hard(p)) load(p, viewOf(a.getAttribute('href'))).catch(function () {});
       });
     }
-    function idle() { if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 4000 }); else setTimeout(warm, 2000); }
-    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
+    var warmed = false;
+    function warmOnce() { if (warmed) return; warmed = true; warm(); }
+    function idle() { if (window.requestIdleCallback) requestIdleCallback(warmOnce, { timeout: 2000 }); else setTimeout(warmOnce, 600); }
+    if (document.readyState === 'complete') idle(); else { window.addEventListener('load', idle); setTimeout(warmOnce, 3500); }
+    ['touchstart', 'mouseover'].forEach(function (n) {
+      document.addEventListener(n, function (ev) { if (ev.target.closest && ev.target.closest('.gfp-flav')) warmOnce(); }, { passive: true });
+    });
   })();
 </script>
