@@ -1,0 +1,95 @@
+{%- comment -%}
+  PostHog (hebergement Europe) : parcours client + replays de sessions.
+  - Suit le consentement Shopify (Customer Privacy API) : sans accord, aucun cookie
+    (donnees en memoire seulement) et aucun replay.
+  - Replays limites a un echantillon de sessions (REC_RATE) pour rester dans le quota.
+  - Le paiement et l'achat sont suivis a part, par un pixel personnalise Shopify.
+{%- endcomment -%}
+{%- unless request.design_mode -%}
+<script>
+(function () {
+  try {
+    var KEY = 'phc_B7Adk42pY9atXnNporGBnXRjQjh9CDcUC54UUVGwsVVE';
+    var REC_RATE = 0.03;
+
+    !function(t,e){var o,n,p,r;e.__SV||window.posthog&&window.posthog.__loaded||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture register register_once unregister identify alias set_config reset opt_in_capturing opt_out_capturing startSessionRecording stopSessionRecording group people.set people.set_once".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+    var booted = false;
+
+    function allowed() {
+      try {
+        var cp = window.Shopify && window.Shopify.customerPrivacy;
+        return !!(cp && cp.analyticsProcessingAllowed());
+      } catch (e) { return false; }
+    }
+
+    function sampled() {
+      try {
+        var v = sessionStorage.getItem('gf_ph_rec');
+        if (v === null) {
+          v = Math.random() < REC_RATE ? '1' : '0';
+          sessionStorage.setItem('gf_ph_rec', v);
+        }
+        return v === '1';
+      } catch (e) { return false; }
+    }
+
+    function boot() {
+      if (booted) return;
+      booted = true;
+      var ok = allowed();
+      window.posthog.init(KEY, {
+        api_host: 'https://eu.i.posthog.com',
+        ui_host: 'https://eu.posthog.com',
+        defaults: '2026-01-30',
+        persistence: ok ? 'localStorage+cookie' : 'memory',
+        disable_session_recording: !(ok && sampled()),
+        session_recording: { maskAllInputs: true },
+        autocapture: {
+          dom_event_allowlist: ['click', 'submit'],
+          element_allowlist: ['a', 'button', 'form']
+        },
+        capture_performance: false,
+        capture_dead_clicks: false,
+        capture_exceptions: false
+      });
+
+      try {
+        new PerformanceObserver(function (list) {
+          list.getEntries().forEach(function (entry) {
+            if (/\/cart\/add(\.js)?(\?|$)/.test(entry.name)) {
+              window.posthog.capture('add_to_cart', { page: location.pathname });
+            }
+          });
+        }).observe({ type: 'resource', buffered: true });
+      } catch (e) {}
+    }
+
+    document.addEventListener('visitorConsentCollected', function (ev) {
+      if (!booted) return;
+      try {
+        if (ev && ev.detail && ev.detail.analyticsAllowed) {
+          window.posthog.set_config({ persistence: 'localStorage+cookie' });
+          if (sampled()) window.posthog.startSessionRecording();
+        } else {
+          window.posthog.stopSessionRecording();
+          window.posthog.set_config({ persistence: 'memory' });
+        }
+      } catch (e) {}
+    });
+
+    if (window.Shopify && window.Shopify.customerPrivacy) {
+      boot();
+    } else if (window.Shopify && typeof window.Shopify.loadFeatures === 'function') {
+      window.Shopify.loadFeatures(
+        [{ name: 'consent-tracking-api', version: '0.1' }],
+        function () { boot(); }
+      );
+      setTimeout(boot, 2500);
+    } else {
+      boot();
+    }
+  } catch (e) {}
+})();
+</script>
+{%- endunless -%}
