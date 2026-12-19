@@ -4,6 +4,12 @@
     (donnees en memoire seulement) et aucun replay.
   - Replays limites a un echantillon de sessions (REC_RATE) pour rester dans le quota.
   - Le paiement et l'achat sont suivis a part, par un pixel personnalise Shopify.
+  - Evenements maison :
+      add_to_cart          clic sur le bouton d'une offre (.gfp-cta, .gfb-cta, .gfo-cta, .gft-cta),
+                           ou barre fixe (.gf-satc__cta) quand elle envoie direct au paiement
+      cart_upsell_add      ajout d'un upsell dans le panier GUMFORCE ([data-gfc-up-add])
+      cart_checkout_click  bouton « commander » du panier GUMFORCE ([data-gfc-go])
+      product_photo_viewed photo de la galerie produit vue (a partir de la 2e)
 {%- endcomment -%}
 {%- unless request.design_mode -%}
 <script>
@@ -34,6 +40,78 @@
       } catch (e) { return false; }
     }
 
+    /* Envoi immediat : ces clics sont souvent suivis d'un depart vers le paiement. */
+    var NOW = { transport: 'sendBeacon', send_instantly: true };
+
+    function label(el) {
+      return ((el && el.innerText) || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 80);
+    }
+
+    function trackClicks() {
+      var lastAdd = 0, stickyAt = 0, stickyLabel = '';
+
+      function add(source, text) {
+        var t = Date.now();
+        if (t - lastAdd < 1000) return;
+        lastAdd = t;
+        window.posthog.capture('add_to_cart', { page: location.pathname, source: source, label: text }, NOW);
+      }
+
+      document.addEventListener('click', function (ev) {
+        try {
+          var t = ev.target;
+          if (!t || !t.closest) return;
+          var el = t.closest('.gfp-cta, .gfb-cta, .gfo-cta, .gft-cta, .gf-satc__cta, [data-gfc-up-add], [data-gfc-go]');
+          if (!el || el.disabled) return;
+          if (el.hasAttribute('data-gfc-up-add')) {
+            window.posthog.capture('cart_upsell_add', { page: location.pathname, label: label(el) }, NOW);
+          } else if (el.hasAttribute('data-gfc-go')) {
+            window.posthog.capture('cart_checkout_click', { page: location.pathname, label: label(el) }, NOW);
+          } else if (el.classList.contains('gf-satc__cta')) {
+            /* La barre fixe peut cliquer le bouton de l'offre, defiler vers l'offre,
+               ou partir direct au paiement : on ne compte que le depart (pagehide). */
+            stickyAt = Date.now();
+            stickyLabel = label(el);
+          } else {
+            add('offre', label(el));
+          }
+        } catch (e) {}
+      }, true);
+
+      window.addEventListener('pagehide', function () {
+        try {
+          if (stickyAt && Date.now() - stickyAt < 6000) add('barre_fixe', stickyLabel);
+        } catch (e) {}
+      });
+    }
+
+    function trackGallery() {
+      try {
+        if (!('IntersectionObserver' in window)) return;
+        var gallery = document.querySelector('media-gallery');
+        if (!gallery) return;
+        var slides = gallery.querySelectorAll('slideshow-slides slideshow-slide');
+        if (slides.length < 2) return;
+        var seen = {};
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting || en.intersectionRatio < 0.6) return;
+            var i = Array.prototype.indexOf.call(slides, en.target) + 1;
+            if (i < 2 || seen[i]) return;
+            seen[i] = 1;
+            window.posthog.capture('product_photo_viewed', {
+              page: location.pathname,
+              photo_index: i,
+              photo_count: slides.length,
+              is_video: !!en.target.querySelector('video, iframe, deferred-media, product-model'),
+              presentation: gallery.getAttribute('data-presentation') || ''
+            });
+          });
+        }, { threshold: [0.6] });
+        Array.prototype.forEach.call(slides, function (s) { io.observe(s); });
+      } catch (e) {}
+    }
+
     function boot() {
       if (booted) return;
       booted = true;
@@ -54,15 +132,12 @@
         capture_exceptions: false
       });
 
-      try {
-        new PerformanceObserver(function (list) {
-          list.getEntries().forEach(function (entry) {
-            if (/\/cart\/add(\.js)?(\?|$)/.test(entry.name)) {
-              window.posthog.capture('add_to_cart', { page: location.pathname });
-            }
-          });
-        }).observe({ type: 'resource', buffered: true });
-      } catch (e) {}
+      trackClicks();
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', trackGallery);
+      } else {
+        trackGallery();
+      }
     }
 
     document.addEventListener('visitorConsentCollected', function (ev) {
