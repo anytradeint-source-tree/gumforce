@@ -1,0 +1,77 @@
+{%- comment -%}
+  GUMFORCE : chaque visiteur voit les prix dans sa devise, sur le site où il arrive (22/12/2026).
+  Sans ce script, Shopify affiche le pays par défaut du site : US sur en.gumforce.co, FR sur gumforce.co.
+  Ici on lit le pays du visiteur, on choisit son marché et on recharge la même page une seule fois.
+  Aucune redirection : ni le domaine ni la langue ne changent.
+  - Pays de l'UE vendus au prix France (liste EU) : ils restent en euros sur le pays HOME du site.
+    Ne pas leur attribuer un pays rattaché à un autre domaine, Shopify les y renverrait.
+  - L'Irlande a ses propres prix, elle n'est donc pas dans la liste EU.
+  - Un nouveau marché avec sa devise doit être rattaché à gumforce.co et à en.gumforce.co (Markets).
+  - nl.gumforce.co est volontairement absent : y rattacher d'autres marchés change son pays par défaut,
+    et les visiteurs néerlandais voyaient des dollars (testé le 22/12/2026). Il reste en euros pour tous.
+  - Un lien avec ?country=GB (pubs) garde le pays demandé et évite le rechargement.
+  - Les robots (Google, Merchant Center, Meta) sont exclus : ils gardent le pays par défaut du site.
+{%- endcomment -%}
+{%- liquid
+  assign gfgeo_home = ''
+  case request.host
+    when 'gumforce.co'
+      assign gfgeo_home = 'FR'
+    when 'en.gumforce.co'
+      assign gfgeo_home = 'DE'
+  endcase
+  if request.design_mode
+    assign gfgeo_home = ''
+  endif
+-%}
+{%- if gfgeo_home != '' -%}
+  {%- if gfgeo_home == 'DE' -%}<style>html.gf-geo-wait body { visibility: hidden; }</style>{%- endif -%}
+  <script>
+    (function () {
+      var KEY = 'gf-geo';
+      var HOME = {{ gfgeo_home | json }};
+      var now = {{ localization.country.iso_code | json }};
+      var cur = {{ localization.country.currency.iso_code | json }};
+      var served = [{% for c in localization.available_countries %}{{ c.iso_code | json }}{% unless forloop.last %},{% endunless %}{% endfor %}];
+      var EU = ['FR','BE','NL','LU','DE','ES','IT','PT','AT','SE','DK','FI','PL','CZ','SK','SI','HR','HU','RO','BG','GR','EE','LV','LT','CY','MT','MC'];
+      var root = document.documentElement;
+      if (/googlebot|adsbot|storebot|google-inspection|mediapartners|bingbot|yandex|baiduspider|duckduckbot|applebot|facebookexternalhit|meta-external|lighthouse|slurp|gptbot|oai-searchbot|perplexitybot|claudebot/i.test(navigator.userAgent)) return;
+      try {
+        if (sessionStorage.getItem(KEY)) return;
+        sessionStorage.setItem(KEY + '-ok', '1');
+        sessionStorage.removeItem(KEY + '-ok');
+      } catch (e) { return; }
+      if (/[?&]country=/.test(location.search)) { sessionStorage.setItem(KEY, now); return; }
+      if (!window.fetch || !window.FormData || !window.AbortController) return;
+
+      var show = function () { root.classList.remove('gf-geo-wait'); };
+      root.classList.add('gf-geo-wait');
+      setTimeout(show, 1200);
+      var ctl = new AbortController();
+      var late = setTimeout(function () { ctl.abort(); }, 2500);
+
+      fetch('/browsing_context_suggestions.json?country[enabled]=true&country[exclude]=' + now, { signal: ctl.signal })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          clearTimeout(late);
+          var v = d && d.detected_values && d.detected_values.country;
+          var c = v && v.handle;
+          if (!c) { sessionStorage.setItem(KEY, now); return show(); }
+          var want = now;
+          if (EU.indexOf(c) > -1) { if (cur !== 'EUR' || now === 'IE') want = HOME; }
+          else if (served.indexOf(c) > -1) want = c;
+          sessionStorage.setItem(KEY, want);
+          if (want === now) return show();
+          var f = new FormData();
+          f.append('form_type', 'localization');
+          f.append('utf8', '✓');
+          f.append('_method', 'put');
+          f.append('return_to', location.pathname + location.search);
+          f.append('country_code', want);
+          return fetch('/localization', { method: 'POST', body: f, credentials: 'same-origin', redirect: 'manual' })
+            .then(function () { location.reload(); });
+        })
+        .catch(show);
+    })();
+  </script>
+{%- endif -%}
