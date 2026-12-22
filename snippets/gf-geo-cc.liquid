@@ -1,9 +1,9 @@
 {%- comment -%}
-  GUMFORCE : pays réel du visiteur, pour les textes qui en dépendent (délai de livraison du panier, 22/12/2026).
+  GUMFORCE : pays réel du visiteur, pour les textes qui en dépendent (délai de livraison du panier et date de livraison sous le bouton de la fiche produit, 22/12/2026).
   localization.country ne suffit pas : gf-geo-currency laisse les pays de l'UE sur le pays par défaut du site
   (FR sur gumforce.co, DE sur en.gumforce.co, NL sur nl.gumforce.co). Ici on lit le pays détecté par Shopify
   (/browsing_context_suggestions.json, une fois par session) et on le pose sur <html data-gf-cc="CH">.
-  Aucun rechargement, aucune redirection. Le CSS du panier choisit le texte d'après cet attribut.
+  Aucun rechargement, aucune redirection. Le CSS du panier choisit le texte d'après cet attribut ; gumforce-pack-offer recalcule sa date à l'événement gf:cc.
 {%- endcomment -%}
 <script>
   (function () {
@@ -18,6 +18,7 @@
         if (!v || !/^[A-Z]{2}$/.test(v.handle || '')) return;
         try { sessionStorage.setItem(K, v.handle); } catch (e) {}
         r.setAttribute('data-gf-cc', v.handle);
+        try { document.dispatchEvent(new CustomEvent('gf:cc', { detail: v.handle })); } catch (e) {}
       })
       .catch(function () {});
   })();

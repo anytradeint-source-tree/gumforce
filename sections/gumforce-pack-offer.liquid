@@ -776,7 +776,20 @@
      toutes les 30 s ; passé l'heure limite, tout bascule sur demain. */
   var elDeliv = root.querySelector('[data-gfp-deliv]');
   if (elDeliv) {
-    var OFFSET   = {{ s.delivery_offset | default: 2 }};
+    /* délai selon le pays réel du visiteur (html[data-gf-cc], posé par gf-geo-cc) :
+       réglage du thème « Délai de livraison par pays » (Panier GUMFORCE), ex. « CH:6, GB:5 » ;
+       pays absent = délai du bloc ci-dessous */
+    var OFF_DEF  = {{ s.delivery_offset | default: 2 }};
+    var OFF_MAP  = {};
+    ({{ settings.gfc_ship_days | json }} || '').replace(/\s/g, '').toUpperCase().split(',').forEach(function (x) {
+      var k = x.split(':'); if (k.length === 2 && +k[1] > 0) OFF_MAP[k[0]] = +k[1];
+    });
+    function gfpOff() {
+      var c = document.documentElement.getAttribute('data-gf-cc');
+      if (!c) { try { c = sessionStorage.getItem('gf-cc'); } catch (e) {} }
+      if (!c) c = {{ localization.country.iso_code | json }};
+      return OFF_MAP[c] || OFF_DEF;
+    }
     var SKIP_SUN = {{ skip_sun | json }};
     var CUTOFF   = {{ s.cutoff_hour | default: 24 }};
     var TPL      = {{ s.urgency_text | default: 'Commande dans les [temps]|pour une livraison le [date]' | json }};
@@ -791,7 +804,7 @@
       var ms = cut - now;
       var h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
       var t = h > 0 ? (h + 'h ' + (m < 10 ? '0' : '') + m + 'min') : (m + ' min');
-      var d = new Date(base), added = 0;
+      var d = new Date(base), added = 0, OFFSET = gfpOff();
       while (added < OFFSET) {
         d.setDate(d.getDate() + 1);
         if (!(SKIP_SUN && d.getDay() === 0)) added++;
@@ -808,6 +821,11 @@
     window.__gfpUrg = window.__gfpUrg || {};
     if (window.__gfpUrg[ID]) clearInterval(window.__gfpUrg[ID]);
     window.__gfpUrg[ID] = setInterval(gfpUrg, 30000);
+    /* pays détecté après le premier rendu : on recalcule la date */
+    window.__gfpUrgCc = window.__gfpUrgCc || {};
+    if (window.__gfpUrgCc[ID]) document.removeEventListener('gf:cc', window.__gfpUrgCc[ID]);
+    window.__gfpUrgCc[ID] = gfpUrg;
+    document.addEventListener('gf:cc', gfpUrg);
   }
 
   /* ── ADD TO CART ── */
