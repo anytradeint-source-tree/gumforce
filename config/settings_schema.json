@@ -1011,6 +1011,20 @@
       },
       {
         "type": "text",
+        "id": "gfc_shipping_label_days",
+        "label": "Colonne livraison : texte avec délai du pays",
+        "default": "Livraison en [jours] jours",
+        "info": "Pour les pays du réglage suivant. [jours] = délai du pays. Vide = « Colonne livraison » pour tous."
+      },
+      {
+        "type": "text",
+        "id": "gfc_ship_days",
+        "label": "Délai de livraison par pays (jours)",
+        "default": "DE:3, IT:3, CH:6, GB:5, IE:7, NO:7, CA:7, US:6, AU:6, NZ:7, AE:7",
+        "info": "Code pays : jours, séparés par des virgules. Pays absent (FR, BE, LU, NL, ES, PT…) = texte « Colonne livraison ». Le pays réel du visiteur est détecté, même dans l'UE."
+      },
+      {
+        "type": "text",
         "id": "gfc_shipping_free",
         "label": "Livraison : texte quand elle est gratuite",
         "default": "Gratuite",

@@ -38,6 +38,20 @@
   assign gfc_save_txt  = settings.gfc_save_text | strip
   assign gfc_ship_lbl  = settings.gfc_shipping_label | strip
   assign gfc_ship_free = settings.gfc_shipping_free | strip
+  # délai par pays : « DE:3, CH:6 » → texte gfc_shipping_label_days ; pays absent = gfc_shipping_label (48h)
+  assign gfc_eta_tpl = settings.gfc_shipping_label_days | strip
+  assign gfc_eta_map = settings.gfc_ship_days | remove: ' ' | upcase | split: ','
+  assign gfc_eta_loc = ''
+  for gfc_ep in gfc_eta_map
+    assign gfc_ek = gfc_ep | split: ':'
+    if gfc_ek[0] == localization.country.iso_code
+      assign gfc_eta_loc = gfc_ek[0]
+    endif
+  endfor
+  assign gfc_eta_on = false
+  if gfc_eta_tpl != blank and gfc_eta_map.size > 0
+    assign gfc_eta_on = true
+  endif
   assign gfc_gar_lbl   = settings.gfc_guarantee_label | strip
   assign gfc_gar_val   = settings.gfc_guarantee_value | strip
   assign gfc_ret_lbl   = settings.gfc_returns_label | strip
@@ -451,6 +465,14 @@
     .gfc-upb__s, .gfc-upb__s img { transition:none; }
     .gfc-upb__s.is-pop { transform:none; }
   }
+{%- if gfc_eta_on %}
+  /* délai de livraison par pays (data-gf-cc posé par gf-geo-cc ; avant, pays Shopify du visiteur) */
+  .gfc-eta { display:none; }
+  html:not([data-gf-cc]) .gfc-eta[data-cc="{{ gfc_eta_loc }}"], html[data-gf-cc] .gfc-eta[data-cc=""] { display:inline; }
+  {%- for gfc_ep in gfc_eta_map %}{% assign gfc_ek = gfc_ep | split: ':' %}{% if gfc_ek.size == 2 %}
+  html[data-gf-cc="{{ gfc_ek[0] }}"] .gfc-eta[data-cc="{{ gfc_ek[0] }}"] { display:inline; } html[data-gf-cc="{{ gfc_ek[0] }}"] .gfc-eta[data-cc=""] { display:none; }
+  {%- endif %}{% endfor %}
+{%- endif %}
 </style>
 
 <div class="gfc{% if gfc_cc %} gfc--cc{% endif %}{% if settings.gfc_upb_mode == 'on' %} gfc--upb{% endif %}{% if settings.gfc_upb_photo_all %} gfc--photo{% endif %}{% if gfc_approx %} is-approx{% endif %}" id="gfc" data-gfc data-total="{{ cart.total_price }}" data-save="{{ gfc_save }}" data-pct="{{ gfc_pct }}" data-off="{{ gfc_off }}" data-fmt="{{ shop.money_format | strip_html | escape }}" data-ship-min="{{ gfc_ship_min }}" data-up-only="{% if settings.gfc_up_only_with %}1{% endif %}">
@@ -792,7 +814,7 @@
     {%- if t_ship or t_gar or t_ret -%}
       <div class="gfc-trust">
         {%- if t_ship -%}
-          <div data-gfc-ship{% unless gfc_ship_ok %} hidden{% endunless %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2z"/><path d="M14 9.5h4.2L22 13v3h-8"/><circle cx="6" cy="17.5" r="1.9" fill="#fff"/><circle cx="17.5" cy="17.5" r="1.9" fill="#fff"/></svg><span>{{ gfc_ship_lbl | escape }}</span><b>{{ gfc_ship_free | escape }}</b></div>
+          <div data-gfc-ship{% unless gfc_ship_ok %} hidden{% endunless %}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2z"/><path d="M14 9.5h4.2L22 13v3h-8"/><circle cx="6" cy="17.5" r="1.9" fill="#fff"/><circle cx="17.5" cy="17.5" r="1.9" fill="#fff"/></svg><span>{%- if gfc_eta_on -%}<span class="gfc-eta" data-cc="">{{ gfc_ship_lbl | escape }}</span>{%- for gfc_ep in gfc_eta_map -%}{%- assign gfc_ek = gfc_ep | split: ':' -%}{%- if gfc_ek.size == 2 -%}<span class="gfc-eta" data-cc="{{ gfc_ek[0] }}">{{ gfc_eta_tpl | replace: '[jours]', gfc_ek[1] | escape }}</span>{%- endif -%}{%- endfor -%}{%- else -%}{{ gfc_ship_lbl | escape }}{%- endif -%}</span><b>{{ gfc_ship_free | escape }}</b></div>
         {%- endif -%}
         {%- if t_gar -%}
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg><span>{{ gfc_gar_lbl | escape }}</span><b>{{ gfc_gar_val | escape }}</b></div>
