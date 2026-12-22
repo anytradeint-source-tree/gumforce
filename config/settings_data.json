@@ -82,6 +82,7 @@
     "gfc_title": "Ton panier",
     "gfc_save_text": "Tu économises [montant]",
     "gfc_shipping_label": "Livraison 48h",
+    "gf_pq_countries": "FR,BE,LU,NL,DE,ES,IT,PT",
     "gfc_shipping_label_days": "Livraison en [jours] jours",
     "gfc_ship_days": "DE:3, IT:3, CH:6, GB:5, IE:7, NO:7, CA:7, US:6, AU:6, NZ:7, AE:7",
     "gfc_shipping_free": "Gratuite",

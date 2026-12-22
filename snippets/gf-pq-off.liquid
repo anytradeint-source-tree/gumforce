@@ -12,7 +12,7 @@
 {%- liquid
   assign pq_c = localization.country.iso_code | upcase
   if pq_c != blank
-    assign pq_list = settings.gf_pq_countries | default: 'FR,BE,NL,LU,DE,AT,ES,PT,IT,IE,DK,SE,FI,PL,CZ,SK,SI,HR,HU,RO,BG,GR,CY,MT,EE,LV,LT,CH,NO,IS,LI,MC,AD,SM' | upcase | remove: ' ' | prepend: ',' | append: ','
+    assign pq_list = settings.gf_pq_countries | default: 'FR,BE,LU,NL,DE,ES,IT,PT' | upcase | remove: ' ' | prepend: ',' | append: ','
     assign pq_key = ',' | append: pq_c | append: ','
     unless pq_list contains pq_key
       echo '1'

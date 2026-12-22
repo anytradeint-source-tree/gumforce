@@ -3780,8 +3780,8 @@
         "type": "text",
         "id": "gf_pq_countries",
         "label": "Pays où la pastèque est vendue",
-        "default": "FR,BE,NL,LU,DE,AT,ES,PT,IT,IE,DK,SE,FI,PL,CZ,SK,SI,HR,HU,RO,BG,GR,CY,MT,EE,LV,LT,CH,NO,IS,LI,MC,AD,SM",
-        "info": "Codes pays à 2 lettres, séparés par des virgules (FR, BE, NL…). Un pays absent de la liste (CA, US, GB, AU…) ne voit pas la pastèque."
+        "default": "FR,BE,LU,NL,DE,ES,IT,PT",
+        "info": "Codes pays à 2 lettres, séparés par des virgules (FR, BE, NL…). Un pays absent de la liste ne voit pas la pastèque. Seuls les pays livrés par Iziship (stock pastèque) : la pastèque n'est pas en stock chez Infinite Fulfillment (CH, GB, IE, NO, CA, US, AU, NZ, AE)."
       }
     ]
   }
