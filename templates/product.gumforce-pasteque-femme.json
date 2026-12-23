@@ -685,6 +685,7 @@
     },
     "gumforce_video_stories_wNDBM4": {
       "type": "gumforce-video-stories",
+      "disabled": true,
       "blocks": {
         "video_nKaAfL": {
           "type": "video",
